@@ -1,54 +1,96 @@
 {
-  "series_id": "demo-c9-vs-fly-bo5",
-  "title": "Instant Demo: Cloud9 vs. FlyQuest (BO5 Game 3)",
-  "patch": "latest",
+  "series_id": "2953533",
+  "scenario_id": "grid-2953533-g5",
+  "title": "Instant Demo: FlyQuest vs. Cloud9 Kia (LCS - Split 2 2026 · Game 5)",
+  "event": "LCS - Split 2 2026",
+  "date": "2026-05-23",
   "best_of": 5,
-  "blue_team_id": "C9",
-  "red_team_id": "FLY",
-  "current_game": 3,
+  "blue_team_id": "FLY",
+  "red_team_id": "C9",
+  "current_game": 5,
   "score": {
-    "C9": 1,
-    "FLY": 1
+    "FLY": 2,
+    "C9": 2
   },
   "previous_games": [
     {
       "game_number": 1,
-      "blue_team_id": "C9",
-      "red_team_id": "FLY",
+      "blue_team_id": "FLY",
+      "red_team_id": "C9",
       "winner_team_id": "C9",
       "blue_picks": [
-        "KSante",
-        "Viego",
-        "Azir",
-        "Varus",
-        "Rell"
+        "Rumble",
+        "Lucian",
+        "Milio",
+        "XinZhao",
+        "Viktor"
       ],
       "red_picks": [
-        "Renekton",
-        "Skarner",
-        "Orianna",
-        "Kaisa",
-        "Rakan"
+        "Cassiopeia",
+        "Nami",
+        "Corki",
+        "LeeSin",
+        "Sion"
       ]
     },
     {
       "game_number": 2,
+      "blue_team_id": "C9",
+      "red_team_id": "FLY",
+      "winner_team_id": "C9",
+      "blue_picks": [
+        "Annie",
+        "Seraphine",
+        "Ashe",
+        "Naafiri",
+        "Yorick"
+      ],
+      "red_picks": [
+        "Jayce",
+        "Caitlyn",
+        "Bard",
+        "JarvanIV",
+        "Ryze"
+      ]
+    },
+    {
+      "game_number": 3,
+      "blue_team_id": "C9",
+      "red_team_id": "FLY",
+      "winner_team_id": "FLY",
+      "blue_picks": [
+        "Hwei",
+        "Nautilus",
+        "Senna",
+        "Ambessa",
+        "TwistedFate"
+      ],
+      "red_picks": [
+        "KSante",
+        "Sivir",
+        "Lulu",
+        "Shyvana",
+        "Sylas"
+      ]
+    },
+    {
+      "game_number": 4,
       "blue_team_id": "FLY",
       "red_team_id": "C9",
       "winner_team_id": "FLY",
       "blue_picks": [
-        "Rumble",
-        "Zyra",
-        "Cassiopeia",
-        "Kalista",
-        "Renata"
+        "Quinn",
+        "Ezreal",
+        "Neeko",
+        "Nocturne",
+        "Taliyah"
       ],
       "red_picks": [
-        "Jax",
-        "Sejuani",
-        "Ahri",
-        "Jinx",
-        "Nautilus"
+        "Aurora",
+        "Karma",
+        "Yunara",
+        "MonkeyKing",
+        "Renekton"
       ]
     }
   ],
@@ -57,37 +99,48 @@
       "phase": "Ban1",
       "side": "blue",
       "action_type": "ban",
-      "champion_id": "Hwei"
+      "champion_id": "Ziggs"
     },
     {
       "phase": "Ban1",
       "side": "red",
       "action_type": "ban",
-      "champion_id": "Sylas"
+      "champion_id": "Nasus"
     },
     {
       "phase": "Ban1",
       "side": "blue",
       "action_type": "ban",
-      "champion_id": "Ivern"
+      "champion_id": "Orianna"
     },
     {
       "phase": "Ban1",
       "side": "red",
       "action_type": "ban",
-      "champion_id": "Vi"
+      "champion_id": "Anivia"
     },
     {
       "phase": "Ban1",
       "side": "blue",
       "action_type": "ban",
-      "champion_id": "Bard"
+      "champion_id": "Varus"
     },
     {
       "phase": "Ban1",
       "side": "red",
       "action_type": "ban",
-      "champion_id": "Leona"
+      "champion_id": "Vayne"
     }
-  ]
+  ],
+  "actual_pro_pick": {
+    "step_index": 6,
+    "phase": "Pick1",
+    "side": "blue",
+    "action_type": "pick",
+    "team_id": "FLY",
+    "champion_id": "Kalista",
+    "champion_name": "Kalista",
+    "game_winner_team_id": "C9",
+    "actual_outcome": "LOSS"
+  }
 }

@@ -1,0 +1,1787 @@
+{
+  "KC": {
+    "team_id": "KC",
+    "grid_team_id": "53165",
+    "team_name": "Karmine Corp",
+    "sample_games": 160,
+    "sample_series": 64,
+    "metrics_0_15": {
+      "voidgrubs_rate": 0.4,
+      "dragons_rate": 0.575,
+      "objective_priority": "Dragon-Focused",
+      "gd15": 240,
+      "first_blood_rate": 0.487,
+      "lane_resource_tilt": {
+        "top": 0.31,
+        "mid": 0.35,
+        "bot": 0.34
+      }
+    },
+    "metric_coverage": {
+      "gd15_games": 160,
+      "first_blood_games": 160,
+      "voidgrub_games": 160,
+      "first_dragon_games": 160,
+      "turret_plate_games": 152
+    },
+    "side_tendencies": {
+      "blue_games": 73,
+      "blue_win_rate": 0.685,
+      "red_games": 87,
+      "red_win_rate": 0.609,
+      "blue_first_picks": [
+        {
+          "champion_id": "Rumble",
+          "champion_name": "Rumble",
+          "count": 9,
+          "rate": 0.123
+        },
+        {
+          "champion_id": "Azir",
+          "champion_name": "Azir",
+          "count": 7,
+          "rate": 0.096
+        },
+        {
+          "champion_id": "Viktor",
+          "champion_name": "Viktor",
+          "count": 5,
+          "rate": 0.068
+        }
+      ],
+      "red_first_bans": [
+        {
+          "champion_id": "Vi",
+          "champion_name": "Vi",
+          "count": 23,
+          "rate": 0.264
+        },
+        {
+          "champion_id": "Varus",
+          "champion_name": "Varus",
+          "count": 21,
+          "rate": 0.241
+        },
+        {
+          "champion_id": "Rumble",
+          "champion_name": "Rumble",
+          "count": 15,
+          "rate": 0.172
+        }
+      ]
+    },
+    "evidence_series_ids": [
+      "2914494",
+      "2949975",
+      "2950565",
+      "2950567",
+      "2950568",
+      "2950569"
+    ],
+    "counter_takeaways": [
+      "Karmine Corp wins 40.0% of Voidgrub splits vs. 57.5% 1st Dragons (n=160 GRID games, e.g. Series 2748706, 2748724); trade early Grubs to punish their 5:30 Dragon setups.",
+      "Karmine Corp posts +240 Avg GD@15 and 48.7% First Blood (n=160 tracked, Series 2759614, 2748715), funneling 35% turret-plate pressure to Mid while leaving Top at 31%—punish weak-side Top before 10:00.",
+      "Side tendencies (68.5% Blue WR vs. 60.9% Red WR): Blue B1 prioritizes Rumble (9), Azir (7), while Red Ban1 targets Vi (23), Varus (21) (Series 2759614, 2759883)."
+    ]
+  },
+  "MKOI": {
+    "team_id": "MKOI",
+    "grid_team_id": "47619",
+    "team_name": "Movistar KOI",
+    "sample_games": 131,
+    "sample_series": 57,
+    "metrics_0_15": {
+      "voidgrubs_rate": 0.519,
+      "dragons_rate": 0.481,
+      "objective_priority": "Balanced-Objective",
+      "gd15": 148,
+      "first_blood_rate": 0.473,
+      "lane_resource_tilt": {
+        "top": 0.37,
+        "mid": 0.3,
+        "bot": 0.33
+      }
+    },
+    "metric_coverage": {
+      "gd15_games": 131,
+      "first_blood_games": 131,
+      "voidgrub_games": 131,
+      "first_dragon_games": 131,
+      "turret_plate_games": 123
+    },
+    "side_tendencies": {
+      "blue_games": 75,
+      "blue_win_rate": 0.64,
+      "red_games": 56,
+      "red_win_rate": 0.482,
+      "blue_first_picks": [
+        {
+          "champion_id": "Azir",
+          "champion_name": "Azir",
+          "count": 8,
+          "rate": 0.107
+        },
+        {
+          "champion_id": "Varus",
+          "champion_name": "Varus",
+          "count": 6,
+          "rate": 0.08
+        },
+        {
+          "champion_id": "JarvanIV",
+          "champion_name": "Jarvan IV",
+          "count": 6,
+          "rate": 0.08
+        }
+      ],
+      "red_first_bans": [
+        {
+          "champion_id": "Jayce",
+          "champion_name": "Jayce",
+          "count": 16,
+          "rate": 0.286
+        },
+        {
+          "champion_id": "Maokai",
+          "champion_name": "Maokai",
+          "count": 14,
+          "rate": 0.25
+        },
+        {
+          "champion_id": "Skarner",
+          "champion_name": "Skarner",
+          "count": 9,
+          "rate": 0.161
+        }
+      ]
+    },
+    "evidence_series_ids": [
+      "2914490",
+      "2914492",
+      "2914495",
+      "2949974",
+      "2950561",
+      "2950568"
+    ],
+    "counter_takeaways": [
+      "Movistar KOI wins 51.9% of Voidgrub splits vs. 48.1% 1st Dragons (n=131 GRID games, e.g. Series 2762924, 2760259); contest 6:00 Grubs with top-mid prio.",
+      "Movistar KOI posts +148 Avg GD@15 and 47.3% First Blood (n=131 tracked, Series 2762924, 2759883), funneling 37% turret-plate pressure to Top while leaving Mid at 30%—punish weak-side Mid before 10:00.",
+      "Side tendencies (64.0% Blue WR vs. 48.2% Red WR): Blue B1 prioritizes Azir (8), Varus (6), while Red Ban1 targets Jayce (16), Maokai (14) (Series 2762924, 2759883)."
+    ]
+  },
+  "G2": {
+    "team_id": "G2",
+    "grid_team_id": "47380",
+    "team_name": "G2 Esports",
+    "sample_games": 117,
+    "sample_series": 55,
+    "metrics_0_15": {
+      "voidgrubs_rate": 0.487,
+      "dragons_rate": 0.513,
+      "objective_priority": "Balanced-Objective",
+      "gd15": 1060,
+      "first_blood_rate": 0.487,
+      "lane_resource_tilt": {
+        "top": 0.33,
+        "mid": 0.32,
+        "bot": 0.35
+      }
+    },
+    "metric_coverage": {
+      "gd15_games": 117,
+      "first_blood_games": 117,
+      "voidgrub_games": 117,
+      "first_dragon_games": 117,
+      "turret_plate_games": 110
+    },
+    "side_tendencies": {
+      "blue_games": 71,
+      "blue_win_rate": 0.704,
+      "red_games": 46,
+      "red_win_rate": 0.674,
+      "blue_first_picks": [
+        {
+          "champion_id": "Varus",
+          "champion_name": "Varus",
+          "count": 7,
+          "rate": 0.099
+        },
+        {
+          "champion_id": "Orianna",
+          "champion_name": "Orianna",
+          "count": 7,
+          "rate": 0.099
+        },
+        {
+          "champion_id": "Ezreal",
+          "champion_name": "Ezreal",
+          "count": 5,
+          "rate": 0.07
+        }
+      ],
+      "red_first_bans": [
+        {
+          "champion_id": "Varus",
+          "champion_name": "Varus",
+          "count": 19,
+          "rate": 0.413
+        },
+        {
+          "champion_id": "Rumble",
+          "champion_name": "Rumble",
+          "count": 13,
+          "rate": 0.283
+        },
+        {
+          "champion_id": "Orianna",
+          "champion_name": "Orianna",
+          "count": 12,
+          "rate": 0.261
+        }
+      ]
+    },
+    "evidence_series_ids": [
+      "2914489",
+      "2914491",
+      "2914495",
+      "2949975",
+      "2950561",
+      "2950569"
+    ],
+    "counter_takeaways": [
+      "G2 Esports wins 48.7% of Voidgrub splits vs. 51.3% 1st Dragons (n=117 GRID games, e.g. Series 2748714, 2748726); trade early Grubs to punish their 5:30 Dragon setups.",
+      "G2 Esports posts +1060 Avg GD@15 and 48.7% First Blood (n=117 tracked, Series 2759908, 2748705), funneling 35% turret-plate pressure to Bot while leaving Mid at 32%—punish weak-side Mid before 10:00.",
+      "Side tendencies (70.4% Blue WR vs. 67.4% Red WR): Blue B1 prioritizes Varus (7), Orianna (7), while Red Ban1 targets Varus (19), Rumble (13) (Series 2759614, 2759908)."
+    ]
+  },
+  "FNC": {
+    "team_id": "FNC",
+    "grid_team_id": "47376",
+    "team_name": "Fnatic",
+    "sample_games": 116,
+    "sample_series": 55,
+    "metrics_0_15": {
+      "voidgrubs_rate": 0.336,
+      "dragons_rate": 0.44,
+      "objective_priority": "Dragon-Focused",
+      "gd15": -83,
+      "first_blood_rate": 0.578,
+      "lane_resource_tilt": {
+        "top": 0.34,
+        "mid": 0.3,
+        "bot": 0.36
+      }
+    },
+    "metric_coverage": {
+      "gd15_games": 116,
+      "first_blood_games": 116,
+      "voidgrub_games": 116,
+      "first_dragon_games": 116,
+      "turret_plate_games": 108
+    },
+    "side_tendencies": {
+      "blue_games": 47,
+      "blue_win_rate": 0.617,
+      "red_games": 69,
+      "red_win_rate": 0.522,
+      "blue_first_picks": [
+        {
+          "champion_id": "Vi",
+          "champion_name": "Vi",
+          "count": 5,
+          "rate": 0.106
+        },
+        {
+          "champion_id": "Azir",
+          "champion_name": "Azir",
+          "count": 5,
+          "rate": 0.106
+        },
+        {
+          "champion_id": "Skarner",
+          "champion_name": "Skarner",
+          "count": 4,
+          "rate": 0.085
+        }
+      ],
+      "red_first_bans": [
+        {
+          "champion_id": "Varus",
+          "champion_name": "Varus",
+          "count": 26,
+          "rate": 0.377
+        },
+        {
+          "champion_id": "Azir",
+          "champion_name": "Azir",
+          "count": 19,
+          "rate": 0.275
+        },
+        {
+          "champion_id": "Skarner",
+          "champion_name": "Skarner",
+          "count": 12,
+          "rate": 0.174
+        }
+      ]
+    },
+    "evidence_series_ids": [
+      "2914468",
+      "2914477",
+      "2914479",
+      "2914482",
+      "2914483",
+      "2914487"
+    ],
+    "counter_takeaways": [
+      "Fnatic wins 33.6% of Voidgrub splits vs. 44.0% 1st Dragons (n=116 GRID games, e.g. Series 2760236, 2748709); trade early Grubs to punish their 5:30 Dragon setups.",
+      "Fnatic posts -83 Avg GD@15 and 57.8% First Blood (n=116 tracked, Series 2760236, 2748709), funneling 36% turret-plate pressure to Bot while leaving Mid at 30%—punish weak-side Mid before 10:00.",
+      "Side tendencies (61.7% Blue WR vs. 52.2% Red WR): Blue B1 prioritizes Vi (5), Azir (5), while Red Ban1 targets Varus (26), Azir (19) (Series 2762924, 2759922)."
+    ]
+  },
+  "C9": {
+    "team_id": "C9",
+    "grid_team_id": "47351",
+    "team_name": "Cloud9 Kia",
+    "sample_games": 142,
+    "sample_series": 53,
+    "metrics_0_15": {
+      "voidgrubs_rate": 0.444,
+      "dragons_rate": 0.546,
+      "objective_priority": "Dragon-Focused",
+      "gd15": 490,
+      "first_blood_rate": 0.563,
+      "lane_resource_tilt": {
+        "top": 0.34,
+        "mid": 0.31,
+        "bot": 0.35
+      }
+    },
+    "metric_coverage": {
+      "gd15_games": 142,
+      "first_blood_games": 142,
+      "voidgrub_games": 142,
+      "first_dragon_games": 141,
+      "turret_plate_games": 131
+    },
+    "side_tendencies": {
+      "blue_games": 69,
+      "blue_win_rate": 0.725,
+      "red_games": 73,
+      "red_win_rate": 0.548,
+      "blue_first_picks": [
+        {
+          "champion_id": "Varus",
+          "champion_name": "Varus",
+          "count": 6,
+          "rate": 0.087
+        },
+        {
+          "champion_id": "Yone",
+          "champion_name": "Yone",
+          "count": 5,
+          "rate": 0.072
+        },
+        {
+          "champion_id": "Vi",
+          "champion_name": "Vi",
+          "count": 5,
+          "rate": 0.072
+        }
+      ],
+      "red_first_bans": [
+        {
+          "champion_id": "Varus",
+          "champion_name": "Varus",
+          "count": 20,
+          "rate": 0.274
+        },
+        {
+          "champion_id": "Pantheon",
+          "champion_name": "Pantheon",
+          "count": 17,
+          "rate": 0.233
+        },
+        {
+          "champion_id": "Vi",
+          "champion_name": "Vi",
+          "count": 16,
+          "rate": 0.219
+        }
+      ]
+    },
+    "evidence_series_ids": [
+      "2964616",
+      "2964617",
+      "2980509",
+      "3000372",
+      "3000374",
+      "3000378"
+    ],
+    "counter_takeaways": [
+      "Cloud9 Kia wins 44.4% of Voidgrub splits vs. 54.6% 1st Dragons (n=142 GRID games, e.g. Series 2754505, 2754509); trade early Grubs to punish their 5:30 Dragon setups.",
+      "Cloud9 Kia posts +490 Avg GD@15 and 56.3% First Blood (n=142 tracked, Series 2754505, 2754509), funneling 35% turret-plate pressure to Bot while leaving Mid at 31%—punish weak-side Mid before 10:00.",
+      "Side tendencies (72.5% Blue WR vs. 54.8% Red WR): Blue B1 prioritizes Varus (6), Yone (5), while Red Ban1 targets Varus (20), Pantheon (17) (Series 2754505, 2754509)."
+    ]
+  },
+  "GX": {
+    "team_id": "GX",
+    "grid_team_id": "53168",
+    "team_name": "GIANTX",
+    "sample_games": 104,
+    "sample_series": 53,
+    "metrics_0_15": {
+      "voidgrubs_rate": 0.538,
+      "dragons_rate": 0.471,
+      "objective_priority": "Balanced-Objective",
+      "gd15": -228,
+      "first_blood_rate": 0.5,
+      "lane_resource_tilt": {
+        "top": 0.34,
+        "mid": 0.32,
+        "bot": 0.34
+      }
+    },
+    "metric_coverage": {
+      "gd15_games": 104,
+      "first_blood_games": 104,
+      "voidgrub_games": 104,
+      "first_dragon_games": 104,
+      "turret_plate_games": 95
+    },
+    "side_tendencies": {
+      "blue_games": 53,
+      "blue_win_rate": 0.528,
+      "red_games": 51,
+      "red_win_rate": 0.412,
+      "blue_first_picks": [
+        {
+          "champion_id": "Azir",
+          "champion_name": "Azir",
+          "count": 6,
+          "rate": 0.113
+        },
+        {
+          "champion_id": "Varus",
+          "champion_name": "Varus",
+          "count": 6,
+          "rate": 0.113
+        },
+        {
+          "champion_id": "Vi",
+          "champion_name": "Vi",
+          "count": 5,
+          "rate": 0.094
+        }
+      ],
+      "red_first_bans": [
+        {
+          "champion_id": "Orianna",
+          "champion_name": "Orianna",
+          "count": 13,
+          "rate": 0.255
+        },
+        {
+          "champion_id": "Varus",
+          "champion_name": "Varus",
+          "count": 12,
+          "rate": 0.235
+        },
+        {
+          "champion_id": "Pantheon",
+          "champion_name": "Pantheon",
+          "count": 10,
+          "rate": 0.196
+        }
+      ]
+    },
+    "evidence_series_ids": [
+      "2914472",
+      "2914490",
+      "2914491",
+      "2914494",
+      "2950566",
+      "2950567"
+    ],
+    "counter_takeaways": [
+      "GIANTX wins 53.8% of Voidgrub splits vs. 47.1% 1st Dragons (n=104 GRID games, e.g. Series 2760297, 2748704); contest 6:00 Grubs with top-mid prio.",
+      "GIANTX posts -228 Avg GD@15 and 50.0% First Blood (n=104 tracked, Series 2759578, 2760297), funneling 34% turret-plate pressure to Top while leaving Mid at 32%—punish weak-side Mid before 10:00.",
+      "Side tendencies (52.8% Blue WR vs. 41.2% Red WR): Blue B1 prioritizes Azir (6), Varus (6), while Red Ban1 targets Orianna (13), Varus (12) (Series 2759578, 2759868)."
+    ]
+  },
+  "VIT": {
+    "team_id": "VIT",
+    "grid_team_id": "47370",
+    "team_name": "Team Vitality",
+    "sample_games": 98,
+    "sample_series": 51,
+    "metrics_0_15": {
+      "voidgrubs_rate": 0.541,
+      "dragons_rate": 0.429,
+      "objective_priority": "Voidgrubs-Heavy",
+      "gd15": 207,
+      "first_blood_rate": 0.541,
+      "lane_resource_tilt": {
+        "top": 0.35,
+        "mid": 0.3,
+        "bot": 0.35
+      }
+    },
+    "metric_coverage": {
+      "gd15_games": 98,
+      "first_blood_games": 98,
+      "voidgrub_games": 98,
+      "first_dragon_games": 98,
+      "turret_plate_games": 89
+    },
+    "side_tendencies": {
+      "blue_games": 53,
+      "blue_win_rate": 0.528,
+      "red_games": 45,
+      "red_win_rate": 0.489,
+      "blue_first_picks": [
+        {
+          "champion_id": "Azir",
+          "champion_name": "Azir",
+          "count": 5,
+          "rate": 0.094
+        },
+        {
+          "champion_id": "Rumble",
+          "champion_name": "Rumble",
+          "count": 5,
+          "rate": 0.094
+        },
+        {
+          "champion_id": "Ryze",
+          "champion_name": "Ryze",
+          "count": 4,
+          "rate": 0.075
+        }
+      ],
+      "red_first_bans": [
+        {
+          "champion_id": "Azir",
+          "champion_name": "Azir",
+          "count": 14,
+          "rate": 0.311
+        },
+        {
+          "champion_id": "Varus",
+          "champion_name": "Varus",
+          "count": 13,
+          "rate": 0.289
+        },
+        {
+          "champion_id": "Maokai",
+          "champion_name": "Maokai",
+          "count": 11,
+          "rate": 0.244
+        }
+      ]
+    },
+    "evidence_series_ids": [
+      "2914466",
+      "2914472",
+      "2914484",
+      "2914487",
+      "2949974",
+      "2950566"
+    ],
+    "counter_takeaways": [
+      "Team Vitality wins 54.1% of Voidgrub splits vs. 42.9% 1st Dragons (n=98 GRID games, e.g. Series 2748705, 2748721); contest 6:00 Grubs with top-mid prio.",
+      "Team Vitality posts +207 Avg GD@15 and 54.1% First Blood (n=98 tracked, Series 2759922, 2760259), funneling 35% turret-plate pressure to Top while leaving Mid at 30%—punish weak-side Mid before 10:00.",
+      "Side tendencies (52.8% Blue WR vs. 48.9% Red WR): Blue B1 prioritizes Azir (5), Rumble (5), while Red Ban1 targets Azir (14), Varus (13) (Series 2759562, 2759922)."
+    ]
+  },
+  "TH": {
+    "team_id": "TH",
+    "grid_team_id": "47435",
+    "team_name": "Team Heretics",
+    "sample_games": 86,
+    "sample_series": 47,
+    "metrics_0_15": {
+      "voidgrubs_rate": 0.477,
+      "dragons_rate": 0.477,
+      "objective_priority": "Balanced-Objective",
+      "gd15": -694,
+      "first_blood_rate": 0.477,
+      "lane_resource_tilt": {
+        "top": 0.34,
+        "mid": 0.28,
+        "bot": 0.38
+      }
+    },
+    "metric_coverage": {
+      "gd15_games": 86,
+      "first_blood_games": 86,
+      "voidgrub_games": 86,
+      "first_dragon_games": 86,
+      "turret_plate_games": 77
+    },
+    "side_tendencies": {
+      "blue_games": 46,
+      "blue_win_rate": 0.413,
+      "red_games": 40,
+      "red_win_rate": 0.225,
+      "blue_first_picks": [
+        {
+          "champion_id": "Varus",
+          "champion_name": "Varus",
+          "count": 6,
+          "rate": 0.13
+        },
+        {
+          "champion_id": "Rumble",
+          "champion_name": "Rumble",
+          "count": 4,
+          "rate": 0.087
+        },
+        {
+          "champion_id": "Viktor",
+          "champion_name": "Viktor",
+          "count": 3,
+          "rate": 0.065
+        }
+      ],
+      "red_first_bans": [
+        {
+          "champion_id": "Maokai",
+          "champion_name": "Maokai",
+          "count": 15,
+          "rate": 0.375
+        },
+        {
+          "champion_id": "Kalista",
+          "champion_name": "Kalista",
+          "count": 12,
+          "rate": 0.3
+        },
+        {
+          "champion_id": "Ryze",
+          "champion_name": "Ryze",
+          "count": 9,
+          "rate": 0.225
+        }
+      ]
+    },
+    "evidence_series_ids": [
+      "2914461",
+      "2914463",
+      "2914467",
+      "2914473",
+      "2914483",
+      "2914485"
+    ],
+    "counter_takeaways": [
+      "Team Heretics wins 47.7% of Voidgrub splits vs. 47.7% 1st Dragons (n=86 GRID games, e.g. Series 2759536, 2748730); contest 6:00 Grubs with top-mid prio.",
+      "Team Heretics posts -694 Avg GD@15 and 47.7% First Blood (n=86 tracked, Series 2759536, 2759838), funneling 38% turret-plate pressure to Bot while leaving Mid at 28%—punish weak-side Mid before 10:00.",
+      "Side tendencies (41.3% Blue WR vs. 22.5% Red WR): Blue B1 prioritizes Varus (6), Rumble (4), while Red Ban1 targets Maokai (15), Kalista (12) (Series 2759536, 2759838)."
+    ]
+  },
+  "SHFT": {
+    "team_id": "SHFT",
+    "grid_team_id": "52661",
+    "team_name": "Shifters",
+    "sample_games": 80,
+    "sample_series": 45,
+    "metrics_0_15": {
+      "voidgrubs_rate": 0.362,
+      "dragons_rate": 0.525,
+      "objective_priority": "Dragon-Focused",
+      "gd15": 139,
+      "first_blood_rate": 0.562,
+      "lane_resource_tilt": {
+        "top": 0.33,
+        "mid": 0.3,
+        "bot": 0.37
+      }
+    },
+    "metric_coverage": {
+      "gd15_games": 80,
+      "first_blood_games": 80,
+      "voidgrub_games": 80,
+      "first_dragon_games": 80,
+      "turret_plate_games": 70
+    },
+    "side_tendencies": {
+      "blue_games": 26,
+      "blue_win_rate": 0.462,
+      "red_games": 54,
+      "red_win_rate": 0.296,
+      "blue_first_picks": [
+        {
+          "champion_id": "Maokai",
+          "champion_name": "Maokai",
+          "count": 6,
+          "rate": 0.231
+        },
+        {
+          "champion_id": "Rumble",
+          "champion_name": "Rumble",
+          "count": 3,
+          "rate": 0.115
+        },
+        {
+          "champion_id": "KSante",
+          "champion_name": "K'Sante",
+          "count": 2,
+          "rate": 0.077
+        }
+      ],
+      "red_first_bans": [
+        {
+          "champion_id": "Varus",
+          "champion_name": "Varus",
+          "count": 11,
+          "rate": 0.204
+        },
+        {
+          "champion_id": "Orianna",
+          "champion_name": "Orianna",
+          "count": 11,
+          "rate": 0.204
+        },
+        {
+          "champion_id": "Azir",
+          "champion_name": "Azir",
+          "count": 10,
+          "rate": 0.185
+        }
+      ]
+    },
+    "evidence_series_ids": [
+      "2914469",
+      "2914474",
+      "2914477",
+      "2914480",
+      "2914485",
+      "2914488"
+    ],
+    "counter_takeaways": [
+      "Shifters wins 36.2% of Voidgrub splits vs. 52.5% 1st Dragons (n=80 GRID games, e.g. Series 2759562, 2748703); trade early Grubs to punish their 5:30 Dragon setups.",
+      "Shifters posts +139 Avg GD@15 and 56.2% First Blood (n=80 tracked, Series 2759562, 2760187), funneling 37% turret-plate pressure to Bot while leaving Mid at 30%—punish weak-side Mid before 10:00.",
+      "Side tendencies (46.2% Blue WR vs. 29.6% Red WR): Blue B1 prioritizes Maokai (6), Rumble (3), while Red Ban1 targets Varus (11), Orianna (11) (Series 2759562, 2759908)."
+    ]
+  },
+  "NS": {
+    "team_id": "NS",
+    "grid_team_id": "52747",
+    "team_name": "NONGSHIM RED FORCE",
+    "sample_games": 115,
+    "sample_series": 45,
+    "metrics_0_15": {
+      "voidgrubs_rate": 0.5,
+      "dragons_rate": 0.333,
+      "objective_priority": "Voidgrubs-Heavy",
+      "gd15": -230,
+      "first_blood_rate": 0.513,
+      "lane_resource_tilt": {
+        "top": 0.41,
+        "mid": 0.28,
+        "bot": 0.31
+      }
+    },
+    "metric_coverage": {
+      "gd15_games": 115,
+      "first_blood_games": 115,
+      "voidgrub_games": 114,
+      "first_dragon_games": 111,
+      "turret_plate_games": 103
+    },
+    "side_tendencies": {
+      "blue_games": 64,
+      "blue_win_rate": 0.375,
+      "red_games": 51,
+      "red_win_rate": 0.412,
+      "blue_first_picks": [
+        {
+          "champion_id": "Azir",
+          "champion_name": "Azir",
+          "count": 6,
+          "rate": 0.094
+        },
+        {
+          "champion_id": "Rumble",
+          "champion_name": "Rumble",
+          "count": 5,
+          "rate": 0.078
+        },
+        {
+          "champion_id": "Jayce",
+          "champion_name": "Jayce",
+          "count": 5,
+          "rate": 0.078
+        }
+      ],
+      "red_first_bans": [
+        {
+          "champion_id": "Vi",
+          "champion_name": "Vi",
+          "count": 25,
+          "rate": 0.49
+        },
+        {
+          "champion_id": "Kalista",
+          "champion_name": "Kalista",
+          "count": 24,
+          "rate": 0.471
+        },
+        {
+          "champion_id": "Skarner",
+          "champion_name": "Skarner",
+          "count": 14,
+          "rate": 0.275
+        }
+      ]
+    },
+    "evidence_series_ids": [
+      "2821008",
+      "2821019",
+      "2821022",
+      "2847241",
+      "2847243",
+      "2847245"
+    ],
+    "counter_takeaways": [
+      "NONGSHIM RED FORCE wins 50.0% of Voidgrub splits vs. 33.3% 1st Dragons (n=114 GRID games, e.g. Series 2754339, 2754351); contest 6:00 Grubs with top-mid prio.",
+      "NONGSHIM RED FORCE posts -230 Avg GD@15 and 51.3% First Blood (n=115 tracked, Series 2754339, 2754343), funneling 41% turret-plate pressure to Top while leaving Mid at 28%—punish weak-side Mid before 10:00.",
+      "Side tendencies (37.5% Blue WR vs. 41.2% Red WR): Blue B1 prioritizes Azir (6), Rumble (5), while Red Ban1 targets Vi (25), Kalista (24) (Series 2754339, 2754343)."
+    ]
+  },
+  "DK": {
+    "team_id": "DK",
+    "grid_team_id": "48179",
+    "team_name": "Dplus KIA",
+    "sample_games": 129,
+    "sample_series": 45,
+    "metrics_0_15": {
+      "voidgrubs_rate": 0.419,
+      "dragons_rate": 0.543,
+      "objective_priority": "Dragon-Focused",
+      "gd15": 87,
+      "first_blood_rate": 0.45,
+      "lane_resource_tilt": {
+        "top": 0.35,
+        "mid": 0.21,
+        "bot": 0.44
+      }
+    },
+    "metric_coverage": {
+      "gd15_games": 129,
+      "first_blood_games": 129,
+      "voidgrub_games": 129,
+      "first_dragon_games": 127,
+      "turret_plate_games": 96
+    },
+    "side_tendencies": {
+      "blue_games": 59,
+      "blue_win_rate": 0.61,
+      "red_games": 70,
+      "red_win_rate": 0.5,
+      "blue_first_picks": [
+        {
+          "champion_id": "Azir",
+          "champion_name": "Azir",
+          "count": 6,
+          "rate": 0.102
+        },
+        {
+          "champion_id": "Vi",
+          "champion_name": "Vi",
+          "count": 5,
+          "rate": 0.085
+        },
+        {
+          "champion_id": "Naafiri",
+          "champion_name": "Naafiri",
+          "count": 5,
+          "rate": 0.085
+        }
+      ],
+      "red_first_bans": [
+        {
+          "champion_id": "Azir",
+          "champion_name": "Azir",
+          "count": 32,
+          "rate": 0.457
+        },
+        {
+          "champion_id": "Vi",
+          "champion_name": "Vi",
+          "count": 30,
+          "rate": 0.429
+        },
+        {
+          "champion_id": "Kalista",
+          "champion_name": "Kalista",
+          "count": 21,
+          "rate": 0.3
+        }
+      ]
+    },
+    "evidence_series_ids": [
+      "2847242",
+      "2847244",
+      "2847245",
+      "2847257",
+      "2847262",
+      "2847263"
+    ],
+    "counter_takeaways": [
+      "Dplus KIA wins 41.9% of Voidgrub splits vs. 54.3% 1st Dragons (n=129 GRID games, e.g. Series 2754341, 2754348); trade early Grubs to punish their 5:30 Dragon setups.",
+      "Dplus KIA posts +87 Avg GD@15 and 45.0% First Blood (n=129 tracked, Series 2754341, 2754354), funneling 44% turret-plate pressure to Bot while leaving Mid at 21%—punish weak-side Mid before 10:00.",
+      "Side tendencies (61.0% Blue WR vs. 50.0% Red WR): Blue B1 prioritizes Azir (6), Vi (5), while Red Ban1 targets Azir (32), Vi (30) (Series 2754341, 2754344)."
+    ]
+  },
+  "TL": {
+    "team_id": "TL",
+    "grid_team_id": "47363",
+    "team_name": "Team Liquid Alienware",
+    "sample_games": 113,
+    "sample_series": 46,
+    "metrics_0_15": {
+      "voidgrubs_rate": 0.518,
+      "dragons_rate": 0.496,
+      "objective_priority": "Balanced-Objective",
+      "gd15": 354,
+      "first_blood_rate": 0.549,
+      "lane_resource_tilt": {
+        "top": 0.33,
+        "mid": 0.32,
+        "bot": 0.35
+      }
+    },
+    "metric_coverage": {
+      "gd15_games": 113,
+      "first_blood_games": 113,
+      "voidgrub_games": 112,
+      "first_dragon_games": 113,
+      "turret_plate_games": 105
+    },
+    "side_tendencies": {
+      "blue_games": 68,
+      "blue_win_rate": 0.603,
+      "red_games": 45,
+      "red_win_rate": 0.511,
+      "blue_first_picks": [
+        {
+          "champion_id": "Varus",
+          "champion_name": "Varus",
+          "count": 9,
+          "rate": 0.132
+        },
+        {
+          "champion_id": "Vi",
+          "champion_name": "Vi",
+          "count": 6,
+          "rate": 0.088
+        },
+        {
+          "champion_id": "Ryze",
+          "champion_name": "Ryze",
+          "count": 4,
+          "rate": 0.059
+        }
+      ],
+      "red_first_bans": [
+        {
+          "champion_id": "Yone",
+          "champion_name": "Yone",
+          "count": 20,
+          "rate": 0.444
+        },
+        {
+          "champion_id": "Vi",
+          "champion_name": "Vi",
+          "count": 10,
+          "rate": 0.222
+        },
+        {
+          "champion_id": "Gwen",
+          "champion_name": "Gwen",
+          "count": 9,
+          "rate": 0.2
+        }
+      ]
+    },
+    "evidence_series_ids": [
+      "2953536",
+      "2958255",
+      "2958259",
+      "2958260",
+      "2964589",
+      "3000374"
+    ],
+    "counter_takeaways": [
+      "Team Liquid Alienware wins 51.8% of Voidgrub splits vs. 49.6% 1st Dragons (n=112 GRID games, e.g. Series 2754501, 2754508); contest 6:00 Grubs with top-mid prio.",
+      "Team Liquid Alienware posts +354 Avg GD@15 and 54.9% First Blood (n=113 tracked, Series 2754501, 2754508), funneling 35% turret-plate pressure to Bot while leaving Mid at 32%—punish weak-side Mid before 10:00.",
+      "Side tendencies (60.3% Blue WR vs. 51.1% Red WR): Blue B1 prioritizes Varus (9), Vi (6), while Red Ban1 targets Yone (20), Vi (10) (Series 2754501, 2754508)."
+    ]
+  },
+  "HLE": {
+    "team_id": "HLE",
+    "grid_team_id": "406",
+    "team_name": "Hanwha Life Esports",
+    "sample_games": 113,
+    "sample_series": 42,
+    "metrics_0_15": {
+      "voidgrubs_rate": 0.434,
+      "dragons_rate": 0.464,
+      "objective_priority": "Balanced-Objective",
+      "gd15": 390,
+      "first_blood_rate": 0.496,
+      "lane_resource_tilt": {
+        "top": 0.41,
+        "mid": 0.23,
+        "bot": 0.36
+      }
+    },
+    "metric_coverage": {
+      "gd15_games": 113,
+      "first_blood_games": 113,
+      "voidgrub_games": 113,
+      "first_dragon_games": 112,
+      "turret_plate_games": 97
+    },
+    "side_tendencies": {
+      "blue_games": 50,
+      "blue_win_rate": 0.62,
+      "red_games": 63,
+      "red_win_rate": 0.635,
+      "blue_first_picks": [
+        {
+          "champion_id": "Azir",
+          "champion_name": "Azir",
+          "count": 7,
+          "rate": 0.14
+        },
+        {
+          "champion_id": "Jayce",
+          "champion_name": "Jayce",
+          "count": 5,
+          "rate": 0.1
+        },
+        {
+          "champion_id": "Nidalee",
+          "champion_name": "Nidalee",
+          "count": 4,
+          "rate": 0.08
+        }
+      ],
+      "red_first_bans": [
+        {
+          "champion_id": "Vi",
+          "champion_name": "Vi",
+          "count": 27,
+          "rate": 0.429
+        },
+        {
+          "champion_id": "Azir",
+          "champion_name": "Azir",
+          "count": 22,
+          "rate": 0.349
+        },
+        {
+          "champion_id": "Kalista",
+          "champion_name": "Kalista",
+          "count": 19,
+          "rate": 0.302
+        }
+      ]
+    },
+    "evidence_series_ids": [
+      "2821006",
+      "2821014",
+      "2821019",
+      "2847259",
+      "2847264",
+      "2847267"
+    ],
+    "counter_takeaways": [
+      "Hanwha Life Esports wins 43.4% of Voidgrub splits vs. 46.4% 1st Dragons (n=113 GRID games, e.g. Series 2754346, 2754359); trade early Grubs to punish their 5:30 Dragon setups.",
+      "Hanwha Life Esports posts +390 Avg GD@15 and 49.6% First Blood (n=113 tracked, Series 2754342, 2754346), funneling 41% turret-plate pressure to Top while leaving Mid at 23%—punish weak-side Mid before 10:00.",
+      "Side tendencies (62.0% Blue WR vs. 63.5% Red WR): Blue B1 prioritizes Azir (7), Jayce (5), while Red Ban1 targets Vi (27), Azir (22) (Series 2754342, 2754346)."
+    ]
+  },
+  "KT": {
+    "team_id": "KT",
+    "grid_team_id": "407",
+    "team_name": "KT Rolster",
+    "sample_games": 109,
+    "sample_series": 42,
+    "metrics_0_15": {
+      "voidgrubs_rate": 0.477,
+      "dragons_rate": 0.56,
+      "objective_priority": "Dragon-Focused",
+      "gd15": -332,
+      "first_blood_rate": 0.468,
+      "lane_resource_tilt": {
+        "top": 0.37,
+        "mid": 0.24,
+        "bot": 0.39
+      }
+    },
+    "metric_coverage": {
+      "gd15_games": 109,
+      "first_blood_games": 109,
+      "voidgrub_games": 109,
+      "first_dragon_games": 109,
+      "turret_plate_games": 91
+    },
+    "side_tendencies": {
+      "blue_games": 56,
+      "blue_win_rate": 0.393,
+      "red_games": 53,
+      "red_win_rate": 0.585,
+      "blue_first_picks": [
+        {
+          "champion_id": "Rumble",
+          "champion_name": "Rumble",
+          "count": 6,
+          "rate": 0.107
+        },
+        {
+          "champion_id": "Jayce",
+          "champion_name": "Jayce",
+          "count": 5,
+          "rate": 0.089
+        },
+        {
+          "champion_id": "Kalista",
+          "champion_name": "Kalista",
+          "count": 5,
+          "rate": 0.089
+        }
+      ],
+      "red_first_bans": [
+        {
+          "champion_id": "Vi",
+          "champion_name": "Vi",
+          "count": 33,
+          "rate": 0.623
+        },
+        {
+          "champion_id": "Azir",
+          "champion_name": "Azir",
+          "count": 24,
+          "rate": 0.453
+        },
+        {
+          "champion_id": "Kalista",
+          "champion_name": "Kalista",
+          "count": 16,
+          "rate": 0.302
+        }
+      ]
+    },
+    "evidence_series_ids": [
+      "2821017",
+      "2821022",
+      "2847258",
+      "2847260",
+      "2847264",
+      "2847266"
+    ],
+    "counter_takeaways": [
+      "KT Rolster wins 47.7% of Voidgrub splits vs. 56.0% 1st Dragons (n=109 GRID games, e.g. Series 2754340, 2754346); trade early Grubs to punish their 5:30 Dragon setups.",
+      "KT Rolster posts -332 Avg GD@15 and 46.8% First Blood (n=109 tracked, Series 2754340, 2754346), funneling 39% turret-plate pressure to Bot while leaving Mid at 24%—punish weak-side Mid before 10:00.",
+      "Side tendencies (39.3% Blue WR vs. 58.5% Red WR): Blue B1 prioritizes Rumble (6), Jayce (5), while Red Ban1 targets Vi (33), Azir (24) (Series 2754340, 2754346)."
+    ]
+  },
+  "FLY": {
+    "team_id": "FLY",
+    "grid_team_id": "340",
+    "team_name": "FlyQuest",
+    "sample_games": 113,
+    "sample_series": 44,
+    "metrics_0_15": {
+      "voidgrubs_rate": 0.513,
+      "dragons_rate": 0.549,
+      "objective_priority": "Balanced-Objective",
+      "gd15": 354,
+      "first_blood_rate": 0.469,
+      "lane_resource_tilt": {
+        "top": 0.32,
+        "mid": 0.33,
+        "bot": 0.35
+      }
+    },
+    "metric_coverage": {
+      "gd15_games": 113,
+      "first_blood_games": 113,
+      "voidgrub_games": 113,
+      "first_dragon_games": 113,
+      "turret_plate_games": 107
+    },
+    "side_tendencies": {
+      "blue_games": 49,
+      "blue_win_rate": 0.694,
+      "red_games": 64,
+      "red_win_rate": 0.641,
+      "blue_first_picks": [
+        {
+          "champion_id": "Varus",
+          "champion_name": "Varus",
+          "count": 6,
+          "rate": 0.122
+        },
+        {
+          "champion_id": "Azir",
+          "champion_name": "Azir",
+          "count": 3,
+          "rate": 0.061
+        },
+        {
+          "champion_id": "Ryze",
+          "champion_name": "Ryze",
+          "count": 3,
+          "rate": 0.061
+        }
+      ],
+      "red_first_bans": [
+        {
+          "champion_id": "Varus",
+          "champion_name": "Varus",
+          "count": 21,
+          "rate": 0.328
+        },
+        {
+          "champion_id": "Pantheon",
+          "champion_name": "Pantheon",
+          "count": 19,
+          "rate": 0.297
+        },
+        {
+          "champion_id": "Yone",
+          "champion_name": "Yone",
+          "count": 18,
+          "rate": 0.281
+        }
+      ]
+    },
+    "evidence_series_ids": [
+      "2911126",
+      "2911132",
+      "2953533",
+      "2953535",
+      "2958255",
+      "2964606"
+    ],
+    "counter_takeaways": [
+      "FlyQuest wins 51.3% of Voidgrub splits vs. 54.9% 1st Dragons (n=113 GRID games, e.g. Series 2754504, 2754509); trade early Grubs to punish their 5:30 Dragon setups.",
+      "FlyQuest posts +354 Avg GD@15 and 46.9% First Blood (n=113 tracked, Series 2754504, 2754511), funneling 35% turret-plate pressure to Bot while leaving Top at 32%—punish weak-side Top before 10:00.",
+      "Side tendencies (69.4% Blue WR vs. 64.1% Red WR): Blue B1 prioritizes Varus (6), Azir (3), while Red Ban1 targets Varus (21), Pantheon (19) (Series 2754504, 2754509)."
+    ]
+  },
+  "GEN": {
+    "team_id": "GEN",
+    "grid_team_id": "47558",
+    "team_name": "Gen.G Esports",
+    "sample_games": 115,
+    "sample_series": 42,
+    "metrics_0_15": {
+      "voidgrubs_rate": 0.574,
+      "dragons_rate": 0.548,
+      "objective_priority": "Balanced-Objective",
+      "gd15": 723,
+      "first_blood_rate": 0.496,
+      "lane_resource_tilt": {
+        "top": 0.37,
+        "mid": 0.26,
+        "bot": 0.37
+      }
+    },
+    "metric_coverage": {
+      "gd15_games": 115,
+      "first_blood_games": 115,
+      "voidgrub_games": 115,
+      "first_dragon_games": 115,
+      "turret_plate_games": 90
+    },
+    "side_tendencies": {
+      "blue_games": 44,
+      "blue_win_rate": 0.773,
+      "red_games": 71,
+      "red_win_rate": 0.732,
+      "blue_first_picks": [
+        {
+          "champion_id": "Pantheon",
+          "champion_name": "Pantheon",
+          "count": 5,
+          "rate": 0.114
+        },
+        {
+          "champion_id": "Azir",
+          "champion_name": "Azir",
+          "count": 4,
+          "rate": 0.091
+        },
+        {
+          "champion_id": "Gwen",
+          "champion_name": "Gwen",
+          "count": 4,
+          "rate": 0.091
+        }
+      ],
+      "red_first_bans": [
+        {
+          "champion_id": "Kalista",
+          "champion_name": "Kalista",
+          "count": 38,
+          "rate": 0.535
+        },
+        {
+          "champion_id": "Vi",
+          "champion_name": "Vi",
+          "count": 25,
+          "rate": 0.352
+        },
+        {
+          "champion_id": "Azir",
+          "champion_name": "Azir",
+          "count": 21,
+          "rate": 0.296
+        }
+      ]
+    },
+    "evidence_series_ids": [
+      "2821017",
+      "2821020",
+      "2847260",
+      "2847265",
+      "2847266",
+      "2847267"
+    ],
+    "counter_takeaways": [
+      "Gen.G Esports wins 57.4% of Voidgrub splits vs. 54.8% 1st Dragons (n=115 GRID games, e.g. Series 2754342, 2754347); contest 6:00 Grubs with top-mid prio.",
+      "Gen.G Esports posts +723 Avg GD@15 and 49.6% First Blood (n=115 tracked, Series 2754342, 2754347), funneling 37% turret-plate pressure to Top while leaving Mid at 26%—punish weak-side Mid before 10:00.",
+      "Side tendencies (77.3% Blue WR vs. 73.2% Red WR): Blue B1 prioritizes Pantheon (5), Azir (4), while Red Ban1 targets Kalista (38), Vi (25) (Series 2754342, 2754347)."
+    ]
+  },
+  "T1": {
+    "team_id": "T1",
+    "grid_team_id": "47494",
+    "team_name": "T1",
+    "sample_games": 108,
+    "sample_series": 40,
+    "metrics_0_15": {
+      "voidgrubs_rate": 0.393,
+      "dragons_rate": 0.619,
+      "objective_priority": "Dragon-Focused",
+      "gd15": 547,
+      "first_blood_rate": 0.574,
+      "lane_resource_tilt": {
+        "top": 0.35,
+        "mid": 0.21,
+        "bot": 0.44
+      }
+    },
+    "metric_coverage": {
+      "gd15_games": 108,
+      "first_blood_games": 108,
+      "voidgrub_games": 107,
+      "first_dragon_games": 105,
+      "turret_plate_games": 98
+    },
+    "side_tendencies": {
+      "blue_games": 52,
+      "blue_win_rate": 0.673,
+      "red_games": 56,
+      "red_win_rate": 0.607,
+      "blue_first_picks": [
+        {
+          "champion_id": "Gwen",
+          "champion_name": "Gwen",
+          "count": 6,
+          "rate": 0.115
+        },
+        {
+          "champion_id": "Viktor",
+          "champion_name": "Viktor",
+          "count": 6,
+          "rate": 0.115
+        },
+        {
+          "champion_id": "Rumble",
+          "champion_name": "Rumble",
+          "count": 4,
+          "rate": 0.077
+        }
+      ],
+      "red_first_bans": [
+        {
+          "champion_id": "Azir",
+          "champion_name": "Azir",
+          "count": 25,
+          "rate": 0.446
+        },
+        {
+          "champion_id": "Vi",
+          "champion_name": "Vi",
+          "count": 20,
+          "rate": 0.357
+        },
+        {
+          "champion_id": "Pantheon",
+          "champion_name": "Pantheon",
+          "count": 16,
+          "rate": 0.286
+        }
+      ]
+    },
+    "evidence_series_ids": [
+      "2821014",
+      "2821020",
+      "2847257",
+      "2847259",
+      "2847263",
+      "2847265"
+    ],
+    "counter_takeaways": [
+      "T1 wins 39.3% of Voidgrub splits vs. 61.9% 1st Dragons (n=107 GRID games, e.g. Series 2754345, 2754353); trade early Grubs to punish their 5:30 Dragon setups.",
+      "T1 posts +547 Avg GD@15 and 57.4% First Blood (n=108 tracked, Series 2754341, 2754345), funneling 44% turret-plate pressure to Bot while leaving Mid at 21%—punish weak-side Mid before 10:00.",
+      "Side tendencies (67.3% Blue WR vs. 60.7% Red WR): Blue B1 prioritizes Gwen (6), Viktor (6), while Red Ban1 targets Azir (25), Vi (20) (Series 2754341, 2754345)."
+    ]
+  },
+  "SK": {
+    "team_id": "SK",
+    "grid_team_id": "353",
+    "team_name": "SK Gaming",
+    "sample_games": 66,
+    "sample_series": 41,
+    "metrics_0_15": {
+      "voidgrubs_rate": 0.424,
+      "dragons_rate": 0.439,
+      "objective_priority": "Balanced-Objective",
+      "gd15": -901,
+      "first_blood_rate": 0.47,
+      "lane_resource_tilt": {
+        "top": 0.33,
+        "mid": 0.29,
+        "bot": 0.38
+      }
+    },
+    "metric_coverage": {
+      "gd15_games": 66,
+      "first_blood_games": 66,
+      "voidgrub_games": 66,
+      "first_dragon_games": 66,
+      "turret_plate_games": 61
+    },
+    "side_tendencies": {
+      "blue_games": 36,
+      "blue_win_rate": 0.25,
+      "red_games": 30,
+      "red_win_rate": 0.267,
+      "blue_first_picks": [
+        {
+          "champion_id": "Viktor",
+          "champion_name": "Viktor",
+          "count": 3,
+          "rate": 0.083
+        },
+        {
+          "champion_id": "Rumble",
+          "champion_name": "Rumble",
+          "count": 3,
+          "rate": 0.083
+        },
+        {
+          "champion_id": "Ryze",
+          "champion_name": "Ryze",
+          "count": 3,
+          "rate": 0.083
+        }
+      ],
+      "red_first_bans": [
+        {
+          "champion_id": "Skarner",
+          "champion_name": "Skarner",
+          "count": 8,
+          "rate": 0.267
+        },
+        {
+          "champion_id": "Azir",
+          "champion_name": "Azir",
+          "count": 8,
+          "rate": 0.267
+        },
+        {
+          "champion_id": "Maokai",
+          "champion_name": "Maokai",
+          "count": 7,
+          "rate": 0.233
+        }
+      ]
+    },
+    "evidence_series_ids": [
+      "2914459",
+      "2914465",
+      "2914468",
+      "2914471",
+      "2914475",
+      "2914484"
+    ],
+    "counter_takeaways": [
+      "SK Gaming wins 42.4% of Voidgrub splits vs. 43.9% 1st Dragons (n=66 GRID games, e.g. Series 2759578, 2748708); trade early Grubs to punish their 5:30 Dragon setups.",
+      "SK Gaming posts -901 Avg GD@15 and 47.0% First Blood (n=66 tracked, Series 2760283, 2748706), funneling 38% turret-plate pressure to Bot while leaving Mid at 28%—punish weak-side Mid before 10:00.",
+      "Side tendencies (25.0% Blue WR vs. 26.7% Red WR): Blue B1 prioritizes Viktor (3), Rumble (3), while Red Ban1 targets Skarner (8), Azir (8) (Series 2759578, 2759838)."
+    ]
+  },
+  "BFX": {
+    "team_id": "BFX",
+    "grid_team_id": "4035",
+    "team_name": "BNK FearX",
+    "sample_games": 102,
+    "sample_series": 38,
+    "metrics_0_15": {
+      "voidgrubs_rate": 0.51,
+      "dragons_rate": 0.549,
+      "objective_priority": "Balanced-Objective",
+      "gd15": -165,
+      "first_blood_rate": 0.529,
+      "lane_resource_tilt": {
+        "top": 0.39,
+        "mid": 0.2,
+        "bot": 0.41
+      }
+    },
+    "metric_coverage": {
+      "gd15_games": 102,
+      "first_blood_games": 102,
+      "voidgrub_games": 102,
+      "first_dragon_games": 102,
+      "turret_plate_games": 86
+    },
+    "side_tendencies": {
+      "blue_games": 54,
+      "blue_win_rate": 0.5,
+      "red_games": 48,
+      "red_win_rate": 0.354,
+      "blue_first_picks": [
+        {
+          "champion_id": "Azir",
+          "champion_name": "Azir",
+          "count": 8,
+          "rate": 0.148
+        },
+        {
+          "champion_id": "Rumble",
+          "champion_name": "Rumble",
+          "count": 5,
+          "rate": 0.093
+        },
+        {
+          "champion_id": "Varus",
+          "champion_name": "Varus",
+          "count": 5,
+          "rate": 0.093
+        }
+      ],
+      "red_first_bans": [
+        {
+          "champion_id": "Vi",
+          "champion_name": "Vi",
+          "count": 19,
+          "rate": 0.396
+        },
+        {
+          "champion_id": "Pantheon",
+          "champion_name": "Pantheon",
+          "count": 18,
+          "rate": 0.375
+        },
+        {
+          "champion_id": "Azir",
+          "champion_name": "Azir",
+          "count": 15,
+          "rate": 0.312
+        }
+      ]
+    },
+    "evidence_series_ids": [
+      "2821015",
+      "2821018",
+      "2847242",
+      "2847243",
+      "2847258",
+      "2847262"
+    ],
+    "counter_takeaways": [
+      "BNK FearX wins 51.0% of Voidgrub splits vs. 54.9% 1st Dragons (n=102 GRID games, e.g. Series 2754340, 2754348); trade early Grubs to punish their 5:30 Dragon setups.",
+      "BNK FearX posts -165 Avg GD@15 and 52.9% First Blood (n=102 tracked, Series 2754340, 2754348), funneling 41% turret-plate pressure to Bot while leaving Mid at 20%—punish weak-side Mid before 10:00.",
+      "Side tendencies (50.0% Blue WR vs. 35.4% Red WR): Blue B1 prioritizes Azir (8), Rumble (5), while Red Ban1 targets Vi (19), Pantheon (18) (Series 2754340, 2754347)."
+    ]
+  },
+  "BRO": {
+    "team_id": "BRO",
+    "grid_team_id": "52817",
+    "team_name": "OKSavingsBank BRION",
+    "sample_games": 96,
+    "sample_series": 37,
+    "metrics_0_15": {
+      "voidgrubs_rate": 0.323,
+      "dragons_rate": 0.552,
+      "objective_priority": "Dragon-Focused",
+      "gd15": -508,
+      "first_blood_rate": 0.531,
+      "lane_resource_tilt": {
+        "top": 0.38,
+        "mid": 0.23,
+        "bot": 0.39
+      }
+    },
+    "metric_coverage": {
+      "gd15_games": 96,
+      "first_blood_games": 96,
+      "voidgrub_games": 96,
+      "first_dragon_games": 96,
+      "turret_plate_games": 77
+    },
+    "side_tendencies": {
+      "blue_games": 50,
+      "blue_win_rate": 0.46,
+      "red_games": 46,
+      "red_win_rate": 0.304,
+      "blue_first_picks": [
+        {
+          "champion_id": "Varus",
+          "champion_name": "Varus",
+          "count": 7,
+          "rate": 0.14
+        },
+        {
+          "champion_id": "Azir",
+          "champion_name": "Azir",
+          "count": 6,
+          "rate": 0.12
+        },
+        {
+          "champion_id": "Rumble",
+          "champion_name": "Rumble",
+          "count": 5,
+          "rate": 0.1
+        }
+      ],
+      "red_first_bans": [
+        {
+          "champion_id": "Vi",
+          "champion_name": "Vi",
+          "count": 18,
+          "rate": 0.391
+        },
+        {
+          "champion_id": "Azir",
+          "champion_name": "Azir",
+          "count": 16,
+          "rate": 0.348
+        },
+        {
+          "champion_id": "Gwen",
+          "champion_name": "Gwen",
+          "count": 14,
+          "rate": 0.304
+        }
+      ]
+    },
+    "evidence_series_ids": [
+      "2821007",
+      "2821011",
+      "2821016",
+      "2821023",
+      "2847241",
+      "2847244"
+    ],
+    "counter_takeaways": [
+      "OKSavingsBank BRION wins 32.3% of Voidgrub splits vs. 55.2% 1st Dragons (n=96 GRID games, e.g. Series 2754338, 2754343); trade early Grubs to punish their 5:30 Dragon setups.",
+      "OKSavingsBank BRION posts -508 Avg GD@15 and 53.1% First Blood (n=96 tracked, Series 2754338, 2754343), funneling 39% turret-plate pressure to Bot while leaving Mid at 23%—punish weak-side Mid before 10:00.",
+      "Side tendencies (46.0% Blue WR vs. 30.4% Red WR): Blue B1 prioritizes Varus (7), Azir (6), while Red Ban1 targets Vi (18), Azir (16) (Series 2754338, 2754343)."
+    ]
+  },
+  "100T": {
+    "team_id": "100T",
+    "grid_team_id": "47497",
+    "team_name": "100 Thieves",
+    "sample_games": 69,
+    "sample_series": 29,
+    "metrics_0_15": {
+      "voidgrubs_rate": 0.42,
+      "dragons_rate": 0.58,
+      "objective_priority": "Dragon-Focused",
+      "gd15": -293,
+      "first_blood_rate": 0.464,
+      "lane_resource_tilt": {
+        "top": 0.42,
+        "mid": 0.22,
+        "bot": 0.36
+      }
+    },
+    "metric_coverage": {
+      "gd15_games": 69,
+      "first_blood_games": 69,
+      "voidgrub_games": 69,
+      "first_dragon_games": 69,
+      "turret_plate_games": 61
+    },
+    "side_tendencies": {
+      "blue_games": 33,
+      "blue_win_rate": 0.515,
+      "red_games": 36,
+      "red_win_rate": 0.639,
+      "blue_first_picks": [
+        {
+          "champion_id": "Azir",
+          "champion_name": "Azir",
+          "count": 5,
+          "rate": 0.152
+        },
+        {
+          "champion_id": "Kalista",
+          "champion_name": "Kalista",
+          "count": 3,
+          "rate": 0.091
+        },
+        {
+          "champion_id": "KSante",
+          "champion_name": "K'Sante",
+          "count": 2,
+          "rate": 0.061
+        }
+      ],
+      "red_first_bans": [
+        {
+          "champion_id": "Azir",
+          "champion_name": "Azir",
+          "count": 18,
+          "rate": 0.5
+        },
+        {
+          "champion_id": "Pantheon",
+          "champion_name": "Pantheon",
+          "count": 15,
+          "rate": 0.417
+        },
+        {
+          "champion_id": "Rumble",
+          "champion_name": "Rumble",
+          "count": 9,
+          "rate": 0.25
+        }
+      ]
+    },
+    "evidence_series_ids": [
+      "2825047",
+      "2825048",
+      "2825049",
+      "2825118",
+      "2825121",
+      "2825122"
+    ],
+    "counter_takeaways": [
+      "100 Thieves wins 42.0% of Voidgrub splits vs. 58.0% 1st Dragons (n=69 GRID games, e.g. Series 2754502, 2754508); trade early Grubs to punish their 5:30 Dragon setups.",
+      "100 Thieves posts -293 Avg GD@15 and 46.4% First Blood (n=69 tracked, Series 2754502, 2754508), funneling 42% turret-plate pressure to Top while leaving Mid at 22%—punish weak-side Mid before 10:00.",
+      "Side tendencies (51.5% Blue WR vs. 63.9% Red WR): Blue B1 prioritizes Azir (5), Kalista (3), while Red Ban1 targets Azir (18), Pantheon (15) (Series 2754502, 2754508)."
+    ]
+  }
+}

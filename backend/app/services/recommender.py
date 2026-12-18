@@ -1,8 +1,6 @@
-"""Dual-axis BP Recommendation Engine: current_win_delta + fearless_tax."""
+"""Dual-axis BP Recommendation Engine: GRID-trained current_win_delta + fearless_tax."""
 
 from __future__ import annotations
-
-from functools import lru_cache
 
 from app.models.win_model import WinDeltaModel
 from app.schemas import (
@@ -17,12 +15,12 @@ from app.services.draft_engine import (
     HIGH_MASTERY_THRESHOLD,
     DraftValidationError,
     evaluate_draft,
+    get_shared_win_model,
 )
 
 
-@lru_cache(maxsize=1)
 def get_win_model() -> WinDeltaModel:
-    return WinDeltaModel()
+    return get_shared_win_model()
 
 
 def _compute_fearless_tax(
@@ -38,7 +36,6 @@ def _compute_fearless_tax(
     tax = 0.08
     tags: list[str] = []
 
-    # 1. Opponent pool pinch: does taking/banning this champion squeeze an enemy player's high-mastery pool?
     for ep in enemy_players:
         hm_entries = [e for e in ep.champion_pool if e.mastery_score >= HIGH_MASTERY_THRESHOLD]
         rem_hm = [e.champion_id for e in hm_entries if e.champion_id not in unavailable]
@@ -54,7 +51,6 @@ def _compute_fearless_tax(
                 tax += 0.24 * remaining_games_factor
                 tags.append(f"Squeezes {ep.name}'s {ep.role.upper()} comfort pool")
 
-    # 2. Ally pool protection (especially on pick): secure scarce comfort champion before Ban2/next games
     if action_type == "pick":
         for ap in acting_players:
             hm_entries = [e for e in ap.champion_pool if e.mastery_score >= HIGH_MASTERY_THRESHOLD]
@@ -66,12 +62,11 @@ def _compute_fearless_tax(
                 else:
                     tax += 0.16 * remaining_games_factor
 
-    # 3. Multi-role flex value in Fearless BO5
     if len(candidate.roles) >= 2:
         tax += 0.14 * remaining_games_factor
         tags.append(f"Flex pick ({'/'.join(r.upper() for r in candidate.roles[:2])})")
 
-    return round(min(1.0, tax), 4), tags
+    return round(min(1.0, max(0.0, tax)), 4), tags
 
 
 def _build_reason_tags(
@@ -82,7 +77,6 @@ def _build_reason_tags(
 ) -> list[str]:
     reasons: list[str] = []
 
-    # Prioritize Fearless tax insights first
     for t in tax_tags:
         if t not in reasons:
             reasons.append(t)
@@ -98,7 +92,7 @@ def _build_reason_tags(
     elif win_signals["cc_gain"] > 0:
         reasons.append("Strengthens teamfight CC chain")
 
-    if win_signals["mastery"] >= 0.80:
+    if win_signals["mastery"] >= 0.78:
         label = "Opponent signature pick" if action_type == "ban" else "High-mastery comfort"
         reasons.append(f"{label} ({int(win_signals['mastery'] * 100)}%)")
 
@@ -108,6 +102,57 @@ def _build_reason_tags(
         reasons.append(f"Comp identity: {' / '.join(candidate.tags[:2])}")
 
     return reasons[:3]
+
+
+def score_single_candidate(
+    champion_id: str,
+    req: RecommendRequest,
+    store: DataStore,
+) -> tuple[float, float]:
+    """Return (current_win_delta, fearless_tax) for a specific candidate champion at current draft state."""
+    state = evaluate_draft(req, store)
+    if state.is_complete or state.next_slot is None:
+        return 0.0, 0.0
+    slot = state.next_slot
+    acting_side = slot.side
+    acting_team_id = state.blue_team_id if acting_side == "blue" else state.red_team_id
+    enemy_team_id = state.red_team_id if acting_side == "blue" else state.blue_team_id
+
+    unavailable = (
+        set(state.fearless_locked)
+        | set(state.blue_bans)
+        | set(state.red_bans)
+        | set(state.blue_picks)
+        | set(state.red_picks)
+    )
+    ally_pick_ids = state.blue_picks if acting_side == "blue" else state.red_picks
+    enemy_pick_ids = state.red_picks if acting_side == "blue" else state.blue_picks
+    ally_picks = [store.champions[cid] for cid in ally_pick_ids if cid in store.champions]
+    enemy_picks = [store.champions[cid] for cid in enemy_pick_ids if cid in store.champions]
+    acting_players = store.players_by_team.get(acting_team_id, [])
+    enemy_players = store.players_by_team.get(enemy_team_id, [])
+
+    champ = store.champions[champion_id]
+    model = get_win_model()
+    win_delta, _ = model.predict_win_delta(
+        candidate=champ,
+        ally_picks=ally_picks,
+        enemy_picks=enemy_picks,
+        acting_players=acting_players,
+        enemy_players=enemy_players,
+        action_type=slot.action_type,
+        fearless_locked=set(state.fearless_locked),
+        champ_macro=store.champion_macro,
+    )
+    tax, _ = _compute_fearless_tax(
+        candidate=champ,
+        acting_players=acting_players,
+        enemy_players=enemy_players,
+        unavailable=unavailable,
+        current_game=state.current_game,
+        action_type=slot.action_type,
+    )
+    return win_delta, tax
 
 
 def recommend_next_action(req: RecommendRequest, store: DataStore) -> RecommendResponse:
@@ -136,7 +181,6 @@ def recommend_next_action(req: RecommendRequest, store: DataStore) -> RecommendR
     acting_players = store.players_by_team.get(acting_team_id, [])
     enemy_players = store.players_by_team.get(enemy_team_id, [])
 
-    # Determine already-filled roles for acting team on pick to avoid over-recommending filled roles
     filled_roles: set[str] = set()
     if slot.action_type == "pick":
         for cid in ally_pick_ids:
@@ -144,13 +188,13 @@ def recommend_next_action(req: RecommendRequest, store: DataStore) -> RecommendR
             if champ and len(champ.roles) == 1:
                 filled_roles.add(champ.roles[0])
 
-    # Pool of relevant champions: pro pools of both teams + meta champions
     pro_relevant_ids: set[str] = set()
     for p in acting_players + enemy_players:
         for e in p.champion_pool:
             pro_relevant_ids.add(e.champion_id)
 
     model = get_win_model()
+    fearless_set = set(state.fearless_locked)
     scored_rows: list[tuple[Champion, float, float, list[str]]] = []
 
     for cid, champ in store.champions.items():
@@ -158,8 +202,8 @@ def recommend_next_action(req: RecommendRequest, store: DataStore) -> RecommendR
             continue
         if req.role_filter and req.role_filter not in champ.roles:
             continue
-        # When no role_filter is given, prioritize pro-relevant pool + high-WR meta champs for crisp recommendations
-        if not req.role_filter and cid not in pro_relevant_ids and champ.base_win_rate < 0.512:
+        presence = float(store.champion_macro.get(cid, {}).get("presence_rate", 0.0))
+        if not req.role_filter and cid not in pro_relevant_ids and presence < 0.05 and champ.base_win_rate < 0.514:
             continue
         if slot.action_type == "pick" and not req.role_filter and filled_roles:
             if all(r in filled_roles for r in champ.roles):
@@ -172,6 +216,8 @@ def recommend_next_action(req: RecommendRequest, store: DataStore) -> RecommendR
             acting_players=acting_players,
             enemy_players=enemy_players,
             action_type=slot.action_type,
+            fearless_locked=fearless_set,
+            champ_macro=store.champion_macro,
         )
         fearless_tax, tax_tags = _compute_fearless_tax(
             candidate=champ,

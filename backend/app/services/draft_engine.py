@@ -1,15 +1,21 @@
-"""BO5 Fearless Draft state machine and Champion Pool Depletion Radar."""
+"""BO5 Fearless Draft state machine, Pool Depletion Radar, and Live 0-15m Map Script."""
 
 from __future__ import annotations
 
+from functools import lru_cache
+from typing import Any
+
+from app.models.win_model import WinDeltaModel
 from app.schemas import (
     Champion,
     CompSummary,
     DraftAction,
     DraftEvaluateResponse,
-    DraftPhase,
     DraftSlot,
     DraftStateRequest,
+    LanePrioItem,
+    LiveMapScript,
+    ObjectiveEdge,
     Player,
     PlayerPoolStatus,
     PoolDepletionAlert,
@@ -21,29 +27,31 @@ from app.services.data_store import DataStore
 HIGH_MASTERY_THRESHOLD = 0.75
 POOL_DEPLETION_LIMIT = 2
 
+
+@lru_cache(maxsize=1)
+def get_shared_win_model() -> WinDeltaModel:
+    return WinDeltaModel()
+
+
 # Standard pro LoL 20-step BP sequence:
 # Ban1[6] -> Pick1[6] -> Ban2[4] -> Pick2[4]
 PRO_DRAFT_SEQUENCE: list[DraftSlot] = [
-    # Ban 1 (6)
     DraftSlot(step_index=0, phase="Ban1", side="blue", action_type="ban"),
     DraftSlot(step_index=1, phase="Ban1", side="red", action_type="ban"),
     DraftSlot(step_index=2, phase="Ban1", side="blue", action_type="ban"),
     DraftSlot(step_index=3, phase="Ban1", side="red", action_type="ban"),
     DraftSlot(step_index=4, phase="Ban1", side="blue", action_type="ban"),
     DraftSlot(step_index=5, phase="Ban1", side="red", action_type="ban"),
-    # Pick 1 (6): B1, R1, R2, B2, B3, R3
     DraftSlot(step_index=6, phase="Pick1", side="blue", action_type="pick"),
     DraftSlot(step_index=7, phase="Pick1", side="red", action_type="pick"),
     DraftSlot(step_index=8, phase="Pick1", side="red", action_type="pick"),
     DraftSlot(step_index=9, phase="Pick1", side="blue", action_type="pick"),
     DraftSlot(step_index=10, phase="Pick1", side="blue", action_type="pick"),
     DraftSlot(step_index=11, phase="Pick1", side="red", action_type="pick"),
-    # Ban 2 (4): R4, B4, R5, B5
     DraftSlot(step_index=12, phase="Ban2", side="red", action_type="ban"),
     DraftSlot(step_index=13, phase="Ban2", side="blue", action_type="ban"),
     DraftSlot(step_index=14, phase="Ban2", side="red", action_type="ban"),
     DraftSlot(step_index=15, phase="Ban2", side="blue", action_type="ban"),
-    # Pick 2 (4): R4, B4, B5, R5
     DraftSlot(step_index=16, phase="Pick2", side="red", action_type="pick"),
     DraftSlot(step_index=17, phase="Pick2", side="blue", action_type="pick"),
     DraftSlot(step_index=18, phase="Pick2", side="blue", action_type="pick"),
@@ -73,7 +81,6 @@ def _evaluate_player_pools(
     players: list[Player],
     side: Side,
     unavailable: set[str],
-    team_picks: set[str],
 ) -> tuple[list[PlayerPoolStatus], list[PoolDepletionAlert]]:
     radar: list[PlayerPoolStatus] = []
     alerts: list[PoolDepletionAlert] = []
@@ -82,8 +89,6 @@ def _evaluate_player_pools(
         high_mastery = [
             e.champion_id for e in player.champion_pool if e.mastery_score >= HIGH_MASTERY_THRESHOLD
         ]
-        # If the team has already picked a champion in this player's pool/role, they are satisfied for this game,
-        # but we still compute remaining available high-mastery pool for transparency across BO5.
         remaining = [cid for cid in high_mastery if cid not in unavailable]
         used_or_banned = [cid for cid in high_mastery if cid in unavailable]
 
@@ -110,7 +115,6 @@ def _evaluate_player_pools(
             )
         )
 
-        # Trigger Pool Depletion Alert when remaining high-mastery <= 2
         if rem_count <= POOL_DEPLETION_LIMIT:
             severity = "critical" if rem_count <= 1 else "watchlist"
             rem_text = ", ".join(remaining) if remaining else "None"
@@ -133,6 +137,146 @@ def _evaluate_player_pools(
             )
 
     return radar, alerts
+
+
+def _summarize_comp(picks: list[Champion]) -> CompSummary:
+    tags = {t for c in picks for t in c.tags}
+    has_engage = "Engage" in tags
+    has_frontline = "Frontline" in tags
+    ap_count = sum(1 for c in picks if c.damage_type == "AP")
+    ad_count = sum(1 for c in picks if c.damage_type == "AD")
+    mixed_count = sum(1 for c in picks if c.damage_type == "Mixed")
+
+    warnings: list[str] = []
+    if len(picks) >= 2:
+        if not has_engage:
+            warnings.append("No Engage")
+        if not has_frontline:
+            warnings.append("No Frontline")
+    if len(picks) >= 3:
+        if ap_count == 0 and mixed_count == 0:
+            warnings.append("Full AD")
+        elif ad_count == 0 and mixed_count == 0:
+            warnings.append("Full AP")
+
+    return CompSummary(
+        has_engage=has_engage,
+        has_frontline=has_frontline,
+        ap_count=ap_count,
+        ad_count=ad_count,
+        mixed_count=mixed_count,
+        warnings=warnings,
+    )
+
+
+def _build_live_map_script(
+    blue_team_id: str,
+    red_team_id: str,
+    blue_champs: list[Champion],
+    red_champs: list[Champion],
+    store: DataStore,
+) -> LiveMapScript:
+    """Link current BP picks + real GRID champion macro profiles & team tendencies into a 0-15m Map Script."""
+    b_scout = store.scouting.get(blue_team_id)
+    r_scout = store.scouting.get(red_team_id)
+    macro = store.champion_macro
+
+    def _lane_score(champs: list[Champion], role_key: str, team_tilt: float) -> float:
+        matched = [c for c in champs if role_key in c.roles]
+        champ_prio = 0.0
+        if matched:
+            champ_prio = sum(float(macro.get(c.id, {}).get("early_lane_prio", 0.0)) for c in matched) / len(matched)
+        # Blend team baseline lane tilt (centered at 0.33) with live drafted champion lane prio
+        return (team_tilt - 0.33) * 1.4 + champ_prio * 0.75
+
+    b_tilt = b_scout.metrics_0_15.lane_resource_tilt if b_scout else None
+    r_tilt = r_scout.metrics_0_15.lane_resource_tilt if r_scout else None
+
+    lane_items: list[LanePrioItem] = []
+    lane_edges: dict[str, float] = {}
+    for lane_label, role_key, attr in (("TOP", "top", "top"), ("MID", "mid", "mid"), ("BOT", "bot", "bot")):
+        bs = _lane_score(blue_champs, role_key, getattr(b_tilt, attr) if b_tilt else 0.33)
+        rs = _lane_score(red_champs, role_key, getattr(r_tilt, attr) if r_tilt else 0.33)
+        diff = round(bs - rs, 3)
+        lane_edges[lane_label] = diff
+        if diff >= 0.06:
+            fav = "blue"
+            lbl = f"{blue_team_id} Prio"
+        elif diff <= -0.06:
+            fav = "red"
+            lbl = f"{red_team_id} Prio"
+        else:
+            fav = "even"
+            lbl = "Even Skill Matchup"
+        lane_items.append(LanePrioItem(lane=lane_label, favored_side=fav, edge_score=diff, label=lbl))
+
+    def _obj_edge(
+        metric_key: str,
+        blue_team_rate: float,
+        red_team_rate: float,
+        lane_bonus: float,
+        obj_name: str,
+    ) -> ObjectiveEdge:
+        b_champ_avg = (
+            sum(float(macro.get(c.id, {}).get(metric_key, 0.5)) for c in blue_champs) / len(blue_champs)
+            if blue_champs
+            else 0.50
+        )
+        r_champ_avg = (
+            sum(float(macro.get(c.id, {}).get(metric_key, 0.5)) for c in red_champs) / len(red_champs)
+            if red_champs
+            else 0.50
+        )
+        raw_blue = 0.50 + (blue_team_rate - red_team_rate) * 0.45 + (b_champ_avg - r_champ_avg) * 0.55 + lane_bonus * 0.15
+        blue_pct = max(25, min(75, int(round(raw_blue * 100))))
+        red_pct = 100 - blue_pct
+        if blue_pct >= 54:
+            fav = "blue"
+            summary = f"{blue_team_id} favored ({blue_pct}%) on {obj_name}"
+        elif red_pct >= 54:
+            fav = "red"
+            summary = f"{red_team_id} favored ({red_pct}%) on {obj_name}"
+        else:
+            fav = "even"
+            summary = f"Contested 50/50 {obj_name} skirmish"
+        return ObjectiveEdge(blue_pct=blue_pct, red_pct=red_pct, favored_side=fav, summary=summary)
+
+    b_grub_r = b_scout.metrics_0_15.voidgrubs_rate if b_scout else 0.50
+    r_grub_r = r_scout.metrics_0_15.voidgrubs_rate if r_scout else 0.50
+    b_drag_r = b_scout.metrics_0_15.dragons_rate if b_scout else 0.50
+    r_drag_r = r_scout.metrics_0_15.dragons_rate if r_scout else 0.50
+
+    grub_edge = _obj_edge("voidgrub_rate", b_grub_r, r_grub_r, (lane_edges["TOP"] + lane_edges["MID"]) / 2.0, "6:00 Voidgrubs")
+    drag_edge = _obj_edge("first_dragon_rate", b_drag_r, r_drag_r, (lane_edges["BOT"] + lane_edges["MID"]) / 2.0, "5:30 1st Dragon")
+
+    # Actionable pro English jungle directive
+    if grub_edge.favored_side == "blue" and drag_edge.favored_side != "blue":
+        jungle_call = (
+            f"{blue_team_id} path bot-to-top for 6:00 Voidgrub control ({grub_edge.blue_pct}% edge); "
+            f"concede 1st Dragon if {red_team_id} commits bot."
+        )
+    elif drag_edge.favored_side == "blue" and grub_edge.favored_side != "blue":
+        jungle_call = (
+            f"{blue_team_id} path top-to-bot to stack 5:30 1st Dragon ({drag_edge.blue_pct}% edge) "
+            f"and punish {red_team_id}'s weak-side bot plates."
+        )
+    elif grub_edge.favored_side == "red":
+        jungle_call = (
+            f"Respect {red_team_id}'s upper-river Voidgrub setup ({grub_edge.red_pct}% edge); "
+            f"{blue_team_id} should trade cross-map 1st Dragon and bot turret plates at 6:00."
+        )
+    else:
+        jungle_call = (
+            f"Balanced river prio—{blue_team_id} jungle should clear toward mid-wave prio at 3:30 "
+            f"and shadow whichever sidelane hits level-6 spike first."
+        )
+
+    return LiveMapScript(
+        lane_prio=lane_items,
+        voidgrub_edge=grub_edge,
+        first_dragon_edge=drag_edge,
+        jungle_call=jungle_call,
+    )
 
 
 def evaluate_draft(req: DraftStateRequest, store: DataStore) -> DraftEvaluateResponse:
@@ -190,14 +334,19 @@ def evaluate_draft(req: DraftStateRequest, store: DataStore) -> DraftEvaluateRes
     blue_players = store.players_by_team.get(req.blue_team_id, [])
     red_players = store.players_by_team.get(req.red_team_id, [])
 
-    blue_radar, blue_alerts = _evaluate_player_pools(blue_players, "blue", unavailable, set(blue_picks))
-    red_radar, red_alerts = _evaluate_player_pools(red_players, "red", unavailable, set(red_picks))
+    blue_radar, blue_alerts = _evaluate_player_pools(blue_players, "blue", unavailable)
+    red_radar, red_alerts = _evaluate_player_pools(red_players, "red", unavailable)
 
     blue_champs = [store.champions[cid] for cid in blue_picks if cid in store.champions]
     red_champs = [store.champions[cid] for cid in red_picks if cid in store.champions]
     blue_comp = _summarize_comp(blue_champs)
     red_comp = _summarize_comp(red_champs)
-    blue_win_prob = _estimate_blue_win_prob(blue_champs, red_champs, blue_players, red_players)
+
+    win_model = get_shared_win_model()
+    blue_win_prob = win_model.predict_blue_win_prob(
+        blue_champs, red_champs, blue_players, red_players, fearless_set, store.champion_macro
+    )
+    map_script = _build_live_map_script(req.blue_team_id, req.red_team_id, blue_champs, red_champs, store)
 
     return DraftEvaluateResponse(
         blue_team_id=req.blue_team_id,
@@ -215,68 +364,7 @@ def evaluate_draft(req: DraftStateRequest, store: DataStore) -> DraftEvaluateRes
         blue_win_prob=blue_win_prob,
         blue_comp=blue_comp,
         red_comp=red_comp,
+        map_script=map_script,
         pool_alerts=blue_alerts + red_alerts,
         pool_radar=blue_radar + red_radar,
     )
-
-
-def _summarize_comp(picks: list[Champion]) -> CompSummary:
-    tags = {t for c in picks for t in c.tags}
-    has_engage = "Engage" in tags
-    has_frontline = "Frontline" in tags
-    ap_count = sum(1 for c in picks if c.damage_type == "AP")
-    ad_count = sum(1 for c in picks if c.damage_type == "AD")
-    mixed_count = sum(1 for c in picks if c.damage_type == "Mixed")
-
-    warnings: list[str] = []
-    if len(picks) >= 2:
-        if not has_engage:
-            warnings.append("No Engage")
-        if not has_frontline:
-            warnings.append("No Frontline")
-    if len(picks) >= 3:
-        if ap_count == 0 and mixed_count == 0:
-            warnings.append("Full AD")
-        elif ad_count == 0 and mixed_count == 0:
-            warnings.append("Full AP")
-
-    return CompSummary(
-        has_engage=has_engage,
-        has_frontline=has_frontline,
-        ap_count=ap_count,
-        ad_count=ad_count,
-        mixed_count=mixed_count,
-        warnings=warnings,
-    )
-
-
-def _estimate_blue_win_prob(
-    blue_champs: list[Champion],
-    red_champs: list[Champion],
-    blue_players: list[Player],
-    red_players: list[Player],
-) -> float:
-    def _team_score(champs: list[Champion], players: list[Player]) -> float:
-        if not champs:
-            return 0.50
-        wr_avg = sum(c.base_win_rate for c in champs) / len(champs)
-        mastery_hits = []
-        for c in champs:
-            best = 0.65
-            for p in players:
-                for e in p.champion_pool:
-                    if e.champion_id == c.id and e.mastery_score > best:
-                        best = e.mastery_score
-            mastery_hits.append(best)
-        mastery_avg = sum(mastery_hits) / len(mastery_hits)
-        comp = _summarize_comp(champs)
-        bonus = 0.012 * (1 if comp.has_engage else 0) + 0.012 * (1 if comp.has_frontline else 0)
-        if comp.ap_count > 0 and comp.ad_count > 0:
-            bonus += 0.010
-        return wr_avg + (mastery_avg - 0.70) * 0.12 + bonus
-
-    # Slight blue-side draft advantage (+0.008) when empty
-    b_score = _team_score(blue_champs, blue_players) + 0.008
-    r_score = _team_score(red_champs, red_players)
-    prob = 0.50 + (b_score - r_score) * 2.2
-    return round(max(0.25, min(0.75, prob)), 3)

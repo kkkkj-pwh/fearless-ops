@@ -1,58 +1,359 @@
 [
   {
-    "id": "C9",
-    "name": "Cloud9",
-    "short_name": "C9",
-    "region": "LTA North",
-    "primary_color": "#00AEEF",
+    "id": "KC",
+    "grid_team_id": "53165",
+    "name": "Karmine Corp",
+    "short_name": "KC",
+    "region": "LEC",
+    "primary_color": "#38BDF8",
+    "sample_games": 160,
+    "sample_series": 64,
     "roster": [
-      "c9_thanatos",
-      "c9_blaber",
-      "c9_loki",
-      "c9_zven",
-      "c9_vulcan"
+      "kc_busio_23604",
+      "kc_yike_24444",
+      "kc_canna_23187",
+      "kc_caliste_21138",
+      "kc_kyeahoo_24557"
     ]
   },
   {
-    "id": "FLY",
-    "name": "FlyQuest",
-    "short_name": "FLY",
-    "region": "LTA North",
-    "primary_color": "#10B981",
+    "id": "MKOI",
+    "grid_team_id": "47619",
+    "name": "Movistar KOI",
+    "short_name": "MKOI",
+    "region": "LEC",
+    "primary_color": "#8B5CF6",
+    "sample_games": 131,
+    "sample_series": 57,
     "roster": [
-      "fly_bwipo",
-      "fly_inspired",
-      "fly_quad",
-      "fly_massu",
-      "fly_busio"
+      "mkoi_supa_20690",
+      "mkoi_elyoya_24521",
+      "mkoi_myrwn_27293",
+      "mkoi_jojopyun_26575",
+      "mkoi_alvaro_21245"
+    ]
+  },
+  {
+    "id": "G2",
+    "grid_team_id": "47380",
+    "name": "G2 Esports",
+    "short_name": "G2",
+    "region": "LEC",
+    "primary_color": "#F43F5E",
+    "sample_games": 117,
+    "sample_series": 55,
+    "roster": [
+      "g2_labrov_22767",
+      "g2_lectest1_123346",
+      "g2_caps_21238",
+      "g2_skewmond_25847",
+      "g2_hanssama_22953"
+    ]
+  },
+  {
+    "id": "FNC",
+    "grid_team_id": "47376",
+    "name": "Fnatic",
+    "short_name": "FNC",
+    "region": "LEC",
+    "primary_color": "#F97316",
+    "sample_games": 116,
+    "sample_series": 55,
+    "roster": [
+      "fnc_upset_24638",
+      "fnc_vladi_23049",
+      "fnc_empyros_27559",
+      "fnc_razork_27244",
+      "fnc_lospa_21623"
+    ]
+  },
+  {
+    "id": "C9",
+    "grid_team_id": "47351",
+    "name": "Cloud9 Kia",
+    "short_name": "C9",
+    "region": "LCS / LTA North",
+    "primary_color": "#00AEEF",
+    "sample_games": 142,
+    "sample_series": 53,
+    "roster": [
+      "c9_vulcan_24843",
+      "c9_tactical_23468",
+      "c9_blaber_24165",
+      "c9_thanatos_22956",
+      "c9_loki_21565"
+    ]
+  },
+  {
+    "id": "GX",
+    "grid_team_id": "53168",
+    "name": "GIANTX",
+    "short_name": "GX",
+    "region": "LEC",
+    "primary_color": "#06B6D4",
+    "sample_games": 104,
+    "sample_series": 53,
+    "roster": [
+      "gx_jackies_21155",
+      "gx_noah_21819",
+      "gx_isma_26519",
+      "gx_lot_26235",
+      "gx_jun_21880"
+    ]
+  },
+  {
+    "id": "VIT",
+    "grid_team_id": "47370",
+    "name": "Team Vitality",
+    "short_name": "VIT",
+    "region": "LEC",
+    "primary_color": "#EAB308",
+    "sample_games": 98,
+    "sample_series": 51,
+    "roster": [
+      "vit_humanoid_25375",
+      "vit_lyncas_21510",
+      "vit_naaknako_26530",
+      "vit_carzzy_25400",
+      "vit_fleshy_25933"
+    ]
+  },
+  {
+    "id": "TH",
+    "grid_team_id": "47435",
+    "name": "Team Heretics",
+    "short_name": "TH",
+    "region": "LEC",
+    "primary_color": "#A855F7",
+    "sample_games": 86,
+    "sample_series": 47,
+    "roster": [
+      "th_daglas_21610",
+      "th_serin_22366",
+      "th_way_23124",
+      "th_tracyn_23774",
+      "th_ice_24080"
+    ]
+  },
+  {
+    "id": "SHFT",
+    "grid_team_id": "52661",
+    "name": "Shifters",
+    "short_name": "SHFT",
+    "region": "LEC",
+    "primary_color": "#EC4899",
+    "sample_games": 80,
+    "sample_series": 45,
+    "roster": [
+      "shft_nuc_27016",
+      "shft_paduck_20760",
+      "shft_trymbi_22338",
+      "shft_sheo_25148",
+      "shft_rooster_20249"
+    ]
+  },
+  {
+    "id": "NS",
+    "grid_team_id": "52747",
+    "name": "NONGSHIM RED FORCE",
+    "short_name": "NS",
+    "region": "LCK",
+    "primary_color": "#DC2626",
+    "sample_games": 115,
+    "sample_series": 45,
+    "roster": [
+      "ns_kingen_23425",
+      "ns_on_25485",
+      "ns_lehends_20972",
+      "ns_calix_21083",
+      "ns_jiwoo_20095"
+    ]
+  },
+  {
+    "id": "DK",
+    "grid_team_id": "48179",
+    "name": "Dplus KIA",
+    "short_name": "DK",
+    "region": "LCK",
+    "primary_color": "#14B8A6",
+    "sample_games": 129,
+    "sample_series": 45,
+    "roster": [
+      "dk_lucid_20038",
+      "dk_showmaker_26409",
+      "dk_beryl_27490",
+      "dk_siwoo_28994",
+      "dk_aiming_27218"
     ]
   },
   {
     "id": "TL",
-    "name": "Team Liquid",
+    "grid_team_id": "47363",
+    "name": "Team Liquid Alienware",
     "short_name": "TL",
-    "region": "LTA North",
+    "region": "LCS / LTA North",
     "primary_color": "#1E40AF",
+    "sample_games": 113,
+    "sample_series": 46,
     "roster": [
-      "tl_impact",
-      "tl_umti",
-      "tl_apa",
-      "tl_yeon",
-      "tl_corejj"
+      "tl_josedeodo_23109",
+      "tl_yeon_21655",
+      "tl_quid_23783",
+      "tl_morgan_23325",
+      "tl_corejj_24153"
+    ]
+  },
+  {
+    "id": "HLE",
+    "grid_team_id": "406",
+    "name": "Hanwha Life Esports",
+    "short_name": "HLE",
+    "region": "LCK",
+    "primary_color": "#F97316",
+    "sample_games": 113,
+    "sample_series": 42,
+    "roster": [
+      "hle_viper_27265",
+      "hle_zeka_23472",
+      "hle_zeus_23596",
+      "hle_delight_20199",
+      "hle_peanut_23810"
+    ]
+  },
+  {
+    "id": "KT",
+    "grid_team_id": "407",
+    "name": "KT Rolster",
+    "short_name": "KT",
+    "region": "LCK",
+    "primary_color": "#EF4444",
+    "sample_games": 109,
+    "sample_series": 42,
+    "roster": [
+      "kt_perfect_20080",
+      "kt_bdd_23012",
+      "kt_cuzz_24669",
+      "kt_deokdam_26978",
+      "kt_peter_21499"
+    ]
+  },
+  {
+    "id": "FLY",
+    "grid_team_id": "340",
+    "name": "FlyQuest",
+    "short_name": "FLY",
+    "region": "LCS / LTA North",
+    "primary_color": "#10B981",
+    "sample_games": 113,
+    "sample_series": 44,
+    "roster": [
+      "fly_gakgos_29034",
+      "fly_massu_26927",
+      "fly_cryogen_20374",
+      "fly_gryffinn_23645",
+      "fly_quad_24908"
+    ]
+  },
+  {
+    "id": "GEN",
+    "grid_team_id": "47558",
+    "name": "Gen.G Esports",
+    "short_name": "GEN",
+    "region": "LCK",
+    "primary_color": "#F59E0B",
+    "sample_games": 115,
+    "sample_series": 42,
+    "roster": [
+      "gen_kiin_21335",
+      "gen_canyon_21233",
+      "gen_duro_22132",
+      "gen_chovy_22958",
+      "gen_ruler_22090"
+    ]
+  },
+  {
+    "id": "T1",
+    "grid_team_id": "47494",
+    "name": "T1",
+    "short_name": "T1",
+    "region": "LCK",
+    "primary_color": "#E11D48",
+    "sample_games": 108,
+    "sample_series": 40,
+    "roster": [
+      "t1_oner_21690",
+      "t1_gumayusi_24427",
+      "t1_faker_20763",
+      "t1_doran_20728",
+      "t1_keria_26121"
+    ]
+  },
+  {
+    "id": "SK",
+    "grid_team_id": "353",
+    "name": "SK Gaming",
+    "short_name": "SK",
+    "region": "LEC",
+    "primary_color": "#3B82F6",
+    "sample_games": 66,
+    "sample_series": 41,
+    "roster": [
+      "sk_fncwunder_28552",
+      "sk_lider_25930",
+      "sk_skeanz_27349",
+      "sk_jopa_24313",
+      "sk_mikyx_23778"
+    ]
+  },
+  {
+    "id": "BFX",
+    "grid_team_id": "4035",
+    "name": "BNK FearX",
+    "short_name": "BFX",
+    "region": "LCK",
+    "primary_color": "#FACC15",
+    "sample_games": 102,
+    "sample_series": 38,
+    "roster": [
+      "bfx_raptor_26187",
+      "bfx_kellin_24955",
+      "bfx_clear_22125",
+      "bfx_diable_27036",
+      "bfx_vicla_25531"
+    ]
+  },
+  {
+    "id": "BRO",
+    "grid_team_id": "52817",
+    "name": "OKSavingsBank BRION",
+    "short_name": "BRO",
+    "region": "LCK",
+    "primary_color": "#16A34A",
+    "sample_games": 96,
+    "sample_series": 37,
+    "roster": [
+      "bro_clozer_26892",
+      "bro_croco_21512",
+      "bro_hype_28898",
+      "bro_morgan_23325",
+      "bro_pollu_22026"
     ]
   },
   {
     "id": "100T",
+    "grid_team_id": "47497",
     "name": "100 Thieves",
     "short_name": "100T",
-    "region": "LTA North",
+    "region": "LCS / LTA North",
     "primary_color": "#EF4444",
+    "sample_games": 69,
+    "sample_series": 29,
     "roster": [
-      "100t_sniper",
-      "100t_river",
-      "100t_quid",
-      "100t_fbi",
-      "100t_eyla"
+      "100t_quid_23783",
+      "100t_fbi_20579",
+      "100t_river_22660",
+      "100t_eyla_21380",
+      "100t_dhokla_21900"
     ]
   }
 ]

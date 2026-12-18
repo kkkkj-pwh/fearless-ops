@@ -1,0 +1,104 @@
+{
+  "split_strategy": "Chronological 80/20 Series Split (Zero Future Leakage)",
+  "train_series": 582,
+  "test_series": 146,
+  "train_games": 1319,
+  "test_games": 378,
+  "train_date_range": [
+    "2025-01-15",
+    "2026-02-02"
+  ],
+  "test_date_range": [
+    "2026-02-02",
+    "2026-10-13"
+  ],
+  "selected_model": "L2 LogisticRegression (Calibrated)",
+  "ablation": {
+    "baseline_meta_plus_side": {
+      "roc_auc": 0.5131,
+      "brier_score": 0.2616,
+      "log_loss": 0.7178,
+      "accuracy": 0.5132
+    },
+    "full_model_with_mastery_comp_fearless": {
+      "roc_auc": 0.6048,
+      "brier_score": 0.2495,
+      "log_loss": 0.6962,
+      "accuracy": 0.5767
+    },
+    "roc_auc_delta": 0.0917,
+    "brier_delta": -0.0121,
+    "log_loss_delta": -0.0216
+  },
+  "model_comparison_holdout": {
+    "L2_LogisticRegression": {
+      "roc_auc": 0.6048,
+      "brier_score": 0.2495,
+      "log_loss": 0.6962,
+      "accuracy": 0.5767
+    },
+    "GradientBoosting": {
+      "roc_auc": 0.5899,
+      "brier_score": 0.2511,
+      "log_loss": 0.6978,
+      "accuracy": 0.5873
+    },
+    "RandomForest": {
+      "roc_auc": 0.5753,
+      "brier_score": 0.2487,
+      "log_loss": 0.6913,
+      "accuracy": 0.545
+    }
+  },
+  "feature_weights": [
+    {
+      "key": "meta_wr_diff",
+      "feature": "Champion Meta Win Rate Delta (Blue - Red)",
+      "weight": 0.5961,
+      "signed_coef": 0.5961,
+      "importance_pct": 49.2
+    },
+    {
+      "key": "mastery_diff",
+      "feature": "Player Champion Mastery Delta (expanding prior)",
+      "weight": 0.4359,
+      "signed_coef": 0.4359,
+      "importance_pct": 36.0
+    },
+    {
+      "key": "fearless_squeeze_diff",
+      "feature": "Fearless Pool Squeeze Advantage (Blue - Red)",
+      "weight": 0.0748,
+      "signed_coef": -0.0748,
+      "importance_pct": 6.2
+    },
+    {
+      "key": "dmg_balance_diff",
+      "feature": "AP/AD Damage Profile Balance Delta",
+      "weight": 0.0501,
+      "signed_coef": 0.0501,
+      "importance_pct": 4.1
+    },
+    {
+      "key": "engage_diff",
+      "feature": "Primary Engage Coverage Delta",
+      "weight": 0.0385,
+      "signed_coef": -0.0385,
+      "importance_pct": 3.2
+    },
+    {
+      "key": "cc_diff",
+      "feature": "Teamfight CC Chain Coverage Delta",
+      "weight": 0.0162,
+      "signed_coef": -0.0162,
+      "importance_pct": 1.3
+    },
+    {
+      "key": "frontline_diff",
+      "feature": "Frontline Durability Coverage Delta",
+      "weight": 0.0007,
+      "signed_coef": -0.0007,
+      "importance_pct": 0.1
+    }
+  ]
+}

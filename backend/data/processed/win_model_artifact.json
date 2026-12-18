@@ -1,0 +1,43 @@
+{
+  "model_type": "StandardScaler + L2 LogisticRegression (scikit-learn)",
+  "trained_on": "Official GRID LoL Pro Event Feeds (2025-2026)",
+  "split_strategy": "Chronological 80/20 Series Split (Zero Future Leakage)",
+  "feature_keys": [
+    "meta_wr_diff",
+    "mastery_diff",
+    "dmg_balance_diff",
+    "engage_diff",
+    "frontline_diff",
+    "cc_diff",
+    "fearless_squeeze_diff"
+  ],
+  "scaler_mean": [
+    -0.001313,
+    0.001593,
+    -0.000569,
+    0.019712,
+    -0.018954,
+    0.026535,
+    0.017741
+  ],
+  "scaler_scale": [
+    0.031357,
+    0.067664,
+    0.035764,
+    0.514747,
+    0.363754,
+    0.543813,
+    0.376997
+  ],
+  "coef": [
+    0.596092,
+    0.435915,
+    0.050139,
+    -0.038483,
+    -0.00067,
+    -0.01622,
+    -0.074771
+  ],
+  "intercept": 0.080984,
+  "blue_side_base_wr": 0.5171
+}

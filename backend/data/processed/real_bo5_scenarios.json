@@ -1,0 +1,727 @@
+[
+  {
+    "scenario_id": "grid-2953533-g5",
+    "series_id": "2953533",
+    "title": "FlyQuest vs. Cloud9 Kia (LCS - Split 2 2026 · Game 5)",
+    "event": "LCS - Split 2 2026",
+    "stage": "Playoffs",
+    "date": "2026-05-23",
+    "best_of": 5,
+    "blue_team_id": "FLY",
+    "red_team_id": "C9",
+    "current_game": 5,
+    "score": {
+      "FLY": 2,
+      "C9": 2
+    },
+    "fearless_locked_count": 40,
+    "previous_games": [
+      {
+        "game_number": 1,
+        "blue_team_id": "FLY",
+        "red_team_id": "C9",
+        "winner_team_id": "C9",
+        "blue_picks": [
+          "Rumble",
+          "Lucian",
+          "Milio",
+          "XinZhao",
+          "Viktor"
+        ],
+        "red_picks": [
+          "Cassiopeia",
+          "Nami",
+          "Corki",
+          "LeeSin",
+          "Sion"
+        ]
+      },
+      {
+        "game_number": 2,
+        "blue_team_id": "C9",
+        "red_team_id": "FLY",
+        "winner_team_id": "C9",
+        "blue_picks": [
+          "Annie",
+          "Seraphine",
+          "Ashe",
+          "Naafiri",
+          "Yorick"
+        ],
+        "red_picks": [
+          "Jayce",
+          "Caitlyn",
+          "Bard",
+          "JarvanIV",
+          "Ryze"
+        ]
+      },
+      {
+        "game_number": 3,
+        "blue_team_id": "C9",
+        "red_team_id": "FLY",
+        "winner_team_id": "FLY",
+        "blue_picks": [
+          "Hwei",
+          "Nautilus",
+          "Senna",
+          "Ambessa",
+          "TwistedFate"
+        ],
+        "red_picks": [
+          "KSante",
+          "Sivir",
+          "Lulu",
+          "Shyvana",
+          "Sylas"
+        ]
+      },
+      {
+        "game_number": 4,
+        "blue_team_id": "FLY",
+        "red_team_id": "C9",
+        "winner_team_id": "FLY",
+        "blue_picks": [
+          "Quinn",
+          "Ezreal",
+          "Neeko",
+          "Nocturne",
+          "Taliyah"
+        ],
+        "red_picks": [
+          "Aurora",
+          "Karma",
+          "Yunara",
+          "MonkeyKing",
+          "Renekton"
+        ]
+      }
+    ],
+    "current_game_actions": [
+      {
+        "phase": "Ban1",
+        "side": "blue",
+        "action_type": "ban",
+        "champion_id": "Ziggs"
+      },
+      {
+        "phase": "Ban1",
+        "side": "red",
+        "action_type": "ban",
+        "champion_id": "Nasus"
+      },
+      {
+        "phase": "Ban1",
+        "side": "blue",
+        "action_type": "ban",
+        "champion_id": "Orianna"
+      },
+      {
+        "phase": "Ban1",
+        "side": "red",
+        "action_type": "ban",
+        "champion_id": "Anivia"
+      },
+      {
+        "phase": "Ban1",
+        "side": "blue",
+        "action_type": "ban",
+        "champion_id": "Varus"
+      },
+      {
+        "phase": "Ban1",
+        "side": "red",
+        "action_type": "ban",
+        "champion_id": "Vayne"
+      }
+    ],
+    "actual_pro_pick": {
+      "step_index": 6,
+      "phase": "Pick1",
+      "side": "blue",
+      "action_type": "pick",
+      "team_id": "FLY",
+      "champion_id": "Kalista",
+      "champion_name": "Kalista",
+      "game_winner_team_id": "C9",
+      "actual_outcome": "LOSS"
+    },
+    "is_default": true
+  },
+  {
+    "scenario_id": "grid-2796218-g5",
+    "series_id": "2796218",
+    "title": "FlyQuest vs. Cloud9 Kia (LTA North - Split 2 2025 · Game 5)",
+    "event": "LTA North - Split 2 2025",
+    "stage": "Playoffs",
+    "date": "2025-06-07",
+    "best_of": 5,
+    "blue_team_id": "FLY",
+    "red_team_id": "C9",
+    "current_game": 5,
+    "score": {
+      "FLY": 2,
+      "C9": 2
+    },
+    "fearless_locked_count": 40,
+    "previous_games": [
+      {
+        "game_number": 1,
+        "blue_team_id": "FLY",
+        "red_team_id": "C9",
+        "winner_team_id": "FLY",
+        "blue_picks": [
+          "Alistar",
+          "XinZhao",
+          "Varus",
+          "Chogath",
+          "Cassiopeia"
+        ],
+        "red_picks": [
+          "Rell",
+          "Senna",
+          "Pantheon",
+          "Yorick",
+          "Ryze"
+        ]
+      },
+      {
+        "game_number": 2,
+        "blue_team_id": "C9",
+        "red_team_id": "FLY",
+        "winner_team_id": "FLY",
+        "blue_picks": [
+          "Milio",
+          "Lucian",
+          "Maokai",
+          "Gwen",
+          "Corki"
+        ],
+        "red_picks": [
+          "Renata",
+          "MonkeyKing",
+          "Kalista",
+          "Sett",
+          "Annie"
+        ]
+      },
+      {
+        "game_number": 3,
+        "blue_team_id": "C9",
+        "red_team_id": "FLY",
+        "winner_team_id": "C9",
+        "blue_picks": [
+          "Nautilus",
+          "Kaisa",
+          "Trundle",
+          "Renekton",
+          "Azir"
+        ],
+        "red_picks": [
+          "Bard",
+          "Poppy",
+          "Ezreal",
+          "Nidalee",
+          "Taliyah"
+        ]
+      },
+      {
+        "game_number": 4,
+        "blue_team_id": "FLY",
+        "red_team_id": "C9",
+        "winner_team_id": "C9",
+        "blue_picks": [
+          "Braum",
+          "Naafiri",
+          "KogMaw",
+          "Shen",
+          "Viktor"
+        ],
+        "red_picks": [
+          "Rakan",
+          "Sivir",
+          "Skarner",
+          "Ambessa",
+          "Sylas"
+        ]
+      }
+    ],
+    "current_game_actions": [
+      {
+        "phase": "Ban1",
+        "side": "blue",
+        "action_type": "ban",
+        "champion_id": "Jayce"
+      },
+      {
+        "phase": "Ban1",
+        "side": "red",
+        "action_type": "ban",
+        "champion_id": "Vi"
+      },
+      {
+        "phase": "Ban1",
+        "side": "blue",
+        "action_type": "ban",
+        "champion_id": "Yone"
+      },
+      {
+        "phase": "Ban1",
+        "side": "red",
+        "action_type": "ban",
+        "champion_id": "Neeko"
+      },
+      {
+        "phase": "Ban1",
+        "side": "blue",
+        "action_type": "ban",
+        "champion_id": "Rumble"
+      },
+      {
+        "phase": "Ban1",
+        "side": "red",
+        "action_type": "ban",
+        "champion_id": "Sion"
+      }
+    ],
+    "actual_pro_pick": {
+      "step_index": 6,
+      "phase": "Pick1",
+      "side": "blue",
+      "action_type": "pick",
+      "team_id": "FLY",
+      "champion_id": "Leona",
+      "champion_name": "Leona",
+      "game_winner_team_id": "FLY",
+      "actual_outcome": "WIN"
+    },
+    "is_default": false
+  },
+  {
+    "scenario_id": "grid-2796222-g5",
+    "series_id": "2796222",
+    "title": "Cloud9 Kia vs. FlyQuest (LTA North - Split 2 2025 · Game 5)",
+    "event": "LTA North - Split 2 2025",
+    "stage": "Playoffs",
+    "date": "2025-06-15",
+    "best_of": 5,
+    "blue_team_id": "C9",
+    "red_team_id": "FLY",
+    "current_game": 5,
+    "score": {
+      "C9": 2,
+      "FLY": 2
+    },
+    "fearless_locked_count": 40,
+    "previous_games": [
+      {
+        "game_number": 1,
+        "blue_team_id": "FLY",
+        "red_team_id": "C9",
+        "winner_team_id": "FLY",
+        "blue_picks": [
+          "Neeko",
+          "Sejuani",
+          "Kaisa",
+          "Renekton",
+          "Azir"
+        ],
+        "red_picks": [
+          "Rell",
+          "Varus",
+          "MonkeyKing",
+          "Rumble",
+          "Sylas"
+        ]
+      },
+      {
+        "game_number": 2,
+        "blue_team_id": "C9",
+        "red_team_id": "FLY",
+        "winner_team_id": "C9",
+        "blue_picks": [
+          "Karma",
+          "Ezreal",
+          "Maokai",
+          "Ambessa",
+          "Yone"
+        ],
+        "red_picks": [
+          "Nami",
+          "Trundle",
+          "Lucian",
+          "Aatrox",
+          "Annie"
+        ]
+      },
+      {
+        "game_number": 3,
+        "blue_team_id": "FLY",
+        "red_team_id": "C9",
+        "winner_team_id": "C9",
+        "blue_picks": [
+          "Rakan",
+          "XinZhao",
+          "Smolder",
+          "Sion",
+          "Ryze"
+        ],
+        "red_picks": [
+          "Alistar",
+          "Senna",
+          "Poppy",
+          "Gnar",
+          "Orianna"
+        ]
+      },
+      {
+        "game_number": 4,
+        "blue_team_id": "FLY",
+        "red_team_id": "C9",
+        "winner_team_id": "FLY",
+        "blue_picks": [
+          "Nautilus",
+          "Nocturne",
+          "Corki",
+          "Chogath",
+          "Taliyah"
+        ],
+        "red_picks": [
+          "Braum",
+          "Tristana",
+          "Pantheon",
+          "Jayce",
+          "Aurora"
+        ]
+      }
+    ],
+    "current_game_actions": [
+      {
+        "phase": "Ban1",
+        "side": "blue",
+        "action_type": "ban",
+        "champion_id": "Cassiopeia"
+      },
+      {
+        "phase": "Ban1",
+        "side": "red",
+        "action_type": "ban",
+        "champion_id": "Vi"
+      },
+      {
+        "phase": "Ban1",
+        "side": "blue",
+        "action_type": "ban",
+        "champion_id": "Yorick"
+      },
+      {
+        "phase": "Ban1",
+        "side": "red",
+        "action_type": "ban",
+        "champion_id": "Sivir"
+      },
+      {
+        "phase": "Ban1",
+        "side": "blue",
+        "action_type": "ban",
+        "champion_id": "Sett"
+      },
+      {
+        "phase": "Ban1",
+        "side": "red",
+        "action_type": "ban",
+        "champion_id": "Gwen"
+      }
+    ],
+    "actual_pro_pick": {
+      "step_index": 6,
+      "phase": "Pick1",
+      "side": "blue",
+      "action_type": "pick",
+      "team_id": "C9",
+      "champion_id": "Kalista",
+      "champion_name": "Kalista",
+      "game_winner_team_id": "FLY",
+      "actual_outcome": "LOSS"
+    },
+    "is_default": false
+  },
+  {
+    "scenario_id": "grid-3000374-g4",
+    "series_id": "3000374",
+    "title": "Team Liquid Alienware vs. Cloud9 Kia (LCS - Split 3 2026 · Game 4)",
+    "event": "LCS - Split 3 2026",
+    "stage": "Playoffs",
+    "date": "2026-09-27",
+    "best_of": 5,
+    "blue_team_id": "TL",
+    "red_team_id": "C9",
+    "current_game": 4,
+    "score": {
+      "TL": 2,
+      "C9": 1
+    },
+    "fearless_locked_count": 30,
+    "previous_games": [
+      {
+        "game_number": 1,
+        "blue_team_id": "TL",
+        "red_team_id": "C9",
+        "winner_team_id": "TL",
+        "blue_picks": [
+          "Qiyana",
+          "Jhin",
+          "Viktor",
+          "Rumble",
+          "Alistar"
+        ],
+        "red_picks": [
+          "Rakan",
+          "Lucian",
+          "MonkeyKing",
+          "KSante",
+          "Syndra"
+        ]
+      },
+      {
+        "game_number": 2,
+        "blue_team_id": "TL",
+        "red_team_id": "C9",
+        "winner_team_id": "TL",
+        "blue_picks": [
+          "LeeSin",
+          "Ziggs",
+          "Galio",
+          "Camille",
+          "Nautilus"
+        ],
+        "red_picks": [
+          "Lulu",
+          "Yunara",
+          "XinZhao",
+          "Jax",
+          "Orianna"
+        ]
+      },
+      {
+        "game_number": 3,
+        "blue_team_id": "C9",
+        "red_team_id": "TL",
+        "winner_team_id": "C9",
+        "blue_picks": [
+          "Neeko",
+          "Ezreal",
+          "Naafiri",
+          "Varus",
+          "Ryze"
+        ],
+        "red_picks": [
+          "Vi",
+          "Sivir",
+          "Ahri",
+          "Renekton",
+          "Karma"
+        ]
+      }
+    ],
+    "current_game_actions": [
+      {
+        "phase": "Ban1",
+        "side": "blue",
+        "action_type": "ban",
+        "champion_id": "Cassiopeia"
+      },
+      {
+        "phase": "Ban1",
+        "side": "red",
+        "action_type": "ban",
+        "champion_id": "Nocturne"
+      },
+      {
+        "phase": "Ban1",
+        "side": "blue",
+        "action_type": "ban",
+        "champion_id": "Sylas"
+      },
+      {
+        "phase": "Ban1",
+        "side": "red",
+        "action_type": "ban",
+        "champion_id": "Jayce"
+      },
+      {
+        "phase": "Ban1",
+        "side": "blue",
+        "action_type": "ban",
+        "champion_id": "Kalista"
+      },
+      {
+        "phase": "Ban1",
+        "side": "red",
+        "action_type": "ban",
+        "champion_id": "JarvanIV"
+      }
+    ],
+    "actual_pro_pick": {
+      "step_index": 6,
+      "phase": "Pick1",
+      "side": "blue",
+      "action_type": "pick",
+      "team_id": "TL",
+      "champion_id": "Pantheon",
+      "champion_name": "Pantheon",
+      "game_winner_team_id": "TL",
+      "actual_outcome": "WIN"
+    },
+    "is_default": false
+  },
+  {
+    "scenario_id": "grid-2825047-g5",
+    "series_id": "2825047",
+    "title": "100 Thieves vs. Cloud9 Kia (LTA North - Split 3 2025 · Game 5)",
+    "event": "LTA North - Split 3 2025",
+    "stage": "Round 2",
+    "date": "2025-09-05",
+    "best_of": 5,
+    "blue_team_id": "100T",
+    "red_team_id": "C9",
+    "current_game": 5,
+    "score": {
+      "100T": 2,
+      "C9": 2
+    },
+    "fearless_locked_count": 40,
+    "previous_games": [
+      {
+        "game_number": 1,
+        "blue_team_id": "C9",
+        "red_team_id": "100T",
+        "winner_team_id": "100T",
+        "blue_picks": [
+          "Nautilus",
+          "Corki",
+          "Nocturne",
+          "Galio",
+          "Orianna"
+        ],
+        "red_picks": [
+          "Akali",
+          "Ezreal",
+          "Vi",
+          "Rell",
+          "Rumble"
+        ]
+      },
+      {
+        "game_number": 2,
+        "blue_team_id": "C9",
+        "red_team_id": "100T",
+        "winner_team_id": "C9",
+        "blue_picks": [
+          "Neeko",
+          "Yunara",
+          "Poppy",
+          "Renekton",
+          "Aurora"
+        ],
+        "red_picks": [
+          "Ryze",
+          "Varus",
+          "MonkeyKing",
+          "Bard",
+          "KSante"
+        ]
+      },
+      {
+        "game_number": 3,
+        "blue_team_id": "100T",
+        "red_team_id": "C9",
+        "winner_team_id": "100T",
+        "blue_picks": [
+          "Viktor",
+          "Aphelios",
+          "JarvanIV",
+          "Braum",
+          "Ambessa"
+        ],
+        "red_picks": [
+          "Alistar",
+          "Lucian",
+          "Skarner",
+          "Gnar",
+          "Taliyah"
+        ]
+      },
+      {
+        "game_number": 4,
+        "blue_team_id": "C9",
+        "red_team_id": "100T",
+        "winner_team_id": "C9",
+        "blue_picks": [
+          "Renata",
+          "Sivir",
+          "XinZhao",
+          "Sion",
+          "Sylas"
+        ],
+        "red_picks": [
+          "Viego",
+          "Kaisa",
+          "Sejuani",
+          "Rakan",
+          "Aatrox"
+        ]
+      }
+    ],
+    "current_game_actions": [
+      {
+        "phase": "Ban1",
+        "side": "blue",
+        "action_type": "ban",
+        "champion_id": "Zeri"
+      },
+      {
+        "phase": "Ban1",
+        "side": "red",
+        "action_type": "ban",
+        "champion_id": "Azir"
+      },
+      {
+        "phase": "Ban1",
+        "side": "blue",
+        "action_type": "ban",
+        "champion_id": "Maokai"
+      },
+      {
+        "phase": "Ban1",
+        "side": "red",
+        "action_type": "ban",
+        "champion_id": "Annie"
+      },
+      {
+        "phase": "Ban1",
+        "side": "blue",
+        "action_type": "ban",
+        "champion_id": "Zyra"
+      },
+      {
+        "phase": "Ban1",
+        "side": "red",
+        "action_type": "ban",
+        "champion_id": "Yorick"
+      }
+    ],
+    "actual_pro_pick": {
+      "step_index": 6,
+      "phase": "Pick1",
+      "side": "blue",
+      "action_type": "pick",
+      "team_id": "100T",
+      "champion_id": "Pantheon",
+      "champion_name": "Pantheon",
+      "game_winner_team_id": "100T",
+      "actual_outcome": "WIN"
+    },
+    "is_default": false
+  }
+]

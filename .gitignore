@@ -1,6 +1,10 @@
-# Raw datasets
+# Raw datasets (NEVER commit raw GRID dumps)
 data/raw/*.csv
 data/raw/*.parquet
+backend/data/raw_grid/
+*.jsonl.zst
+*.zst
+*.jsonl
 
 # Python
 .venv/

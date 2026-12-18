@@ -1,8 +1,8 @@
-"""Pydantic schemas and data contracts for FearlessOps API."""
+"""Pydantic schemas and data contracts for FearlessOps API (v2.0 Real GRID Data)."""
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
@@ -32,6 +32,7 @@ class PlayerChampionEntry(BaseModel):
 
 class Player(BaseModel):
     player_id: str
+    grid_player_id: str | None = None
     name: str
     team_id: str
     role: Role
@@ -40,10 +41,13 @@ class Player(BaseModel):
 
 class Team(BaseModel):
     id: str
+    grid_team_id: str | None = None
     name: str
     short_name: str
     region: str
     primary_color: str
+    sample_games: int = 0
+    sample_series: int = 0
     roster: list[str]
 
 
@@ -66,11 +70,40 @@ class Metrics0To15(BaseModel):
     lane_resource_tilt: LaneResourceTilt
 
 
+class MetricCoverage(BaseModel):
+    gd15_games: int = 0
+    first_blood_games: int = 0
+    voidgrub_games: int = 0
+    first_dragon_games: int = 0
+    turret_plate_games: int = 0
+
+
+class TendencyChampion(BaseModel):
+    champion_id: str
+    champion_name: str
+    count: int
+    rate: float
+
+
+class SideTendencies(BaseModel):
+    blue_games: int
+    blue_win_rate: float
+    red_games: int
+    red_win_rate: float
+    blue_first_picks: list[TendencyChampion] = Field(default_factory=list)
+    red_first_bans: list[TendencyChampion] = Field(default_factory=list)
+
+
 class ScoutingCard(BaseModel):
     team_id: str
+    grid_team_id: str | None = None
     team_name: str
     sample_games: int
+    sample_series: int = 0
     metrics_0_15: Metrics0To15
+    metric_coverage: MetricCoverage | None = None
+    side_tendencies: SideTendencies | None = None
+    evidence_series_ids: list[str] = Field(default_factory=list)
     counter_takeaways: list[str] = Field(min_length=3, max_length=3)
 
 
@@ -139,6 +172,27 @@ class CompSummary(BaseModel):
     warnings: list[str]
 
 
+class ObjectiveEdge(BaseModel):
+    blue_pct: int
+    red_pct: int
+    favored_side: Literal["blue", "red", "even"]
+    summary: str
+
+
+class LanePrioItem(BaseModel):
+    lane: Literal["TOP", "MID", "BOT"]
+    favored_side: Literal["blue", "red", "even"]
+    edge_score: float
+    label: str
+
+
+class LiveMapScript(BaseModel):
+    lane_prio: list[LanePrioItem]
+    voidgrub_edge: ObjectiveEdge
+    first_dragon_edge: ObjectiveEdge
+    jungle_call: str
+
+
 class DraftEvaluateResponse(BaseModel):
     blue_team_id: str
     red_team_id: str
@@ -155,6 +209,7 @@ class DraftEvaluateResponse(BaseModel):
     blue_win_prob: float
     blue_comp: CompSummary
     red_comp: CompSummary
+    map_script: LiveMapScript
     pool_alerts: list[PoolDepletionAlert]
     pool_radar: list[PlayerPoolStatus]
 
@@ -193,7 +248,7 @@ class BriefExportRequest(DraftStateRequest):
 class BriefExportResponse(BaseModel):
     title: str
     markdown: str
-    summary: dict
+    summary: dict[str, Any]
 
 
 class FeatureWeight(BaseModel):
@@ -210,16 +265,24 @@ class TransparencyResponse(BaseModel):
     teams_count: int
     players_count: int
     total_scouting_games: int
+    total_grid_series: int = 0
+    total_grid_games: int = 0
     last_imported_match: str | None = None
     model_name: str
     model_description: str
+    split_strategy: str = "Chronological 80/20 Series Split"
+    train_games: int = 0
+    test_games: int = 0
+    holdout_metrics: dict[str, float] = Field(default_factory=dict)
+    ablation: dict[str, Any] = Field(default_factory=dict)
+    model_comparison_holdout: dict[str, Any] = Field(default_factory=dict)
     feature_weights: list[FeatureWeight]
     fearless_tax_formula: str
     fearless_tax_notes: list[str]
 
 
 class GridMatchImportRequest(BaseModel):
-    match_id: str = Field(default="grid-lta-2026-w7-g1")
+    match_id: str = Field(default="GRID-LTA-2026-W8-DEMO")
     team_id: str
     opponent_team_id: str = Field(default="C9")
     gd15: int
@@ -237,9 +300,75 @@ class GridMatchImportResponse(BaseModel):
     updated_scouting: ScoutingCard
 
 
-class InstantDemoResponse(BaseModel):
+class ActualProPick(BaseModel):
+    step_index: int
+    phase: DraftPhase
+    side: Side
+    action_type: ActionType
+    team_id: str
+    champion_id: str
+    champion_name: str
+    game_winner_team_id: str
+    actual_outcome: Literal["WIN", "LOSS"]
+
+
+class RealBO5Scenario(BaseModel):
+    scenario_id: str
     series_id: str
     title: str
+    event: str
+    stage: str
+    date: str
+    best_of: int
+    blue_team_id: str
+    red_team_id: str
+    current_game: int
+    score: dict[str, int]
+    fearless_locked_count: int
+    previous_games: list[PreviousGame]
+    current_game_actions: list[DraftAction]
+    actual_pro_pick: ActualProPick
+    is_default: bool = False
+
+
+class InstantDemoRequest(BaseModel):
+    scenario_id: str | None = None
+    team_id: str | None = None
+
+
+class AuditProPickRequest(BaseModel):
+    scenario_id: str | None = None
+    alpha: float = Field(default=0.6, ge=0.0, le=1.0)
+
+
+class AuditProPickResponse(BaseModel):
+    scenario_id: str
+    series_id: str
+    event: str
+    acting_team_id: str
+    acting_side: Side
+    actual_pick: str
+    actual_pick_name: str
+    actual_outcome: Literal["WIN", "LOSS"]
+    game_winner_team_id: str
+    recommended_pick: str
+    recommended_pick_name: str
+    actual_win_delta: float
+    recommended_win_delta: float
+    win_prob_delta: float
+    actual_fearless_tax: float
+    recommended_fearless_tax: float
+    fearless_tax_delta: float
+    matched_top_pick: bool
+    verdict: str
+
+
+class InstantDemoResponse(BaseModel):
+    series_id: str
+    scenario_id: str | None = None
+    title: str
+    event: str | None = None
+    date: str | None = None
     best_of: int
     score: dict[str, int]
     blue_team: TeamWithRoster
@@ -248,5 +377,6 @@ class InstantDemoResponse(BaseModel):
     red_scouting: ScoutingCard
     previous_games: list[PreviousGame]
     current_game_actions: list[DraftAction]
+    actual_pro_pick: ActualProPick | None = None
     draft_state: DraftEvaluateResponse
     recommendations: RecommendResponse

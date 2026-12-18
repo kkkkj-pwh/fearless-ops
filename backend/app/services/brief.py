@@ -1,4 +1,4 @@
-"""One-click Match Prep Brief exporter (English Markdown + structured summary)."""
+"""One-click Match Prep Brief exporter (English Markdown + structured summary, v2.0 Real GRID Data)."""
 
 from __future__ import annotations
 
@@ -39,6 +39,7 @@ def build_match_prep_brief(req: BriefExportRequest, store: DataStore) -> BriefEx
         f"- **Global Fearless Locked ({len(state.fearless_locked)} Champions)**: {', '.join(state.fearless_locked) if state.fearless_locked else 'None'}",
         f"- **Blue Bans / Picks**: Bans [{', '.join(state.blue_bans) or '-'}] | Picks [{', '.join(state.blue_picks) or '-'}]",
         f"- **Red Bans / Picks**: Bans [{', '.join(state.red_bans) or '-'}] | Picks [{', '.join(state.red_picks) or '-'}]",
+        f"- **Live 0-15m Map Script**: {state.map_script.jungle_call}",
         "",
     ]
 
@@ -63,14 +64,32 @@ def build_match_prep_brief(req: BriefExportRequest, store: DataStore) -> BriefEx
     lines.append("")
 
     opponent_scout = red_scout or blue_scout
-    if opponent_scout:
-        m = opponent_scout.metrics_0_15
+    if opponent_scout and opponent_scout.side_tendencies:
+        st = opponent_scout.side_tendencies
+        bfp = ", ".join(f"{c.champion_name} ({c.count})" for c in st.blue_first_picks) or "N/A"
+        rfb = ", ".join(f"{c.champion_name} ({c.count})" for c in st.red_first_bans) or "N/A"
         lines.extend(
             [
-                f"## 2. Opponent Macro Scouting ({opponent_scout.team_name}, n={opponent_scout.sample_games} Games)",
+                "## Blue vs. Red Draft Tendencies",
+                "",
+                "| Side | Games | Win Rate | Top-3 First-Rotation Priorities |",
+                "| --- | --- | --- | --- |",
+                f"| Blue Side ({opponent_scout.team_id}) | {st.blue_games} | {st.blue_win_rate * 100:.1f}% | B1 Picks: {bfp} |",
+                f"| Red Side ({opponent_scout.team_id}) | {st.red_games} | {st.red_win_rate * 100:.1f}% | Ban1 Targets: {rfb} |",
+                "",
+            ]
+        )
+
+    if opponent_scout:
+        m = opponent_scout.metrics_0_15
+        ev_str = ", ".join(opponent_scout.evidence_series_ids[:4]) if opponent_scout.evidence_series_ids else "GRID Feed"
+        lines.extend(
+            [
+                f"## 2. Opponent Macro Scouting ({opponent_scout.team_name}, n={opponent_scout.sample_games} GRID Games)",
                 f"- **0-15 Min Objective Priority**: `{m.objective_priority}` (Voidgrubs `{m.voidgrubs_rate * 100:.1f}%` vs. 1st Dragon `{m.dragons_rate * 100:.1f}%`)",
                 f"- **Avg GD@15**: `{'+' if m.gd15 >= 0 else ''}{m.gd15}` | **First Blood %**: `{m.first_blood_rate * 100:.1f}%`",
                 f"- **Lane Resource Tilt**: Top `{m.lane_resource_tilt.top * 100:.0f}%` / Mid `{m.lane_resource_tilt.mid * 100:.0f}%` / Bot `{m.lane_resource_tilt.bot * 100:.0f}%`",
+                f"- **GRID Series Provenance**: `{ev_str}`",
                 "- **Actionable Anti-Strat Insights**:",
             ]
         )

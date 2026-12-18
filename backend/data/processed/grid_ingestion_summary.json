@@ -1,0 +1,9 @@
+{
+  "source": "Official GRID LoL Pro Event Feeds (2025-2026 LCK / LEC / LTA / LCS)",
+  "total_series_parsed": 728,
+  "total_valid_games": 1697,
+  "training_games_exported": 1697,
+  "tracked_teams": 21,
+  "tracked_players": 105,
+  "real_bo5_scenarios": 5
+}
