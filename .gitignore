@@ -17,8 +17,12 @@ node_modules/
 frontend/dist/
 frontend/.vite/
 
-# IDE & OS
-.idea/
+# IDE & OS (keep shareable runConfigurations, ignore local private state)
+.idea/*
+!.idea/runConfigurations/
+.idea/workspace.xml
+.idea/usage.statistics.xml
+.idea/shelf/
 *.iml
 .vscode/
 .DS_Store
@@ -27,5 +31,7 @@ Thumbs.db
 
 # Demo & local release bundles
 JUNIE_SHOWCASE_PROMPT.txt
+AIR_TASK_PROMPT.txt
 deploy/*.tar.gz
 LicenseCertificate*.pdf
+*.mp4
