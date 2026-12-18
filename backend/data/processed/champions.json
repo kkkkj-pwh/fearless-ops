@@ -1,0 +1,2670 @@
+[
+  {
+    "id": "Aatrox",
+    "name": "Aatrox",
+    "roles": [
+      "top"
+    ],
+    "tags": [
+      "Frontline",
+      "Skirmisher",
+      "Teamfight"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Aatrox.png",
+    "base_win_rate": 0.509
+  },
+  {
+    "id": "Ahri",
+    "name": "Ahri",
+    "roles": [
+      "mid"
+    ],
+    "tags": [
+      "Pick",
+      "Skirmisher",
+      "Waveclear"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ahri.png",
+    "base_win_rate": 0.514
+  },
+  {
+    "id": "Akali",
+    "name": "Akali",
+    "roles": [
+      "mid",
+      "top"
+    ],
+    "tags": [
+      "Assassin",
+      "Skirmisher",
+      "Dive"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Akali.png",
+    "base_win_rate": 0.504
+  },
+  {
+    "id": "Akshan",
+    "name": "Akshan",
+    "roles": [
+      "bot"
+    ],
+    "tags": [
+      "Hypercarry",
+      "Scaling",
+      "Poke"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Akshan.png",
+    "base_win_rate": 0.489
+  },
+  {
+    "id": "Alistar",
+    "name": "Alistar",
+    "roles": [
+      "sup"
+    ],
+    "tags": [
+      "Engage",
+      "Frontline",
+      "Peel"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Alistar.png",
+    "base_win_rate": 0.512
+  },
+  {
+    "id": "Ambessa",
+    "name": "Ambessa",
+    "roles": [
+      "top",
+      "mid"
+    ],
+    "tags": [
+      "Dive",
+      "Skirmisher",
+      "Frontline"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ambessa.png",
+    "base_win_rate": 0.513
+  },
+  {
+    "id": "Amumu",
+    "name": "Amumu",
+    "roles": [
+      "sup"
+    ],
+    "tags": [
+      "Frontline",
+      "Engage",
+      "CC"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Amumu.png",
+    "base_win_rate": 0.514
+  },
+  {
+    "id": "Anivia",
+    "name": "Anivia",
+    "roles": [
+      "mid"
+    ],
+    "tags": [
+      "Waveclear",
+      "Zone",
+      "Teamfight"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Anivia.png",
+    "base_win_rate": 0.516
+  },
+  {
+    "id": "Annie",
+    "name": "Annie",
+    "roles": [
+      "mid",
+      "sup"
+    ],
+    "tags": [
+      "Waveclear",
+      "Zone",
+      "Teamfight"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Annie.png",
+    "base_win_rate": 0.495
+  },
+  {
+    "id": "Aphelios",
+    "name": "Aphelios",
+    "roles": [
+      "bot"
+    ],
+    "tags": [
+      "Hypercarry",
+      "Scaling",
+      "Teamfight"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Aphelios.png",
+    "base_win_rate": 0.506
+  },
+  {
+    "id": "Ashe",
+    "name": "Ashe",
+    "roles": [
+      "bot",
+      "sup"
+    ],
+    "tags": [
+      "Engage",
+      "Utility",
+      "LaneBully"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ashe.png",
+    "base_win_rate": 0.516
+  },
+  {
+    "id": "AurelionSol",
+    "name": "Aurelion Sol",
+    "roles": [
+      "mid"
+    ],
+    "tags": [
+      "Waveclear",
+      "Zone",
+      "Teamfight"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/AurelionSol.png",
+    "base_win_rate": 0.522
+  },
+  {
+    "id": "Aurora",
+    "name": "Aurora",
+    "roles": [
+      "mid",
+      "top"
+    ],
+    "tags": [
+      "Teamfight",
+      "Skirmisher",
+      "Zone"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Aurora.png",
+    "base_win_rate": 0.516
+  },
+  {
+    "id": "Azir",
+    "name": "Azir",
+    "roles": [
+      "mid"
+    ],
+    "tags": [
+      "Scaling",
+      "Teamfight",
+      "Waveclear"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Azir.png",
+    "base_win_rate": 0.516
+  },
+  {
+    "id": "Bard",
+    "name": "Bard",
+    "roles": [
+      "sup"
+    ],
+    "tags": [
+      "Pick",
+      "Utility",
+      "Roam"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Bard.png",
+    "base_win_rate": 0.514
+  },
+  {
+    "id": "Belveth",
+    "name": "Bel'Veth",
+    "roles": [
+      "top"
+    ],
+    "tags": [
+      "Skirmisher",
+      "Frontline",
+      "Dive"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Belveth.png",
+    "base_win_rate": 0.515
+  },
+  {
+    "id": "Blitzcrank",
+    "name": "Blitzcrank",
+    "roles": [
+      "sup"
+    ],
+    "tags": [
+      "Pick",
+      "Engage",
+      "CC"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Blitzcrank.png",
+    "base_win_rate": 0.507
+  },
+  {
+    "id": "Brand",
+    "name": "Brand",
+    "roles": [
+      "jng",
+      "sup"
+    ],
+    "tags": [
+      "Teamfight",
+      "Zone",
+      "Carry"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Brand.png",
+    "base_win_rate": 0.51
+  },
+  {
+    "id": "Braum",
+    "name": "Braum",
+    "roles": [
+      "sup"
+    ],
+    "tags": [
+      "Peel",
+      "Frontline",
+      "Disengage"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Braum.png",
+    "base_win_rate": 0.515
+  },
+  {
+    "id": "Briar",
+    "name": "Briar",
+    "roles": [
+      "top",
+      "jng"
+    ],
+    "tags": [
+      "Skirmisher",
+      "Frontline",
+      "Dive"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Briar.png",
+    "base_win_rate": 0.506
+  },
+  {
+    "id": "Caitlyn",
+    "name": "Caitlyn",
+    "roles": [
+      "bot"
+    ],
+    "tags": [
+      "LaneBully",
+      "Siege",
+      "Poke"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Caitlyn.png",
+    "base_win_rate": 0.509
+  },
+  {
+    "id": "Camille",
+    "name": "Camille",
+    "roles": [
+      "top",
+      "sup"
+    ],
+    "tags": [
+      "Dive",
+      "Splitpush",
+      "Pick"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Camille.png",
+    "base_win_rate": 0.507
+  },
+  {
+    "id": "Cassiopeia",
+    "name": "Cassiopeia",
+    "roles": [
+      "mid",
+      "top"
+    ],
+    "tags": [
+      "Scaling",
+      "Zone",
+      "Skirmisher"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Cassiopeia.png",
+    "base_win_rate": 0.512
+  },
+  {
+    "id": "Chogath",
+    "name": "Cho'Gath",
+    "roles": [
+      "sup"
+    ],
+    "tags": [
+      "Frontline",
+      "Engage",
+      "CC"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Chogath.png",
+    "base_win_rate": 0.515
+  },
+  {
+    "id": "Corki",
+    "name": "Corki",
+    "roles": [
+      "mid",
+      "bot"
+    ],
+    "tags": [
+      "Poke",
+      "Scaling",
+      "Waveclear"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Corki.png",
+    "base_win_rate": 0.511
+  },
+  {
+    "id": "Darius",
+    "name": "Darius",
+    "roles": [
+      "top",
+      "jng"
+    ],
+    "tags": [
+      "Skirmisher",
+      "Frontline",
+      "Dive"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Darius.png",
+    "base_win_rate": 0.491
+  },
+  {
+    "id": "Diana",
+    "name": "Diana",
+    "roles": [
+      "top",
+      "jng"
+    ],
+    "tags": [
+      "Skirmisher",
+      "Frontline",
+      "Dive"
+    ],
+    "damage_type": "Mixed",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Diana.png",
+    "base_win_rate": 0.512
+  },
+  {
+    "id": "DrMundo",
+    "name": "Dr. Mundo",
+    "roles": [
+      "top",
+      "jng"
+    ],
+    "tags": [
+      "Frontline",
+      "Engage",
+      "CC"
+    ],
+    "damage_type": "Mixed",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/DrMundo.png",
+    "base_win_rate": 0.519
+  },
+  {
+    "id": "Draven",
+    "name": "Draven",
+    "roles": [
+      "bot"
+    ],
+    "tags": [
+      "LaneBully",
+      "EarlyGame",
+      "Carry"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Draven.png",
+    "base_win_rate": 0.508
+  },
+  {
+    "id": "Ekko",
+    "name": "Ekko",
+    "roles": [
+      "mid"
+    ],
+    "tags": [
+      "Assassin",
+      "Pick",
+      "Dive"
+    ],
+    "damage_type": "Mixed",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ekko.png",
+    "base_win_rate": 0.517
+  },
+  {
+    "id": "Elise",
+    "name": "Elise",
+    "roles": [
+      "mid"
+    ],
+    "tags": [
+      "Assassin",
+      "Pick",
+      "Dive"
+    ],
+    "damage_type": "Mixed",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Elise.png",
+    "base_win_rate": 0.513
+  },
+  {
+    "id": "Evelynn",
+    "name": "Evelynn",
+    "roles": [
+      "mid"
+    ],
+    "tags": [
+      "Assassin",
+      "Pick",
+      "Dive"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Evelynn.png",
+    "base_win_rate": 0.489
+  },
+  {
+    "id": "Ezreal",
+    "name": "Ezreal",
+    "roles": [
+      "bot"
+    ],
+    "tags": [
+      "Poke",
+      "Skirmisher",
+      "SafeLane"
+    ],
+    "damage_type": "Mixed",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ezreal.png",
+    "base_win_rate": 0.509
+  },
+  {
+    "id": "Fiddlesticks",
+    "name": "Fiddlesticks",
+    "roles": [
+      "mid",
+      "sup"
+    ],
+    "tags": [
+      "Waveclear",
+      "Zone",
+      "Teamfight"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Fiddlesticks.png",
+    "base_win_rate": 0.517
+  },
+  {
+    "id": "Fiora",
+    "name": "Fiora",
+    "roles": [
+      "top",
+      "jng"
+    ],
+    "tags": [
+      "Skirmisher",
+      "Frontline",
+      "Dive"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Fiora.png",
+    "base_win_rate": 0.508
+  },
+  {
+    "id": "Fizz",
+    "name": "Fizz",
+    "roles": [
+      "mid"
+    ],
+    "tags": [
+      "Assassin",
+      "Pick",
+      "Dive"
+    ],
+    "damage_type": "Mixed",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Fizz.png",
+    "base_win_rate": 0.515
+  },
+  {
+    "id": "Galio",
+    "name": "Galio",
+    "roles": [
+      "mid",
+      "sup"
+    ],
+    "tags": [
+      "Frontline",
+      "Global",
+      "CC"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Galio.png",
+    "base_win_rate": 0.515
+  },
+  {
+    "id": "Gangplank",
+    "name": "Gangplank",
+    "roles": [
+      "top"
+    ],
+    "tags": [
+      "Skirmisher",
+      "Frontline",
+      "Dive"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Gangplank.png",
+    "base_win_rate": 0.508
+  },
+  {
+    "id": "Garen",
+    "name": "Garen",
+    "roles": [
+      "top",
+      "jng"
+    ],
+    "tags": [
+      "Skirmisher",
+      "Frontline",
+      "Dive"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Garen.png",
+    "base_win_rate": 0.509
+  },
+  {
+    "id": "Gnar",
+    "name": "Gnar",
+    "roles": [
+      "top"
+    ],
+    "tags": [
+      "Engage",
+      "Frontline",
+      "Splitpush"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Gnar.png",
+    "base_win_rate": 0.511
+  },
+  {
+    "id": "Gragas",
+    "name": "Gragas",
+    "roles": [
+      "top",
+      "jng",
+      "mid"
+    ],
+    "tags": [
+      "Disengage",
+      "Frontline",
+      "CC"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Gragas.png",
+    "base_win_rate": 0.512
+  },
+  {
+    "id": "Graves",
+    "name": "Graves",
+    "roles": [
+      "bot"
+    ],
+    "tags": [
+      "Hypercarry",
+      "Scaling",
+      "Poke"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Graves.png",
+    "base_win_rate": 0.495
+  },
+  {
+    "id": "Gwen",
+    "name": "Gwen",
+    "roles": [
+      "top"
+    ],
+    "tags": [
+      "Splitpush",
+      "Scaling",
+      "Skirmisher"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Gwen.png",
+    "base_win_rate": 0.508
+  },
+  {
+    "id": "Hecarim",
+    "name": "Hecarim",
+    "roles": [
+      "top",
+      "jng"
+    ],
+    "tags": [
+      "Skirmisher",
+      "Frontline",
+      "Dive"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Hecarim.png",
+    "base_win_rate": 0.509
+  },
+  {
+    "id": "Heimerdinger",
+    "name": "Heimerdinger",
+    "roles": [
+      "mid",
+      "sup"
+    ],
+    "tags": [
+      "Waveclear",
+      "Zone",
+      "Teamfight"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Heimerdinger.png",
+    "base_win_rate": 0.488
+  },
+  {
+    "id": "Hwei",
+    "name": "Hwei",
+    "roles": [
+      "mid",
+      "bot"
+    ],
+    "tags": [
+      "Poke",
+      "Waveclear",
+      "Zone"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Hwei.png",
+    "base_win_rate": 0.511
+  },
+  {
+    "id": "Illaoi",
+    "name": "Illaoi",
+    "roles": [
+      "top",
+      "jng"
+    ],
+    "tags": [
+      "Skirmisher",
+      "Frontline",
+      "Dive"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Illaoi.png",
+    "base_win_rate": 0.484
+  },
+  {
+    "id": "Irelia",
+    "name": "Irelia",
+    "roles": [
+      "top",
+      "jng"
+    ],
+    "tags": [
+      "Skirmisher",
+      "Frontline",
+      "Dive"
+    ],
+    "damage_type": "Mixed",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Irelia.png",
+    "base_win_rate": 0.493
+  },
+  {
+    "id": "Ivern",
+    "name": "Ivern",
+    "roles": [
+      "jng"
+    ],
+    "tags": [
+      "Utility",
+      "Peel",
+      "CC"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ivern.png",
+    "base_win_rate": 0.517
+  },
+  {
+    "id": "Janna",
+    "name": "Janna",
+    "roles": [
+      "sup"
+    ],
+    "tags": [
+      "Utility",
+      "Peel",
+      "CC"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Janna.png",
+    "base_win_rate": 0.5
+  },
+  {
+    "id": "JarvanIV",
+    "name": "Jarvan IV",
+    "roles": [
+      "jng"
+    ],
+    "tags": [
+      "Engage",
+      "Dive",
+      "EarlyGame"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/JarvanIV.png",
+    "base_win_rate": 0.509
+  },
+  {
+    "id": "Jax",
+    "name": "Jax",
+    "roles": [
+      "top",
+      "jng"
+    ],
+    "tags": [
+      "Splitpush",
+      "Dive",
+      "Skirmisher"
+    ],
+    "damage_type": "Mixed",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Jax.png",
+    "base_win_rate": 0.515
+  },
+  {
+    "id": "Jayce",
+    "name": "Jayce",
+    "roles": [
+      "top",
+      "mid"
+    ],
+    "tags": [
+      "Poke",
+      "LaneBully",
+      "Splitpush"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Jayce.png",
+    "base_win_rate": 0.498
+  },
+  {
+    "id": "Jhin",
+    "name": "Jhin",
+    "roles": [
+      "bot"
+    ],
+    "tags": [
+      "Pick",
+      "Utility",
+      "Poke"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Jhin.png",
+    "base_win_rate": 0.514
+  },
+  {
+    "id": "Jinx",
+    "name": "Jinx",
+    "roles": [
+      "bot"
+    ],
+    "tags": [
+      "Hypercarry",
+      "Scaling",
+      "Teamfight"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Jinx.png",
+    "base_win_rate": 0.517
+  },
+  {
+    "id": "KSante",
+    "name": "K'Sante",
+    "roles": [
+      "top"
+    ],
+    "tags": [
+      "Frontline",
+      "Peel",
+      "CC"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/KSante.png",
+    "base_win_rate": 0.518
+  },
+  {
+    "id": "Kaisa",
+    "name": "Kai'Sa",
+    "roles": [
+      "bot"
+    ],
+    "tags": [
+      "Dive",
+      "Hypercarry",
+      "Skirmisher"
+    ],
+    "damage_type": "Mixed",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kaisa.png",
+    "base_win_rate": 0.516
+  },
+  {
+    "id": "Kalista",
+    "name": "Kalista",
+    "roles": [
+      "bot"
+    ],
+    "tags": [
+      "LaneBully",
+      "EarlyGame",
+      "Objective"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kalista.png",
+    "base_win_rate": 0.511
+  },
+  {
+    "id": "Karma",
+    "name": "Karma",
+    "roles": [
+      "sup",
+      "mid"
+    ],
+    "tags": [
+      "Poke",
+      "Utility",
+      "LaneBully"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Karma.png",
+    "base_win_rate": 0.509
+  },
+  {
+    "id": "Karthus",
+    "name": "Karthus",
+    "roles": [
+      "mid"
+    ],
+    "tags": [
+      "Waveclear",
+      "Zone",
+      "Teamfight"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Karthus.png",
+    "base_win_rate": 0.493
+  },
+  {
+    "id": "Kassadin",
+    "name": "Kassadin",
+    "roles": [
+      "mid"
+    ],
+    "tags": [
+      "Assassin",
+      "Pick",
+      "Dive"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kassadin.png",
+    "base_win_rate": 0.503
+  },
+  {
+    "id": "Katarina",
+    "name": "Katarina",
+    "roles": [
+      "mid"
+    ],
+    "tags": [
+      "Assassin",
+      "Pick",
+      "Dive"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Katarina.png",
+    "base_win_rate": 0.513
+  },
+  {
+    "id": "Kayle",
+    "name": "Kayle",
+    "roles": [
+      "bot"
+    ],
+    "tags": [
+      "Hypercarry",
+      "Scaling",
+      "Poke"
+    ],
+    "damage_type": "Mixed",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kayle.png",
+    "base_win_rate": 0.515
+  },
+  {
+    "id": "Kayn",
+    "name": "Kayn",
+    "roles": [
+      "top",
+      "jng"
+    ],
+    "tags": [
+      "Skirmisher",
+      "Frontline",
+      "Dive"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kayn.png",
+    "base_win_rate": 0.5
+  },
+  {
+    "id": "Kennen",
+    "name": "Kennen",
+    "roles": [
+      "top"
+    ],
+    "tags": [
+      "Engage",
+      "Teamfight",
+      "CC"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kennen.png",
+    "base_win_rate": 0.505
+  },
+  {
+    "id": "Khazix",
+    "name": "Kha'Zix",
+    "roles": [
+      "jng"
+    ],
+    "tags": [
+      "Assassin",
+      "Pick",
+      "Dive"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Khazix.png",
+    "base_win_rate": 0.492
+  },
+  {
+    "id": "Kindred",
+    "name": "Kindred",
+    "roles": [
+      "bot"
+    ],
+    "tags": [
+      "Hypercarry",
+      "Scaling",
+      "Poke"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kindred.png",
+    "base_win_rate": 0.487
+  },
+  {
+    "id": "Kled",
+    "name": "Kled",
+    "roles": [
+      "top"
+    ],
+    "tags": [
+      "Skirmisher",
+      "Frontline",
+      "Dive"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kled.png",
+    "base_win_rate": 0.51
+  },
+  {
+    "id": "KogMaw",
+    "name": "Kog'Maw",
+    "roles": [
+      "bot"
+    ],
+    "tags": [
+      "Hypercarry",
+      "Scaling",
+      "Poke"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/KogMaw.png",
+    "base_win_rate": 0.488
+  },
+  {
+    "id": "Leblanc",
+    "name": "LeBlanc",
+    "roles": [
+      "mid"
+    ],
+    "tags": [
+      "Assassin",
+      "Pick",
+      "Dive"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Leblanc.png",
+    "base_win_rate": 0.49
+  },
+  {
+    "id": "LeeSin",
+    "name": "Lee Sin",
+    "roles": [
+      "jng"
+    ],
+    "tags": [
+      "Skirmisher",
+      "Pick",
+      "EarlyGame"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/LeeSin.png",
+    "base_win_rate": 0.504
+  },
+  {
+    "id": "Leona",
+    "name": "Leona",
+    "roles": [
+      "sup"
+    ],
+    "tags": [
+      "Engage",
+      "Frontline",
+      "CC"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Leona.png",
+    "base_win_rate": 0.516
+  },
+  {
+    "id": "Lillia",
+    "name": "Lillia",
+    "roles": [
+      "jng"
+    ],
+    "tags": [
+      "Skirmisher",
+      "Teamfight",
+      "Scaling"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Lillia.png",
+    "base_win_rate": 0.513
+  },
+  {
+    "id": "Lissandra",
+    "name": "Lissandra",
+    "roles": [
+      "mid"
+    ],
+    "tags": [
+      "Waveclear",
+      "Zone",
+      "Teamfight"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Lissandra.png",
+    "base_win_rate": 0.502
+  },
+  {
+    "id": "Locke",
+    "name": "Locke",
+    "roles": [
+      "jng"
+    ],
+    "tags": [
+      "Assassin",
+      "Pick",
+      "Dive"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Locke.png",
+    "base_win_rate": 0.503
+  },
+  {
+    "id": "Lucian",
+    "name": "Lucian",
+    "roles": [
+      "bot",
+      "mid"
+    ],
+    "tags": [
+      "LaneBully",
+      "EarlyGame",
+      "Skirmisher"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Lucian.png",
+    "base_win_rate": 0.508
+  },
+  {
+    "id": "Lulu",
+    "name": "Lulu",
+    "roles": [
+      "sup"
+    ],
+    "tags": [
+      "Peel",
+      "Utility",
+      "Scaling"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Lulu.png",
+    "base_win_rate": 0.512
+  },
+  {
+    "id": "Lux",
+    "name": "Lux",
+    "roles": [
+      "mid",
+      "sup"
+    ],
+    "tags": [
+      "Waveclear",
+      "Zone",
+      "Teamfight"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Lux.png",
+    "base_win_rate": 0.501
+  },
+  {
+    "id": "Malphite",
+    "name": "Malphite",
+    "roles": [
+      "top"
+    ],
+    "tags": [
+      "Frontline",
+      "Engage",
+      "CC"
+    ],
+    "damage_type": "Mixed",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Malphite.png",
+    "base_win_rate": 0.515
+  },
+  {
+    "id": "Malzahar",
+    "name": "Malzahar",
+    "roles": [
+      "mid"
+    ],
+    "tags": [
+      "Waveclear",
+      "Zone",
+      "Teamfight"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Malzahar.png",
+    "base_win_rate": 0.517
+  },
+  {
+    "id": "Maokai",
+    "name": "Maokai",
+    "roles": [
+      "jng",
+      "sup"
+    ],
+    "tags": [
+      "Engage",
+      "Frontline",
+      "CC"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Maokai.png",
+    "base_win_rate": 0.521
+  },
+  {
+    "id": "MasterYi",
+    "name": "Master Yi",
+    "roles": [
+      "top",
+      "jng"
+    ],
+    "tags": [
+      "Skirmisher",
+      "Frontline",
+      "Dive"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/MasterYi.png",
+    "base_win_rate": 0.497
+  },
+  {
+    "id": "Mel",
+    "name": "Mel",
+    "roles": [
+      "mid",
+      "sup"
+    ],
+    "tags": [
+      "Waveclear",
+      "Zone",
+      "Teamfight"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Mel.png",
+    "base_win_rate": 0.502
+  },
+  {
+    "id": "Milio",
+    "name": "Milio",
+    "roles": [
+      "sup"
+    ],
+    "tags": [
+      "Peel",
+      "Utility",
+      "Scaling"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Milio.png",
+    "base_win_rate": 0.514
+  },
+  {
+    "id": "MissFortune",
+    "name": "Miss Fortune",
+    "roles": [
+      "bot"
+    ],
+    "tags": [
+      "Teamfight",
+      "LaneBully",
+      "Zone"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/MissFortune.png",
+    "base_win_rate": 0.513
+  },
+  {
+    "id": "MonkeyKing",
+    "name": "Wukong",
+    "roles": [
+      "top",
+      "jng"
+    ],
+    "tags": [
+      "Skirmisher",
+      "Frontline",
+      "Dive"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/MonkeyKing.png",
+    "base_win_rate": 0.482
+  },
+  {
+    "id": "Mordekaiser",
+    "name": "Mordekaiser",
+    "roles": [
+      "top"
+    ],
+    "tags": [
+      "Frontline",
+      "Skirmisher",
+      "Zone"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Mordekaiser.png",
+    "base_win_rate": 0.504
+  },
+  {
+    "id": "Morgana",
+    "name": "Morgana",
+    "roles": [
+      "sup"
+    ],
+    "tags": [
+      "Utility",
+      "Peel",
+      "CC"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Morgana.png",
+    "base_win_rate": 0.505
+  },
+  {
+    "id": "Naafiri",
+    "name": "Naafiri",
+    "roles": [
+      "jng"
+    ],
+    "tags": [
+      "Assassin",
+      "Pick",
+      "Dive"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Naafiri.png",
+    "base_win_rate": 0.507
+  },
+  {
+    "id": "Nami",
+    "name": "Nami",
+    "roles": [
+      "sup"
+    ],
+    "tags": [
+      "Utility",
+      "Peel",
+      "LaneBully"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nami.png",
+    "base_win_rate": 0.513
+  },
+  {
+    "id": "Nasus",
+    "name": "Nasus",
+    "roles": [
+      "top",
+      "jng"
+    ],
+    "tags": [
+      "Skirmisher",
+      "Frontline",
+      "Dive"
+    ],
+    "damage_type": "Mixed",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nasus.png",
+    "base_win_rate": 0.484
+  },
+  {
+    "id": "Nautilus",
+    "name": "Nautilus",
+    "roles": [
+      "sup"
+    ],
+    "tags": [
+      "Engage",
+      "Frontline",
+      "CC"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nautilus.png",
+    "base_win_rate": 0.513
+  },
+  {
+    "id": "Neeko",
+    "name": "Neeko",
+    "roles": [
+      "mid",
+      "sup"
+    ],
+    "tags": [
+      "Engage",
+      "Teamfight",
+      "CC"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Neeko.png",
+    "base_win_rate": 0.51
+  },
+  {
+    "id": "Nidalee",
+    "name": "Nidalee",
+    "roles": [
+      "jng"
+    ],
+    "tags": [
+      "Poke",
+      "EarlyGame",
+      "Skirmisher"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nidalee.png",
+    "base_win_rate": 0.502
+  },
+  {
+    "id": "Nilah",
+    "name": "Nilah",
+    "roles": [
+      "top",
+      "jng"
+    ],
+    "tags": [
+      "Skirmisher",
+      "Frontline",
+      "Dive"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nilah.png",
+    "base_win_rate": 0.486
+  },
+  {
+    "id": "Nocturne",
+    "name": "Nocturne",
+    "roles": [
+      "jng"
+    ],
+    "tags": [
+      "Dive",
+      "Pick",
+      "Global"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nocturne.png",
+    "base_win_rate": 0.512
+  },
+  {
+    "id": "Nunu",
+    "name": "Nunu & Willump",
+    "roles": [
+      "top"
+    ],
+    "tags": [
+      "Frontline",
+      "Engage",
+      "CC"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nunu.png",
+    "base_win_rate": 0.495
+  },
+  {
+    "id": "Olaf",
+    "name": "Olaf",
+    "roles": [
+      "top",
+      "jng"
+    ],
+    "tags": [
+      "Skirmisher",
+      "Frontline",
+      "Dive"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Olaf.png",
+    "base_win_rate": 0.507
+  },
+  {
+    "id": "Orianna",
+    "name": "Orianna",
+    "roles": [
+      "mid"
+    ],
+    "tags": [
+      "Teamfight",
+      "Waveclear",
+      "Zone"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Orianna.png",
+    "base_win_rate": 0.518
+  },
+  {
+    "id": "Ornn",
+    "name": "Ornn",
+    "roles": [
+      "top"
+    ],
+    "tags": [
+      "Engage",
+      "Frontline",
+      "Scaling"
+    ],
+    "damage_type": "Mixed",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ornn.png",
+    "base_win_rate": 0.519
+  },
+  {
+    "id": "Pantheon",
+    "name": "Pantheon",
+    "roles": [
+      "jng",
+      "sup",
+      "mid"
+    ],
+    "tags": [
+      "EarlyGame",
+      "Pick",
+      "Global"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Pantheon.png",
+    "base_win_rate": 0.508
+  },
+  {
+    "id": "Poppy",
+    "name": "Poppy",
+    "roles": [
+      "jng",
+      "sup",
+      "top"
+    ],
+    "tags": [
+      "Disengage",
+      "Frontline",
+      "CC"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Poppy.png",
+    "base_win_rate": 0.519
+  },
+  {
+    "id": "Pyke",
+    "name": "Pyke",
+    "roles": [
+      "sup"
+    ],
+    "tags": [
+      "Pick",
+      "Assassin",
+      "Roam"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Pyke.png",
+    "base_win_rate": 0.506
+  },
+  {
+    "id": "Qiyana",
+    "name": "Qiyana",
+    "roles": [
+      "mid"
+    ],
+    "tags": [
+      "Assassin",
+      "Pick",
+      "Dive"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Qiyana.png",
+    "base_win_rate": 0.503
+  },
+  {
+    "id": "Quinn",
+    "name": "Quinn",
+    "roles": [
+      "bot"
+    ],
+    "tags": [
+      "Hypercarry",
+      "Scaling",
+      "Poke"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Quinn.png",
+    "base_win_rate": 0.519
+  },
+  {
+    "id": "Rakan",
+    "name": "Rakan",
+    "roles": [
+      "sup"
+    ],
+    "tags": [
+      "Engage",
+      "Peel",
+      "CC"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Rakan.png",
+    "base_win_rate": 0.517
+  },
+  {
+    "id": "Rammus",
+    "name": "Rammus",
+    "roles": [
+      "top"
+    ],
+    "tags": [
+      "Frontline",
+      "Engage",
+      "CC"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Rammus.png",
+    "base_win_rate": 0.51
+  },
+  {
+    "id": "RekSai",
+    "name": "Rek'Sai",
+    "roles": [
+      "top",
+      "jng"
+    ],
+    "tags": [
+      "Skirmisher",
+      "Frontline",
+      "Dive"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/RekSai.png",
+    "base_win_rate": 0.489
+  },
+  {
+    "id": "Rell",
+    "name": "Rell",
+    "roles": [
+      "sup",
+      "jng"
+    ],
+    "tags": [
+      "Engage",
+      "Frontline",
+      "CC"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Rell.png",
+    "base_win_rate": 0.514
+  },
+  {
+    "id": "Renata",
+    "name": "Renata Glasc",
+    "roles": [
+      "sup"
+    ],
+    "tags": [
+      "Disengage",
+      "Peel",
+      "Utility"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Renata.png",
+    "base_win_rate": 0.516
+  },
+  {
+    "id": "Renekton",
+    "name": "Renekton",
+    "roles": [
+      "top"
+    ],
+    "tags": [
+      "Frontline",
+      "LaneBully",
+      "Dive"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Renekton.png",
+    "base_win_rate": 0.506
+  },
+  {
+    "id": "Rengar",
+    "name": "Rengar",
+    "roles": [
+      "jng"
+    ],
+    "tags": [
+      "Assassin",
+      "Pick",
+      "Dive"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Rengar.png",
+    "base_win_rate": 0.507
+  },
+  {
+    "id": "Riven",
+    "name": "Riven",
+    "roles": [
+      "top",
+      "jng"
+    ],
+    "tags": [
+      "Skirmisher",
+      "Frontline",
+      "Dive"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Riven.png",
+    "base_win_rate": 0.491
+  },
+  {
+    "id": "Rumble",
+    "name": "Rumble",
+    "roles": [
+      "top",
+      "mid"
+    ],
+    "tags": [
+      "Teamfight",
+      "Zone",
+      "LaneBully"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Rumble.png",
+    "base_win_rate": 0.522
+  },
+  {
+    "id": "Ryze",
+    "name": "Ryze",
+    "roles": [
+      "mid"
+    ],
+    "tags": [
+      "Waveclear",
+      "Zone",
+      "Teamfight"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ryze.png",
+    "base_win_rate": 0.486
+  },
+  {
+    "id": "Samira",
+    "name": "Samira",
+    "roles": [
+      "bot"
+    ],
+    "tags": [
+      "Hypercarry",
+      "Scaling",
+      "Poke"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Samira.png",
+    "base_win_rate": 0.507
+  },
+  {
+    "id": "Sejuani",
+    "name": "Sejuani",
+    "roles": [
+      "jng"
+    ],
+    "tags": [
+      "Engage",
+      "Frontline",
+      "CC"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Sejuani.png",
+    "base_win_rate": 0.516
+  },
+  {
+    "id": "Senna",
+    "name": "Senna",
+    "roles": [
+      "bot",
+      "sup"
+    ],
+    "tags": [
+      "Scaling",
+      "Utility",
+      "Poke"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Senna.png",
+    "base_win_rate": 0.512
+  },
+  {
+    "id": "Seraphine",
+    "name": "Seraphine",
+    "roles": [
+      "sup"
+    ],
+    "tags": [
+      "Utility",
+      "Peel",
+      "CC"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Seraphine.png",
+    "base_win_rate": 0.511
+  },
+  {
+    "id": "Sett",
+    "name": "Sett",
+    "roles": [
+      "top",
+      "jng"
+    ],
+    "tags": [
+      "Skirmisher",
+      "Frontline",
+      "Dive"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Sett.png",
+    "base_win_rate": 0.501
+  },
+  {
+    "id": "Shaco",
+    "name": "Shaco",
+    "roles": [
+      "jng"
+    ],
+    "tags": [
+      "Assassin",
+      "Pick",
+      "Dive"
+    ],
+    "damage_type": "Mixed",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Shaco.png",
+    "base_win_rate": 0.494
+  },
+  {
+    "id": "Shen",
+    "name": "Shen",
+    "roles": [
+      "sup"
+    ],
+    "tags": [
+      "Frontline",
+      "Engage",
+      "CC"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Shen.png",
+    "base_win_rate": 0.524
+  },
+  {
+    "id": "Shyvana",
+    "name": "Shyvana",
+    "roles": [
+      "top",
+      "jng"
+    ],
+    "tags": [
+      "Skirmisher",
+      "Frontline",
+      "Dive"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Shyvana.png",
+    "base_win_rate": 0.498
+  },
+  {
+    "id": "Singed",
+    "name": "Singed",
+    "roles": [
+      "top"
+    ],
+    "tags": [
+      "Frontline",
+      "Engage",
+      "CC"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Singed.png",
+    "base_win_rate": 0.482
+  },
+  {
+    "id": "Sion",
+    "name": "Sion",
+    "roles": [
+      "top"
+    ],
+    "tags": [
+      "Frontline",
+      "Engage",
+      "CC"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Sion.png",
+    "base_win_rate": 0.503
+  },
+  {
+    "id": "Sivir",
+    "name": "Sivir",
+    "roles": [
+      "bot"
+    ],
+    "tags": [
+      "Hypercarry",
+      "Scaling",
+      "Poke"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Sivir.png",
+    "base_win_rate": 0.517
+  },
+  {
+    "id": "Skarner",
+    "name": "Skarner",
+    "roles": [
+      "jng",
+      "top"
+    ],
+    "tags": [
+      "Engage",
+      "Frontline",
+      "CC"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Skarner.png",
+    "base_win_rate": 0.523
+  },
+  {
+    "id": "Smolder",
+    "name": "Smolder",
+    "roles": [
+      "mid",
+      "bot",
+      "top"
+    ],
+    "tags": [
+      "Scaling",
+      "Poke",
+      "Waveclear"
+    ],
+    "damage_type": "Mixed",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Smolder.png",
+    "base_win_rate": 0.509
+  },
+  {
+    "id": "Sona",
+    "name": "Sona",
+    "roles": [
+      "sup"
+    ],
+    "tags": [
+      "Utility",
+      "Peel",
+      "CC"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Sona.png",
+    "base_win_rate": 0.516
+  },
+  {
+    "id": "Soraka",
+    "name": "Soraka",
+    "roles": [
+      "sup"
+    ],
+    "tags": [
+      "Utility",
+      "Peel",
+      "CC"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Soraka.png",
+    "base_win_rate": 0.497
+  },
+  {
+    "id": "Swain",
+    "name": "Swain",
+    "roles": [
+      "mid",
+      "sup"
+    ],
+    "tags": [
+      "Waveclear",
+      "Zone",
+      "Teamfight"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Swain.png",
+    "base_win_rate": 0.482
+  },
+  {
+    "id": "Sylas",
+    "name": "Sylas",
+    "roles": [
+      "mid",
+      "top"
+    ],
+    "tags": [
+      "Skirmisher",
+      "Dive",
+      "Teamfight"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Sylas.png",
+    "base_win_rate": 0.51
+  },
+  {
+    "id": "Syndra",
+    "name": "Syndra",
+    "roles": [
+      "mid"
+    ],
+    "tags": [
+      "Pick",
+      "LaneBully",
+      "Waveclear"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Syndra.png",
+    "base_win_rate": 0.513
+  },
+  {
+    "id": "TahmKench",
+    "name": "Tahm Kench",
+    "roles": [
+      "sup",
+      "top"
+    ],
+    "tags": [
+      "Peel",
+      "Frontline",
+      "SafeLane"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/TahmKench.png",
+    "base_win_rate": 0.511
+  },
+  {
+    "id": "Taliyah",
+    "name": "Taliyah",
+    "roles": [
+      "mid",
+      "jng"
+    ],
+    "tags": [
+      "Zone",
+      "Pick",
+      "Global"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Taliyah.png",
+    "base_win_rate": 0.515
+  },
+  {
+    "id": "Talon",
+    "name": "Talon",
+    "roles": [
+      "jng"
+    ],
+    "tags": [
+      "Assassin",
+      "Pick",
+      "Dive"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Talon.png",
+    "base_win_rate": 0.496
+  },
+  {
+    "id": "Taric",
+    "name": "Taric",
+    "roles": [
+      "sup"
+    ],
+    "tags": [
+      "Utility",
+      "Peel",
+      "CC"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Taric.png",
+    "base_win_rate": 0.484
+  },
+  {
+    "id": "Teemo",
+    "name": "Teemo",
+    "roles": [
+      "bot"
+    ],
+    "tags": [
+      "Hypercarry",
+      "Scaling",
+      "Poke"
+    ],
+    "damage_type": "Mixed",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Teemo.png",
+    "base_win_rate": 0.484
+  },
+  {
+    "id": "Thresh",
+    "name": "Thresh",
+    "roles": [
+      "sup"
+    ],
+    "tags": [
+      "Pick",
+      "Peel",
+      "CC"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Thresh.png",
+    "base_win_rate": 0.509
+  },
+  {
+    "id": "Tristana",
+    "name": "Tristana",
+    "roles": [
+      "mid",
+      "bot"
+    ],
+    "tags": [
+      "Scaling",
+      "LaneBully",
+      "Splitpush"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Tristana.png",
+    "base_win_rate": 0.513
+  },
+  {
+    "id": "Trundle",
+    "name": "Trundle",
+    "roles": [
+      "top",
+      "jng"
+    ],
+    "tags": [
+      "Skirmisher",
+      "Frontline",
+      "Dive"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Trundle.png",
+    "base_win_rate": 0.498
+  },
+  {
+    "id": "Tryndamere",
+    "name": "Tryndamere",
+    "roles": [
+      "top",
+      "jng"
+    ],
+    "tags": [
+      "Skirmisher",
+      "Frontline",
+      "Dive"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Tryndamere.png",
+    "base_win_rate": 0.503
+  },
+  {
+    "id": "TwistedFate",
+    "name": "Twisted Fate",
+    "roles": [
+      "mid"
+    ],
+    "tags": [
+      "Waveclear",
+      "Zone",
+      "Teamfight"
+    ],
+    "damage_type": "Mixed",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/TwistedFate.png",
+    "base_win_rate": 0.489
+  },
+  {
+    "id": "Twitch",
+    "name": "Twitch",
+    "roles": [
+      "bot"
+    ],
+    "tags": [
+      "Hypercarry",
+      "Scaling",
+      "Poke"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Twitch.png",
+    "base_win_rate": 0.509
+  },
+  {
+    "id": "Udyr",
+    "name": "Udyr",
+    "roles": [
+      "top",
+      "jng"
+    ],
+    "tags": [
+      "Frontline",
+      "Skirmisher",
+      "Zone"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Udyr.png",
+    "base_win_rate": 0.51
+  },
+  {
+    "id": "Urgot",
+    "name": "Urgot",
+    "roles": [
+      "top",
+      "jng"
+    ],
+    "tags": [
+      "Skirmisher",
+      "Frontline",
+      "Dive"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Urgot.png",
+    "base_win_rate": 0.496
+  },
+  {
+    "id": "Varus",
+    "name": "Varus",
+    "roles": [
+      "bot",
+      "top"
+    ],
+    "tags": [
+      "Poke",
+      "LaneBully",
+      "CC"
+    ],
+    "damage_type": "Mixed",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Varus.png",
+    "base_win_rate": 0.515
+  },
+  {
+    "id": "Vayne",
+    "name": "Vayne",
+    "roles": [
+      "bot"
+    ],
+    "tags": [
+      "Hypercarry",
+      "Scaling",
+      "Poke"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Vayne.png",
+    "base_win_rate": 0.517
+  },
+  {
+    "id": "Veigar",
+    "name": "Veigar",
+    "roles": [
+      "mid"
+    ],
+    "tags": [
+      "Waveclear",
+      "Zone",
+      "Teamfight"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Veigar.png",
+    "base_win_rate": 0.504
+  },
+  {
+    "id": "Velkoz",
+    "name": "Vel'Koz",
+    "roles": [
+      "mid",
+      "sup"
+    ],
+    "tags": [
+      "Waveclear",
+      "Zone",
+      "Teamfight"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Velkoz.png",
+    "base_win_rate": 0.518
+  },
+  {
+    "id": "Vex",
+    "name": "Vex",
+    "roles": [
+      "mid"
+    ],
+    "tags": [
+      "Waveclear",
+      "Zone",
+      "Teamfight"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Vex.png",
+    "base_win_rate": 0.495
+  },
+  {
+    "id": "Vi",
+    "name": "Vi",
+    "roles": [
+      "jng"
+    ],
+    "tags": [
+      "Engage",
+      "Dive",
+      "Pick"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Vi.png",
+    "base_win_rate": 0.512
+  },
+  {
+    "id": "Viego",
+    "name": "Viego",
+    "roles": [
+      "jng"
+    ],
+    "tags": [
+      "Skirmisher",
+      "Dive",
+      "Carry"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Viego.png",
+    "base_win_rate": 0.515
+  },
+  {
+    "id": "Viktor",
+    "name": "Viktor",
+    "roles": [
+      "mid"
+    ],
+    "tags": [
+      "Scaling",
+      "Zone",
+      "Waveclear"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Viktor.png",
+    "base_win_rate": 0.514
+  },
+  {
+    "id": "Vladimir",
+    "name": "Vladimir",
+    "roles": [
+      "mid"
+    ],
+    "tags": [
+      "Waveclear",
+      "Zone",
+      "Teamfight"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Vladimir.png",
+    "base_win_rate": 0.487
+  },
+  {
+    "id": "Volibear",
+    "name": "Volibear",
+    "roles": [
+      "top",
+      "jng"
+    ],
+    "tags": [
+      "Skirmisher",
+      "Frontline",
+      "Dive"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Volibear.png",
+    "base_win_rate": 0.512
+  },
+  {
+    "id": "Warwick",
+    "name": "Warwick",
+    "roles": [
+      "top",
+      "jng"
+    ],
+    "tags": [
+      "Skirmisher",
+      "Frontline",
+      "Dive"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Warwick.png",
+    "base_win_rate": 0.5
+  },
+  {
+    "id": "Xayah",
+    "name": "Xayah",
+    "roles": [
+      "bot"
+    ],
+    "tags": [
+      "Disengage",
+      "Hypercarry",
+      "Teamfight"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Xayah.png",
+    "base_win_rate": 0.512
+  },
+  {
+    "id": "Xerath",
+    "name": "Xerath",
+    "roles": [
+      "mid",
+      "sup"
+    ],
+    "tags": [
+      "Waveclear",
+      "Zone",
+      "Teamfight"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Xerath.png",
+    "base_win_rate": 0.495
+  },
+  {
+    "id": "XinZhao",
+    "name": "Xin Zhao",
+    "roles": [
+      "jng"
+    ],
+    "tags": [
+      "Skirmisher",
+      "Dive",
+      "EarlyGame"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/XinZhao.png",
+    "base_win_rate": 0.511
+  },
+  {
+    "id": "Yasuo",
+    "name": "Yasuo",
+    "roles": [
+      "top",
+      "jng"
+    ],
+    "tags": [
+      "Skirmisher",
+      "Frontline",
+      "Dive"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Yasuo.png",
+    "base_win_rate": 0.519
+  },
+  {
+    "id": "Yone",
+    "name": "Yone",
+    "roles": [
+      "mid",
+      "top"
+    ],
+    "tags": [
+      "Dive",
+      "Skirmisher",
+      "Scaling"
+    ],
+    "damage_type": "Mixed",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Yone.png",
+    "base_win_rate": 0.512
+  },
+  {
+    "id": "Yorick",
+    "name": "Yorick",
+    "roles": [
+      "top",
+      "jng"
+    ],
+    "tags": [
+      "Skirmisher",
+      "Frontline",
+      "Dive"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Yorick.png",
+    "base_win_rate": 0.514
+  },
+  {
+    "id": "Yunara",
+    "name": "Yunara",
+    "roles": [
+      "bot"
+    ],
+    "tags": [
+      "Hypercarry",
+      "Scaling",
+      "Poke"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Yunara.png",
+    "base_win_rate": 0.524
+  },
+  {
+    "id": "Yuumi",
+    "name": "Yuumi",
+    "roles": [
+      "sup"
+    ],
+    "tags": [
+      "Utility",
+      "Peel",
+      "CC"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Yuumi.png",
+    "base_win_rate": 0.51
+  },
+  {
+    "id": "Zaahen",
+    "name": "Zaahen",
+    "roles": [
+      "top"
+    ],
+    "tags": [
+      "Skirmisher",
+      "Frontline",
+      "Dive"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Zaahen.png",
+    "base_win_rate": 0.52
+  },
+  {
+    "id": "Zac",
+    "name": "Zac",
+    "roles": [
+      "sup",
+      "jng"
+    ],
+    "tags": [
+      "Frontline",
+      "Engage",
+      "CC"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Zac.png",
+    "base_win_rate": 0.52
+  },
+  {
+    "id": "Zed",
+    "name": "Zed",
+    "roles": [
+      "jng"
+    ],
+    "tags": [
+      "Assassin",
+      "Pick",
+      "Dive"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Zed.png",
+    "base_win_rate": 0.51
+  },
+  {
+    "id": "Zeri",
+    "name": "Zeri",
+    "roles": [
+      "bot",
+      "mid"
+    ],
+    "tags": [
+      "Hypercarry",
+      "Scaling",
+      "Teamfight"
+    ],
+    "damage_type": "AD",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Zeri.png",
+    "base_win_rate": 0.513
+  },
+  {
+    "id": "Ziggs",
+    "name": "Ziggs",
+    "roles": [
+      "bot",
+      "mid"
+    ],
+    "tags": [
+      "Poke",
+      "Waveclear",
+      "Siege"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ziggs.png",
+    "base_win_rate": 0.515
+  },
+  {
+    "id": "Zilean",
+    "name": "Zilean",
+    "roles": [
+      "sup"
+    ],
+    "tags": [
+      "Utility",
+      "Peel",
+      "CC"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Zilean.png",
+    "base_win_rate": 0.514
+  },
+  {
+    "id": "Zoe",
+    "name": "Zoe",
+    "roles": [
+      "mid"
+    ],
+    "tags": [
+      "Waveclear",
+      "Zone",
+      "Teamfight"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Zoe.png",
+    "base_win_rate": 0.493
+  },
+  {
+    "id": "Zyra",
+    "name": "Zyra",
+    "roles": [
+      "jng",
+      "sup"
+    ],
+    "tags": [
+      "Zone",
+      "Poke",
+      "CC"
+    ],
+    "damage_type": "AP",
+    "icon_url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Zyra.png",
+    "base_win_rate": 0.514
+  }
+]

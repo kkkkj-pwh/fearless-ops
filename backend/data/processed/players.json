@@ -1,0 +1,942 @@
+[
+  {
+    "player_id": "c9_thanatos",
+    "name": "Thanatos",
+    "team_id": "C9",
+    "role": "top",
+    "champion_pool": [
+      {
+        "champion_id": "KSante",
+        "games": 14,
+        "win_rate": 0.714,
+        "mastery_score": 0.91
+      },
+      {
+        "champion_id": "Jax",
+        "games": 11,
+        "win_rate": 0.636,
+        "mastery_score": 0.85
+      },
+      {
+        "champion_id": "Gnar",
+        "games": 10,
+        "win_rate": 0.65,
+        "mastery_score": 0.82
+      },
+      {
+        "champion_id": "Aatrox",
+        "games": 9,
+        "win_rate": 0.667,
+        "mastery_score": 0.79
+      },
+      {
+        "champion_id": "Ornn",
+        "games": 8,
+        "win_rate": 0.625,
+        "mastery_score": 0.76
+      },
+      {
+        "champion_id": "Renekton",
+        "games": 6,
+        "win_rate": 0.6,
+        "mastery_score": 0.71
+      },
+      {
+        "champion_id": "Rumble",
+        "games": 5,
+        "win_rate": 0.6,
+        "mastery_score": 0.68
+      },
+      {
+        "champion_id": "Camille",
+        "games": 4,
+        "win_rate": 0.5,
+        "mastery_score": 0.64
+      }
+    ]
+  },
+  {
+    "player_id": "c9_blaber",
+    "name": "Blaber",
+    "team_id": "C9",
+    "role": "jng",
+    "champion_pool": [
+      {
+        "champion_id": "Viego",
+        "games": 13,
+        "win_rate": 0.692,
+        "mastery_score": 0.9
+      },
+      {
+        "champion_id": "Sejuani",
+        "games": 12,
+        "win_rate": 0.667,
+        "mastery_score": 0.86
+      },
+      {
+        "champion_id": "Vi",
+        "games": 10,
+        "win_rate": 0.6,
+        "mastery_score": 0.82
+      },
+      {
+        "champion_id": "XinZhao",
+        "games": 9,
+        "win_rate": 0.667,
+        "mastery_score": 0.79
+      },
+      {
+        "champion_id": "Maokai",
+        "games": 8,
+        "win_rate": 0.625,
+        "mastery_score": 0.76
+      },
+      {
+        "champion_id": "Nocturne",
+        "games": 6,
+        "win_rate": 0.6,
+        "mastery_score": 0.7
+      },
+      {
+        "champion_id": "LeeSin",
+        "games": 5,
+        "win_rate": 0.55,
+        "mastery_score": 0.67
+      },
+      {
+        "champion_id": "JarvanIV",
+        "games": 4,
+        "win_rate": 0.5,
+        "mastery_score": 0.63
+      }
+    ]
+  },
+  {
+    "player_id": "c9_loki",
+    "name": "Loki",
+    "team_id": "C9",
+    "role": "mid",
+    "champion_pool": [
+      {
+        "champion_id": "Azir",
+        "games": 15,
+        "win_rate": 0.733,
+        "mastery_score": 0.92
+      },
+      {
+        "champion_id": "Orianna",
+        "games": 12,
+        "win_rate": 0.667,
+        "mastery_score": 0.87
+      },
+      {
+        "champion_id": "Ahri",
+        "games": 10,
+        "win_rate": 0.7,
+        "mastery_score": 0.83
+      },
+      {
+        "champion_id": "Sylas",
+        "games": 9,
+        "win_rate": 0.625,
+        "mastery_score": 0.78
+      },
+      {
+        "champion_id": "Taliyah",
+        "games": 8,
+        "win_rate": 0.625,
+        "mastery_score": 0.76
+      },
+      {
+        "champion_id": "Yone",
+        "games": 5,
+        "win_rate": 0.55,
+        "mastery_score": 0.69
+      },
+      {
+        "champion_id": "Viktor",
+        "games": 4,
+        "win_rate": 0.5,
+        "mastery_score": 0.65
+      },
+      {
+        "champion_id": "Syndra",
+        "games": 4,
+        "win_rate": 0.5,
+        "mastery_score": 0.62
+      }
+    ]
+  },
+  {
+    "player_id": "c9_zven",
+    "name": "Zven",
+    "team_id": "C9",
+    "role": "bot",
+    "champion_pool": [
+      {
+        "champion_id": "Varus",
+        "games": 14,
+        "win_rate": 0.714,
+        "mastery_score": 0.89
+      },
+      {
+        "champion_id": "Jinx",
+        "games": 11,
+        "win_rate": 0.7,
+        "mastery_score": 0.85
+      },
+      {
+        "champion_id": "Ezreal",
+        "games": 10,
+        "win_rate": 0.64,
+        "mastery_score": 0.81
+      },
+      {
+        "champion_id": "Xayah",
+        "games": 9,
+        "win_rate": 0.625,
+        "mastery_score": 0.78
+      },
+      {
+        "champion_id": "Ashe",
+        "games": 8,
+        "win_rate": 0.625,
+        "mastery_score": 0.76
+      },
+      {
+        "champion_id": "Kaisa",
+        "games": 6,
+        "win_rate": 0.6,
+        "mastery_score": 0.71
+      },
+      {
+        "champion_id": "Jhin",
+        "games": 5,
+        "win_rate": 0.55,
+        "mastery_score": 0.67
+      },
+      {
+        "champion_id": "Caitlyn",
+        "games": 4,
+        "win_rate": 0.5,
+        "mastery_score": 0.64
+      }
+    ]
+  },
+  {
+    "player_id": "c9_vulcan",
+    "name": "Vulcan",
+    "team_id": "C9",
+    "role": "sup",
+    "champion_pool": [
+      {
+        "champion_id": "Rell",
+        "games": 14,
+        "win_rate": 0.714,
+        "mastery_score": 0.9
+      },
+      {
+        "champion_id": "Nautilus",
+        "games": 12,
+        "win_rate": 0.667,
+        "mastery_score": 0.86
+      },
+      {
+        "champion_id": "Rakan",
+        "games": 11,
+        "win_rate": 0.636,
+        "mastery_score": 0.83
+      },
+      {
+        "champion_id": "Alistar",
+        "games": 9,
+        "win_rate": 0.667,
+        "mastery_score": 0.79
+      },
+      {
+        "champion_id": "Braum",
+        "games": 8,
+        "win_rate": 0.625,
+        "mastery_score": 0.76
+      },
+      {
+        "champion_id": "Leona",
+        "games": 6,
+        "win_rate": 0.6,
+        "mastery_score": 0.71
+      },
+      {
+        "champion_id": "Thresh",
+        "games": 5,
+        "win_rate": 0.55,
+        "mastery_score": 0.68
+      },
+      {
+        "champion_id": "Poppy",
+        "games": 4,
+        "win_rate": 0.5,
+        "mastery_score": 0.64
+      }
+    ]
+  },
+  {
+    "player_id": "fly_bwipo",
+    "name": "Bwipo",
+    "team_id": "FLY",
+    "role": "top",
+    "champion_pool": [
+      {
+        "champion_id": "Renekton",
+        "games": 13,
+        "win_rate": 0.692,
+        "mastery_score": 0.89
+      },
+      {
+        "champion_id": "Rumble",
+        "games": 11,
+        "win_rate": 0.636,
+        "mastery_score": 0.85
+      },
+      {
+        "champion_id": "Urgot",
+        "games": 10,
+        "win_rate": 0.75,
+        "mastery_score": 0.83
+      },
+      {
+        "champion_id": "Gnar",
+        "games": 9,
+        "win_rate": 0.625,
+        "mastery_score": 0.79
+      },
+      {
+        "champion_id": "Mordekaiser",
+        "games": 8,
+        "win_rate": 0.667,
+        "mastery_score": 0.76
+      },
+      {
+        "champion_id": "Ornn",
+        "games": 6,
+        "win_rate": 0.58,
+        "mastery_score": 0.7
+      },
+      {
+        "champion_id": "Gragas",
+        "games": 5,
+        "win_rate": 0.56,
+        "mastery_score": 0.67
+      },
+      {
+        "champion_id": "Sion",
+        "games": 4,
+        "win_rate": 0.5,
+        "mastery_score": 0.63
+      }
+    ]
+  },
+  {
+    "player_id": "fly_inspired",
+    "name": "Inspired",
+    "team_id": "FLY",
+    "role": "jng",
+    "champion_pool": [
+      {
+        "champion_id": "Skarner",
+        "games": 12,
+        "win_rate": 0.75,
+        "mastery_score": 0.91
+      },
+      {
+        "champion_id": "Zyra",
+        "games": 11,
+        "win_rate": 0.7,
+        "mastery_score": 0.87
+      },
+      {
+        "champion_id": "Ivern",
+        "games": 10,
+        "win_rate": 0.778,
+        "mastery_score": 0.84
+      },
+      {
+        "champion_id": "Lillia",
+        "games": 9,
+        "win_rate": 0.667,
+        "mastery_score": 0.8
+      },
+      {
+        "champion_id": "Maokai",
+        "games": 8,
+        "win_rate": 0.625,
+        "mastery_score": 0.77
+      },
+      {
+        "champion_id": "Sejuani",
+        "games": 6,
+        "win_rate": 0.58,
+        "mastery_score": 0.71
+      },
+      {
+        "champion_id": "Viego",
+        "games": 5,
+        "win_rate": 0.56,
+        "mastery_score": 0.68
+      },
+      {
+        "champion_id": "Brand",
+        "games": 4,
+        "win_rate": 0.5,
+        "mastery_score": 0.64
+      }
+    ]
+  },
+  {
+    "player_id": "fly_quad",
+    "name": "Quad",
+    "team_id": "FLY",
+    "role": "mid",
+    "champion_pool": [
+      {
+        "champion_id": "Orianna",
+        "games": 14,
+        "win_rate": 0.714,
+        "mastery_score": 0.9
+      },
+      {
+        "champion_id": "Azir",
+        "games": 12,
+        "win_rate": 0.667,
+        "mastery_score": 0.86
+      },
+      {
+        "champion_id": "Cassiopeia",
+        "games": 10,
+        "win_rate": 0.778,
+        "mastery_score": 0.84
+      },
+      {
+        "champion_id": "Hwei",
+        "games": 9,
+        "win_rate": 0.667,
+        "mastery_score": 0.79
+      },
+      {
+        "champion_id": "Taliyah",
+        "games": 8,
+        "win_rate": 0.625,
+        "mastery_score": 0.76
+      },
+      {
+        "champion_id": "Syndra",
+        "games": 5,
+        "win_rate": 0.56,
+        "mastery_score": 0.7
+      },
+      {
+        "champion_id": "Viktor",
+        "games": 4,
+        "win_rate": 0.5,
+        "mastery_score": 0.66
+      },
+      {
+        "champion_id": "Corki",
+        "games": 4,
+        "win_rate": 0.5,
+        "mastery_score": 0.63
+      }
+    ]
+  },
+  {
+    "player_id": "fly_massu",
+    "name": "Massu",
+    "team_id": "FLY",
+    "role": "bot",
+    "champion_pool": [
+      {
+        "champion_id": "Kaisa",
+        "games": 14,
+        "win_rate": 0.714,
+        "mastery_score": 0.9
+      },
+      {
+        "champion_id": "Kalista",
+        "games": 11,
+        "win_rate": 0.727,
+        "mastery_score": 0.86
+      },
+      {
+        "champion_id": "Ezreal",
+        "games": 10,
+        "win_rate": 0.667,
+        "mastery_score": 0.82
+      },
+      {
+        "champion_id": "Zeri",
+        "games": 9,
+        "win_rate": 0.625,
+        "mastery_score": 0.79
+      },
+      {
+        "champion_id": "Ashe",
+        "games": 8,
+        "win_rate": 0.625,
+        "mastery_score": 0.76
+      },
+      {
+        "champion_id": "Varus",
+        "games": 6,
+        "win_rate": 0.58,
+        "mastery_score": 0.71
+      },
+      {
+        "champion_id": "Xayah",
+        "games": 5,
+        "win_rate": 0.56,
+        "mastery_score": 0.67
+      },
+      {
+        "champion_id": "Jhin",
+        "games": 4,
+        "win_rate": 0.5,
+        "mastery_score": 0.64
+      }
+    ]
+  },
+  {
+    "player_id": "fly_busio",
+    "name": "Busio",
+    "team_id": "FLY",
+    "role": "sup",
+    "champion_pool": [
+      {
+        "champion_id": "Rell",
+        "games": 13,
+        "win_rate": 0.692,
+        "mastery_score": 0.89
+      },
+      {
+        "champion_id": "Renata",
+        "games": 11,
+        "win_rate": 0.7,
+        "mastery_score": 0.85
+      },
+      {
+        "champion_id": "Rakan",
+        "games": 10,
+        "win_rate": 0.667,
+        "mastery_score": 0.82
+      },
+      {
+        "champion_id": "Bard",
+        "games": 9,
+        "win_rate": 0.625,
+        "mastery_score": 0.78
+      },
+      {
+        "champion_id": "Braum",
+        "games": 8,
+        "win_rate": 0.625,
+        "mastery_score": 0.76
+      },
+      {
+        "champion_id": "Leona",
+        "games": 6,
+        "win_rate": 0.56,
+        "mastery_score": 0.7
+      },
+      {
+        "champion_id": "Alistar",
+        "games": 5,
+        "win_rate": 0.55,
+        "mastery_score": 0.67
+      },
+      {
+        "champion_id": "Milio",
+        "games": 4,
+        "win_rate": 0.5,
+        "mastery_score": 0.64
+      }
+    ]
+  },
+  {
+    "player_id": "tl_impact",
+    "name": "Impact",
+    "team_id": "TL",
+    "role": "top",
+    "champion_pool": [
+      {
+        "champion_id": "KSante",
+        "games": 16,
+        "win_rate": 0.75,
+        "mastery_score": 0.93
+      },
+      {
+        "champion_id": "Renekton",
+        "games": 12,
+        "win_rate": 0.667,
+        "mastery_score": 0.86
+      },
+      {
+        "champion_id": "Ornn",
+        "games": 10,
+        "win_rate": 0.7,
+        "mastery_score": 0.84
+      },
+      {
+        "champion_id": "Rumble",
+        "games": 9,
+        "win_rate": 0.667,
+        "mastery_score": 0.8
+      },
+      {
+        "champion_id": "Gnar",
+        "games": 8,
+        "win_rate": 0.625,
+        "mastery_score": 0.76
+      }
+    ]
+  },
+  {
+    "player_id": "tl_umti",
+    "name": "UmTi",
+    "team_id": "TL",
+    "role": "jng",
+    "champion_pool": [
+      {
+        "champion_id": "Sejuani",
+        "games": 15,
+        "win_rate": 0.733,
+        "mastery_score": 0.9
+      },
+      {
+        "champion_id": "Maokai",
+        "games": 13,
+        "win_rate": 0.692,
+        "mastery_score": 0.87
+      },
+      {
+        "champion_id": "Vi",
+        "games": 10,
+        "win_rate": 0.6,
+        "mastery_score": 0.8
+      },
+      {
+        "champion_id": "Skarner",
+        "games": 8,
+        "win_rate": 0.625,
+        "mastery_score": 0.76
+      },
+      {
+        "champion_id": "Poppy",
+        "games": 7,
+        "win_rate": 0.571,
+        "mastery_score": 0.72
+      }
+    ]
+  },
+  {
+    "player_id": "tl_apa",
+    "name": "APA",
+    "team_id": "TL",
+    "role": "mid",
+    "champion_pool": [
+      {
+        "champion_id": "Ziggs",
+        "games": 14,
+        "win_rate": 0.786,
+        "mastery_score": 0.93
+      },
+      {
+        "champion_id": "Neeko",
+        "games": 12,
+        "win_rate": 0.75,
+        "mastery_score": 0.89
+      },
+      {
+        "champion_id": "Tristana",
+        "games": 11,
+        "win_rate": 0.636,
+        "mastery_score": 0.83
+      },
+      {
+        "champion_id": "Taliyah",
+        "games": 9,
+        "win_rate": 0.667,
+        "mastery_score": 0.79
+      },
+      {
+        "champion_id": "Corki",
+        "games": 7,
+        "win_rate": 0.571,
+        "mastery_score": 0.73
+      }
+    ]
+  },
+  {
+    "player_id": "tl_yeon",
+    "name": "Yeon",
+    "team_id": "TL",
+    "role": "bot",
+    "champion_pool": [
+      {
+        "champion_id": "Varus",
+        "games": 14,
+        "win_rate": 0.714,
+        "mastery_score": 0.89
+      },
+      {
+        "champion_id": "Kalista",
+        "games": 12,
+        "win_rate": 0.75,
+        "mastery_score": 0.88
+      },
+      {
+        "champion_id": "Ashe",
+        "games": 10,
+        "win_rate": 0.7,
+        "mastery_score": 0.82
+      },
+      {
+        "champion_id": "Kaisa",
+        "games": 9,
+        "win_rate": 0.667,
+        "mastery_score": 0.79
+      },
+      {
+        "champion_id": "Lucian",
+        "games": 7,
+        "win_rate": 0.571,
+        "mastery_score": 0.73
+      }
+    ]
+  },
+  {
+    "player_id": "tl_corejj",
+    "name": "CoreJJ",
+    "team_id": "TL",
+    "role": "sup",
+    "champion_pool": [
+      {
+        "champion_id": "Rell",
+        "games": 15,
+        "win_rate": 0.733,
+        "mastery_score": 0.91
+      },
+      {
+        "champion_id": "Leona",
+        "games": 12,
+        "win_rate": 0.75,
+        "mastery_score": 0.88
+      },
+      {
+        "champion_id": "Rakan",
+        "games": 10,
+        "win_rate": 0.7,
+        "mastery_score": 0.83
+      },
+      {
+        "champion_id": "Braum",
+        "games": 8,
+        "win_rate": 0.625,
+        "mastery_score": 0.76
+      },
+      {
+        "champion_id": "TahmKench",
+        "games": 7,
+        "win_rate": 0.714,
+        "mastery_score": 0.75
+      }
+    ]
+  },
+  {
+    "player_id": "100t_sniper",
+    "name": "Sniper",
+    "team_id": "100T",
+    "role": "top",
+    "champion_pool": [
+      {
+        "champion_id": "Riven",
+        "games": 10,
+        "win_rate": 0.7,
+        "mastery_score": 0.86
+      },
+      {
+        "champion_id": "Aatrox",
+        "games": 12,
+        "win_rate": 0.667,
+        "mastery_score": 0.85
+      },
+      {
+        "champion_id": "KSante",
+        "games": 11,
+        "win_rate": 0.636,
+        "mastery_score": 0.81
+      },
+      {
+        "champion_id": "Jax",
+        "games": 9,
+        "win_rate": 0.667,
+        "mastery_score": 0.78
+      },
+      {
+        "champion_id": "Gnar",
+        "games": 7,
+        "win_rate": 0.571,
+        "mastery_score": 0.72
+      }
+    ]
+  },
+  {
+    "player_id": "100t_river",
+    "name": "River",
+    "team_id": "100T",
+    "role": "jng",
+    "champion_pool": [
+      {
+        "champion_id": "LeeSin",
+        "games": 13,
+        "win_rate": 0.692,
+        "mastery_score": 0.88
+      },
+      {
+        "champion_id": "Vi",
+        "games": 12,
+        "win_rate": 0.667,
+        "mastery_score": 0.85
+      },
+      {
+        "champion_id": "Viego",
+        "games": 10,
+        "win_rate": 0.6,
+        "mastery_score": 0.8
+      },
+      {
+        "champion_id": "XinZhao",
+        "games": 9,
+        "win_rate": 0.667,
+        "mastery_score": 0.78
+      },
+      {
+        "champion_id": "Sejuani",
+        "games": 7,
+        "win_rate": 0.571,
+        "mastery_score": 0.72
+      }
+    ]
+  },
+  {
+    "player_id": "100t_quid",
+    "name": "Quid",
+    "team_id": "100T",
+    "role": "mid",
+    "champion_pool": [
+      {
+        "champion_id": "Ahri",
+        "games": 14,
+        "win_rate": 0.714,
+        "mastery_score": 0.9
+      },
+      {
+        "champion_id": "Azir",
+        "games": 12,
+        "win_rate": 0.667,
+        "mastery_score": 0.85
+      },
+      {
+        "champion_id": "Yone",
+        "games": 10,
+        "win_rate": 0.7,
+        "mastery_score": 0.83
+      },
+      {
+        "champion_id": "Sylas",
+        "games": 9,
+        "win_rate": 0.667,
+        "mastery_score": 0.79
+      },
+      {
+        "champion_id": "Orianna",
+        "games": 8,
+        "win_rate": 0.625,
+        "mastery_score": 0.75
+      }
+    ]
+  },
+  {
+    "player_id": "100t_fbi",
+    "name": "FBI",
+    "team_id": "100T",
+    "role": "bot",
+    "champion_pool": [
+      {
+        "champion_id": "Jinx",
+        "games": 13,
+        "win_rate": 0.692,
+        "mastery_score": 0.88
+      },
+      {
+        "champion_id": "Varus",
+        "games": 11,
+        "win_rate": 0.636,
+        "mastery_score": 0.83
+      },
+      {
+        "champion_id": "Kaisa",
+        "games": 10,
+        "win_rate": 0.6,
+        "mastery_score": 0.79
+      },
+      {
+        "champion_id": "Jhin",
+        "games": 9,
+        "win_rate": 0.667,
+        "mastery_score": 0.77
+      },
+      {
+        "champion_id": "Xayah",
+        "games": 7,
+        "win_rate": 0.571,
+        "mastery_score": 0.72
+      }
+    ]
+  },
+  {
+    "player_id": "100t_eyla",
+    "name": "Eyla",
+    "team_id": "100T",
+    "role": "sup",
+    "champion_pool": [
+      {
+        "champion_id": "Nautilus",
+        "games": 13,
+        "win_rate": 0.692,
+        "mastery_score": 0.87
+      },
+      {
+        "champion_id": "Rell",
+        "games": 11,
+        "win_rate": 0.636,
+        "mastery_score": 0.83
+      },
+      {
+        "champion_id": "Alistar",
+        "games": 9,
+        "win_rate": 0.667,
+        "mastery_score": 0.79
+      },
+      {
+        "champion_id": "Rakan",
+        "games": 8,
+        "win_rate": 0.625,
+        "mastery_score": 0.75
+      },
+      {
+        "champion_id": "Renata",
+        "games": 6,
+        "win_rate": 0.667,
+        "mastery_score": 0.71
+      }
+    ]
+  }
+]

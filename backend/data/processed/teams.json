@@ -1,0 +1,58 @@
+[
+  {
+    "id": "C9",
+    "name": "Cloud9",
+    "short_name": "C9",
+    "region": "LTA North",
+    "primary_color": "#00AEEF",
+    "roster": [
+      "c9_thanatos",
+      "c9_blaber",
+      "c9_loki",
+      "c9_zven",
+      "c9_vulcan"
+    ]
+  },
+  {
+    "id": "FLY",
+    "name": "FlyQuest",
+    "short_name": "FLY",
+    "region": "LTA North",
+    "primary_color": "#10B981",
+    "roster": [
+      "fly_bwipo",
+      "fly_inspired",
+      "fly_quad",
+      "fly_massu",
+      "fly_busio"
+    ]
+  },
+  {
+    "id": "TL",
+    "name": "Team Liquid",
+    "short_name": "TL",
+    "region": "LTA North",
+    "primary_color": "#1E40AF",
+    "roster": [
+      "tl_impact",
+      "tl_umti",
+      "tl_apa",
+      "tl_yeon",
+      "tl_corejj"
+    ]
+  },
+  {
+    "id": "100T",
+    "name": "100 Thieves",
+    "short_name": "100T",
+    "region": "LTA North",
+    "primary_color": "#EF4444",
+    "roster": [
+      "100t_sniper",
+      "100t_river",
+      "100t_quid",
+      "100t_fbi",
+      "100t_eyla"
+    ]
+  }
+]

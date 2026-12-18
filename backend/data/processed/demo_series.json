@@ -1,0 +1,93 @@
+{
+  "series_id": "demo-c9-vs-fly-bo5",
+  "title": "Instant Demo: Cloud9 vs. FlyQuest (BO5 Game 3)",
+  "patch": "latest",
+  "best_of": 5,
+  "blue_team_id": "C9",
+  "red_team_id": "FLY",
+  "current_game": 3,
+  "score": {
+    "C9": 1,
+    "FLY": 1
+  },
+  "previous_games": [
+    {
+      "game_number": 1,
+      "blue_team_id": "C9",
+      "red_team_id": "FLY",
+      "winner_team_id": "C9",
+      "blue_picks": [
+        "KSante",
+        "Viego",
+        "Azir",
+        "Varus",
+        "Rell"
+      ],
+      "red_picks": [
+        "Renekton",
+        "Skarner",
+        "Orianna",
+        "Kaisa",
+        "Rakan"
+      ]
+    },
+    {
+      "game_number": 2,
+      "blue_team_id": "FLY",
+      "red_team_id": "C9",
+      "winner_team_id": "FLY",
+      "blue_picks": [
+        "Rumble",
+        "Zyra",
+        "Cassiopeia",
+        "Kalista",
+        "Renata"
+      ],
+      "red_picks": [
+        "Jax",
+        "Sejuani",
+        "Ahri",
+        "Jinx",
+        "Nautilus"
+      ]
+    }
+  ],
+  "current_game_actions": [
+    {
+      "phase": "Ban1",
+      "side": "blue",
+      "action_type": "ban",
+      "champion_id": "Hwei"
+    },
+    {
+      "phase": "Ban1",
+      "side": "red",
+      "action_type": "ban",
+      "champion_id": "Sylas"
+    },
+    {
+      "phase": "Ban1",
+      "side": "blue",
+      "action_type": "ban",
+      "champion_id": "Ivern"
+    },
+    {
+      "phase": "Ban1",
+      "side": "red",
+      "action_type": "ban",
+      "champion_id": "Vi"
+    },
+    {
+      "phase": "Ban1",
+      "side": "blue",
+      "action_type": "ban",
+      "champion_id": "Bard"
+    },
+    {
+      "phase": "Ban1",
+      "side": "red",
+      "action_type": "ban",
+      "champion_id": "Leona"
+    }
+  ]
+}

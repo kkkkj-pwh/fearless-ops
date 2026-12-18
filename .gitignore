@@ -1,0 +1,31 @@
+# Raw datasets
+data/raw/*.csv
+data/raw/*.parquet
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Frontend / Node
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# IDE & OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+
+# Demo & local release bundles
+JUNIE_SHOWCASE_PROMPT.txt
+deploy/*.tar.gz
+LicenseCertificate*.pdf

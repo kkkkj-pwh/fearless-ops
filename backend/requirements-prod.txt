@@ -1,0 +1,7 @@
+# Minimal production runtime dependencies for FearlessOps (GCP e2-micro 1 GB RAM)
+# Excludes test tools (pytest, httpx) and offline ETL/training extras (pandas, lightgbm)
+fastapi>=0.115.0
+uvicorn>=0.32.0
+pydantic>=2.9.0
+numpy>=2.0.0
+scikit-learn>=1.5.0

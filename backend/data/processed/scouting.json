@@ -1,0 +1,90 @@
+{
+  "FLY": {
+    "team_id": "FLY",
+    "team_name": "FlyQuest",
+    "sample_games": 32,
+    "metrics_0_15": {
+      "voidgrubs_rate": 0.688,
+      "dragons_rate": 0.438,
+      "objective_priority": "Voidgrubs-Heavy",
+      "gd15": 1140,
+      "first_blood_rate": 0.625,
+      "lane_resource_tilt": {
+        "top": 0.38,
+        "mid": 0.34,
+        "bot": 0.28
+      }
+    },
+    "counter_takeaways": [
+      "FLY secures 68.8% of early Voidgrubs (vs. 43.8% Dragons); lane-swap or concede 1st Dragon at 6:00 to contest 3-Grub spawn and halt Bwipo's turret snowball.",
+      "FLY posts a 62.5% First Blood rate with 38% Top resource tilt; Inspired paths bot-to-top 72% of games—ward tri-brush and respect level-3 top dives at 3:15.",
+      "Despite +1140 Avg GD@15, FLY plays weak-side Bot (28% resource tilt); draft a high-prio bot duo to punish plates and stack early Dragons before 10:00."
+    ]
+  },
+  "C9": {
+    "team_id": "C9",
+    "team_name": "Cloud9",
+    "sample_games": 30,
+    "metrics_0_15": {
+      "voidgrubs_rate": 0.567,
+      "dragons_rate": 0.6,
+      "objective_priority": "Balanced-Dragon",
+      "gd15": 1380,
+      "first_blood_rate": 0.667,
+      "lane_resource_tilt": {
+        "top": 0.32,
+        "mid": 0.37,
+        "bot": 0.31
+      }
+    },
+    "counter_takeaways": [
+      "C9 leads with 66.7% First Blood and +1380 Avg GD@15 via league-high Mid-Jungle tempo (37% Mid tilt); prioritize early mid-river vision control.",
+      "C9 favors 1st Dragon (60.0%) over Voidgrubs (56.7%) using mid-bot priority at 5:30; ban Blaber's tempo junglers (Viego/Vi) if drafting scaling mid.",
+      "In Fearless Game 3+, C9's control-mage mid pool narrows quickly; target-banning Azir/Orianna in Ban Phase 1 forces lower-comfort melee picks."
+    ]
+  },
+  "TL": {
+    "team_id": "TL",
+    "team_name": "Team Liquid",
+    "sample_games": 34,
+    "metrics_0_15": {
+      "voidgrubs_rate": 0.618,
+      "dragons_rate": 0.588,
+      "objective_priority": "Structured-Dual",
+      "gd15": 1520,
+      "first_blood_rate": 0.588,
+      "lane_resource_tilt": {
+        "top": 0.27,
+        "mid": 0.35,
+        "bot": 0.38
+      }
+    },
+    "counter_takeaways": [
+      "TL funnels 38% resource tilt into Bot with +1520 Avg GD@15; CoreJJ and UmTi hover bot river pre-6:00—deny Kalista/Varus to break their lane prio.",
+      "TL balances Voidgrubs (61.8%) and Dragons (58.8%) with low-variance macro; ban APA's siege picks (Ziggs/Neeko) to prevent 14-minute outer turret sweeps.",
+      "Impact absorbs pressure on 27% Top resource share; avoid over-investing top dives and save engage tools for mid-bot 4v4 skirmishes."
+    ]
+  },
+  "100T": {
+    "team_id": "100T",
+    "team_name": "100 Thieves",
+    "sample_games": 28,
+    "metrics_0_15": {
+      "voidgrubs_rate": 0.536,
+      "dragons_rate": 0.5,
+      "objective_priority": "Skirmish-Driven",
+      "gd15": 420,
+      "first_blood_rate": 0.607,
+      "lane_resource_tilt": {
+        "top": 0.36,
+        "mid": 0.36,
+        "bot": 0.28
+      }
+    },
+    "counter_takeaways": [
+      "100T converts 60.7% First Blood into only +420 Avg GD@15, relying on River + Quid skirmishes (36% Top/Mid tilt); trade objectives cross-map to bleed their tempo.",
+      "100T leaves Bot weak-side (28% resource tilt), conceding early bot plates; draft lane-dominant ADC/Sup to build a 1500+ gold lead before 10:00.",
+      "River's dive-jungle pool (LeeSin/Vi/XinZhao) depletes rapidly in Fearless BO5; locking 2 early severely limits their primary engage."
+    ]
+  }
+}
