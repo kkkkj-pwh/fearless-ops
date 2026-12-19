@@ -288,3 +288,118 @@ def test_bo5_game5_40_locked_stress_test() -> None:
     brief_resp = client.post("/api/brief/export", json={**payload, "alpha": 0.5})
     assert brief_resp.status_code == 200
     assert not CJK_RE.search(brief_resp.json()["markdown"])
+
+
+def test_ghost_move_game5_40_locked_ban_and_pick_invariants() -> None:
+    """Ghost BAN & PICK never pick globally locked or duplicate champions under 40-locked Game 5."""
+    demo = client.get("/api/demo/instant").json()
+    state = demo["draft_state"]
+    assert len(state["fearless_locked"]) == 40
+    locked_set = set(state["fearless_locked"])
+
+    # Step 0 (BAN turn in Game 5 with 40 locked)
+    ban_resp = client.post(
+        "/api/draft/ghost-move",
+        json={
+            "blue_team_id": state["blue_team_id"],
+            "red_team_id": state["red_team_id"],
+            "current_game": 5,
+            "previous_games": demo["previous_games"],
+            "actions": [],
+            "apply": True,
+        },
+    )
+    assert ban_resp.status_code == 200
+    ban_body = ban_resp.json()
+    assert ban_body["action_type"] == "BAN"
+    assert ban_body["champion_id"] not in locked_set
+
+    # Step 6 (PICK turn after Ban1[6] with 40 locked)
+    pick_resp = client.post(
+        "/api/draft/ghost-move",
+        json={
+            "blue_team_id": state["blue_team_id"],
+            "red_team_id": state["red_team_id"],
+            "current_game": 5,
+            "previous_games": demo["previous_games"],
+            "actions": demo["current_game_actions"],
+            "apply": True,
+        },
+    )
+    assert pick_resp.status_code == 200
+    pick_body = pick_resp.json()
+    assert pick_body["action_type"] == "PICK"
+    banned_in_game = {a["champion_id"] for a in demo["current_game_actions"]}
+    assert pick_body["champion_id"] not in locked_set
+    assert pick_body["champion_id"] not in banned_in_game
+
+
+def test_ghost_move_english_rationale_and_alternatives() -> None:
+    demo = client.get("/api/demo/instant").json()
+    state = demo["draft_state"]
+    resp = client.post(
+        "/api/draft/ghost-move",
+        json={
+            "blue_team_id": state["blue_team_id"],
+            "red_team_id": state["red_team_id"],
+            "current_game": state["current_game"],
+            "previous_games": demo["previous_games"],
+            "actions": demo["current_game_actions"],
+            "apply": False,
+        },
+    )
+    assert resp.status_code == 200
+    body = resp.json()
+    assert 0 <= body["style_score"] <= 100
+    assert body["side"] in ("BLUE", "RED")
+    assert body["action_type"] in ("BAN", "PICK")
+    assert len(body["tactical_rationale"]) > 20
+    assert not CJK_RE.search(body["tactical_rationale"])
+    assert len(body["alternatives"]) == 2
+    for alt in body["alternatives"]:
+        assert 0 <= alt["style_score"] <= 100
+        assert not CJK_RE.search(alt["note"])
+
+
+def test_ghost_move_apply_advances_step_without_disk_mutation() -> None:
+    scouting_file = BACKEND_DIR / "data" / "processed" / "teams_scouting.json"
+    mtime_before = scouting_file.stat().st_mtime_ns
+    demo = client.get("/api/demo/instant").json()
+    state = demo["draft_state"]
+    base_steps = state["completed_steps"]
+
+    # Preview mode (apply=False) must NOT advance step count
+    prev_resp = client.post(
+        "/api/draft/ghost-move",
+        json={
+            "blue_team_id": state["blue_team_id"],
+            "red_team_id": state["red_team_id"],
+            "current_game": state["current_game"],
+            "previous_games": demo["previous_games"],
+            "actions": demo["current_game_actions"],
+            "apply": False,
+        },
+    )
+    assert prev_resp.status_code == 200
+    assert prev_resp.json()["applied"] is False
+    assert prev_resp.json()["draft_state"]["completed_steps"] == base_steps
+
+    # Apply mode (apply=True) advances step by 1 and refreshes map_script without touching disk
+    apply_resp = client.post(
+        "/api/draft/ghost-move",
+        json={
+            "blue_team_id": state["blue_team_id"],
+            "red_team_id": state["red_team_id"],
+            "current_game": state["current_game"],
+            "previous_games": demo["previous_games"],
+            "actions": demo["current_game_actions"],
+            "apply": True,
+        },
+    )
+    assert apply_resp.status_code == 200
+    body = apply_resp.json()
+    assert body["applied"] is True
+    assert body["draft_state"]["completed_steps"] == base_steps + 1
+    assert len(body["updated_actions"]) == base_steps + 1
+    assert body["draft_state"]["map_script"]["jungle_call"]
+    assert scouting_file.stat().st_mtime_ns == mtime_before

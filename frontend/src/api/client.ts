@@ -1,12 +1,16 @@
 import type {
+  AuditProPickResponse,
   BriefExportRequest,
   BriefExportResponse,
   Champion,
   DraftEvaluateResponse,
   DraftStateRequest,
+  GhostMoveRequest,
+  GhostMoveResponse,
   GridMatchImportRequest,
   GridMatchImportResponse,
   InstantDemoResponse,
+  RealBO5Scenario,
   RecommendRequest,
   RecommendResponse,
   ScoutingCard,
@@ -35,7 +39,16 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
-  getInstantDemo: () => request<InstantDemoResponse>('/api/demo/instant'),
+  getInstantDemo: (scenarioId?: string) =>
+    request<InstantDemoResponse>(
+      scenarioId ? `/api/demo/instant?scenario_id=${encodeURIComponent(scenarioId)}` : '/api/demo/instant'
+    ),
+  postInstantDemo: (body: { scenario_id?: string; team_id?: string }) =>
+    request<InstantDemoResponse>('/api/demo/instant', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  getScenarios: () => request<RealBO5Scenario[]>('/api/scenarios'),
   getChampions: () => request<Champion[]>('/api/champions'),
   getTeams: () => request<TeamWithRoster[]>('/api/teams'),
   getScouting: (teamId: string) => request<ScoutingCard>(`/api/scouting/${encodeURIComponent(teamId)}`),
@@ -49,12 +62,22 @@ export const api = {
       method: 'POST',
       body: JSON.stringify(body),
     }),
+  ghostMove: (body: GhostMoveRequest) =>
+    request<GhostMoveResponse>('/api/draft/ghost-move', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  auditProPick: (scenarioId: string | null, alpha: number) =>
+    request<AuditProPickResponse>('/api/draft/audit-pro-pick', {
+      method: 'POST',
+      body: JSON.stringify({ scenario_id: scenarioId, alpha }),
+    }),
   exportBrief: (body: BriefExportRequest) =>
     request<BriefExportResponse>('/api/brief/export', {
       method: 'POST',
       body: JSON.stringify(body),
     }),
-  getTransparency: () => request<TransparencyResponse>('/api/meta/transparency'),
+  getTransparency: () => request<TransparencyResponse>('/api/model/transparency'),
   importGridMatch: (body: GridMatchImportRequest) =>
     request<GridMatchImportResponse>('/api/data/import-match', {
       method: 'POST',

@@ -1,4 +1,4 @@
-/** Strict TypeScript API contracts mirrored from backend/app/schemas.py */
+/** Strict TypeScript API contracts mirrored from backend/app/schemas.py (v2.0 Real GRID Data) */
 
 export type Role = 'top' | 'jng' | 'mid' | 'bot' | 'sup';
 export type DamageType = 'AD' | 'AP' | 'Mixed';
@@ -25,6 +25,7 @@ export interface PlayerChampionEntry {
 
 export interface Player {
   player_id: string;
+  grid_player_id?: string | null;
   name: string;
   team_id: string;
   role: Role;
@@ -33,10 +34,13 @@ export interface Player {
 
 export interface TeamWithRoster {
   id: string;
+  grid_team_id?: string | null;
   name: string;
   short_name: string;
   region: string;
   primary_color: string;
+  sample_games?: number;
+  sample_series?: number;
   roster: string[];
   players: Player[];
 }
@@ -56,11 +60,40 @@ export interface Metrics0To15 {
   lane_resource_tilt: LaneResourceTilt;
 }
 
+export interface MetricCoverage {
+  gd15_games: number;
+  first_blood_games: number;
+  voidgrub_games: number;
+  first_dragon_games: number;
+  turret_plate_games: number;
+}
+
+export interface TendencyChampion {
+  champion_id: string;
+  champion_name: string;
+  count: number;
+  rate: number;
+}
+
+export interface SideTendencies {
+  blue_games: number;
+  blue_win_rate: number;
+  red_games: number;
+  red_win_rate: number;
+  blue_first_picks: TendencyChampion[];
+  red_first_bans: TendencyChampion[];
+}
+
 export interface ScoutingCard {
   team_id: string;
+  grid_team_id?: string | null;
   team_name: string;
   sample_games: number;
+  sample_series?: number;
   metrics_0_15: Metrics0To15;
+  metric_coverage?: MetricCoverage | null;
+  side_tendencies?: SideTendencies | null;
+  evidence_series_ids?: string[];
   counter_takeaways: string[];
 }
 
@@ -94,6 +127,27 @@ export interface CompSummary {
   ad_count: number;
   mixed_count: number;
   warnings: string[];
+}
+
+export interface ObjectiveEdge {
+  blue_pct: number;
+  red_pct: number;
+  favored_side: 'blue' | 'red' | 'even';
+  summary: string;
+}
+
+export interface LanePrioItem {
+  lane: 'TOP' | 'MID' | 'BOT';
+  favored_side: 'blue' | 'red' | 'even';
+  edge_score: number;
+  label: string;
+}
+
+export interface LiveMapScript {
+  lane_prio: LanePrioItem[];
+  voidgrub_edge: ObjectiveEdge;
+  first_dragon_edge: ObjectiveEdge;
+  jungle_call: string;
 }
 
 export interface PlayerPoolStatus {
@@ -145,6 +199,7 @@ export interface DraftEvaluateResponse {
   blue_win_prob: number;
   blue_comp: CompSummary;
   red_comp: CompSummary;
+  map_script: LiveMapScript;
   pool_alerts: PoolDepletionAlert[];
   pool_radar: PlayerPoolStatus[];
 }
@@ -200,6 +255,13 @@ export interface FeatureWeight {
   description: string;
 }
 
+export interface ModelMetricBlock {
+  roc_auc: number;
+  brier_score: number;
+  log_loss: number;
+  accuracy: number;
+}
+
 export interface TransparencyResponse {
   data_source: string;
   patch_version: string;
@@ -207,9 +269,23 @@ export interface TransparencyResponse {
   teams_count: number;
   players_count: number;
   total_scouting_games: number;
+  total_grid_series: number;
+  total_grid_games: number;
   last_imported_match: string | null;
   model_name: string;
   model_description: string;
+  split_strategy: string;
+  train_games: number;
+  test_games: number;
+  holdout_metrics: Record<string, number>;
+  ablation: {
+    baseline_meta_plus_side?: ModelMetricBlock;
+    full_model_with_mastery_comp_fearless?: ModelMetricBlock;
+    roc_auc_delta?: number;
+    brier_delta?: number;
+    log_loss_delta?: number;
+  };
+  model_comparison_holdout: Record<string, ModelMetricBlock>;
   feature_weights: FeatureWeight[];
   fearless_tax_formula: string;
   fearless_tax_notes: string[];
@@ -234,9 +310,92 @@ export interface GridMatchImportResponse {
   updated_scouting: ScoutingCard;
 }
 
-export interface InstantDemoResponse {
+export interface ActualProPick {
+  step_index: number;
+  phase: DraftPhase;
+  side: Side;
+  action_type: ActionType;
+  team_id: string;
+  champion_id: string;
+  champion_name: string;
+  game_winner_team_id: string;
+  actual_outcome: 'WIN' | 'LOSS';
+}
+
+export interface RealBO5Scenario {
+  scenario_id: string;
   series_id: string;
   title: string;
+  event: string;
+  stage: string;
+  date: string;
+  best_of: number;
+  blue_team_id: string;
+  red_team_id: string;
+  current_game: number;
+  score: Record<string, number>;
+  fearless_locked_count: number;
+  previous_games: PreviousGame[];
+  current_game_actions: DraftAction[];
+  actual_pro_pick: ActualProPick;
+  is_default: boolean;
+}
+
+export interface AuditProPickResponse {
+  scenario_id: string;
+  series_id: string;
+  event: string;
+  acting_team_id: string;
+  acting_side: Side;
+  actual_pick: string;
+  actual_pick_name: string;
+  actual_outcome: 'WIN' | 'LOSS';
+  game_winner_team_id: string;
+  recommended_pick: string;
+  recommended_pick_name: string;
+  actual_win_delta: number;
+  recommended_win_delta: number;
+  win_prob_delta: number;
+  actual_fearless_tax: number;
+  recommended_fearless_tax: number;
+  fearless_tax_delta: number;
+  matched_top_pick: boolean;
+  verdict: string;
+}
+
+export interface GhostAlternative {
+  champion_id: string;
+  champion_name: string;
+  style_score: number;
+  note: string;
+}
+
+export interface GhostMoveRequest extends DraftStateRequest {
+  apply: boolean;
+  alpha: number;
+}
+
+export interface GhostMoveResponse {
+  champion_id: string;
+  champion_name: string;
+  action_type: 'BAN' | 'PICK';
+  side: 'BLUE' | 'RED';
+  acting_team: string;
+  style_score: number;
+  tactical_rationale: string;
+  alternatives: GhostAlternative[];
+  applied: boolean;
+  updated_actions: DraftAction[];
+  draft_state: DraftEvaluateResponse;
+  recommendations: RecommendResponse | null;
+}
+
+export interface InstantDemoResponse {
+  series_id: string;
+  scenario_id?: string | null;
+  title: string;
+  event?: string | null;
+  date?: string | null;
   best_of: number;
   score: Record<string, number>;
   blue_team: TeamWithRoster;
@@ -245,6 +404,7 @@ export interface InstantDemoResponse {
   red_scouting: ScoutingCard;
   previous_games: PreviousGame[];
   current_game_actions: DraftAction[];
+  actual_pro_pick?: ActualProPick | null;
   draft_state: DraftEvaluateResponse;
   recommendations: RecommendResponse;
 }

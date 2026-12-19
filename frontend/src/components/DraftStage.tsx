@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { CheckCircle2, Lock, RotateCcw, Search, Undo2 } from 'lucide-react';
-import type { Champion, DraftEvaluateResponse, PreviousGame, Role } from '../types/api';
+import { Bot, CheckCircle2, Compass, Lock, RotateCcw, Search, Undo2, X } from 'lucide-react';
+import type { Champion, DraftEvaluateResponse, GhostMoveResponse, PreviousGame, Role } from '../types/api';
 import { ChampionAvatar } from './ChampionAvatar';
 
 interface DraftStageProps {
@@ -8,6 +8,8 @@ interface DraftStageProps {
   championMap: Record<string, Champion>;
   previousGames: PreviousGame[];
   draftState: DraftEvaluateResponse | null;
+  lastGhostMove: GhostMoveResponse | null;
+  onDismissGhostMove: () => void;
   onSelectChampion: (championId: string) => void;
   onUndo: () => void;
   onResetGame: () => void;
@@ -28,6 +30,8 @@ export const DraftStage: React.FC<DraftStageProps> = ({
   championMap,
   previousGames,
   draftState,
+  lastGhostMove,
+  onDismissGhostMove,
   onSelectChampion,
   onUndo,
   onResetGame,
@@ -35,6 +39,7 @@ export const DraftStage: React.FC<DraftStageProps> = ({
 }) => {
   const [roleFilter, setRoleFilter] = useState<'all' | Role>('all');
   const [search, setSearch] = useState('');
+  const [lockGameFilter, setLockGameFilter] = useState<'all' | number>('all');
 
   const fearlessSet = useMemo(() => new Set(draftState?.fearless_locked ?? []), [draftState]);
   const bannedSet = useMemo(
@@ -67,9 +72,19 @@ export const DraftStage: React.FC<DraftStageProps> = ({
     .filter((g) => g.game_number < draftState.current_game)
     .sort((a, b) => a.game_number - b.game_number);
 
+  const visibleLockedEntries = activeGames
+    .filter((g) => lockGameFilter === 'all' || g.game_number === lockGameFilter)
+    .flatMap((g) =>
+      [...g.blue_picks, ...g.red_picks].map((cid) => ({
+        gameNumber: g.game_number,
+        cid,
+      }))
+    );
+
   const nextSlot = draftState.next_slot;
   const blueWinPct = Math.round(draftState.blue_win_prob * 100);
   const redWinPct = 100 - blueWinPct;
+  const ms = draftState.map_script;
 
   const isSlotActive = (side: 'blue' | 'red', type: 'ban' | 'pick', idx: number) => {
     if (!nextSlot || nextSlot.side !== side || nextSlot.action_type !== type) return false;
@@ -91,107 +106,163 @@ export const DraftStage: React.FC<DraftStageProps> = ({
     : 'DRAFT COMPLETE (20/20)';
 
   return (
-    <main className="bg-[#131B2E] border border-[#1E293B] rounded-xl p-3 flex flex-col gap-2.5 overflow-hidden h-full">
-      {/* 1. Global Fearless Lock Wall */}
-      <section className="bg-[#0B0F19] border border-[#1E293B] rounded-lg px-2.5 py-2 shrink-0">
-        <div className="flex items-center justify-between gap-2 mb-1.5">
+    <main className="bg-[#131B2E] border border-[#1E293B] rounded-xl p-2.5 flex flex-col gap-2 overflow-hidden h-full">
+      {/* 1. Compact Overflow-Proof Global Fearless Lock Wall (handles 40+ locked in Game 5) */}
+      <section className="bg-[#0B0F19] border border-[#1E293B] rounded-lg px-2.5 py-1.5 shrink-0">
+        <div className="flex items-center justify-between gap-2 mb-1">
           <div className="flex items-center gap-1.5">
-            <Lock className="w-3.5 h-3.5 text-amber-400" />
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-200">
+            <Lock className="w-3 h-3 text-amber-400" />
+            <span className="text-[10.5px] font-bold uppercase tracking-wider text-slate-200">
               Global Fearless Lock
             </span>
+            {activeGames.length > 0 && (
+              <div className="flex items-center gap-0.5 ml-1">
+                <button
+                  type="button"
+                  onClick={() => setLockGameFilter('all')}
+                  className={`px-1.5 py-[1px] rounded text-[9.5px] font-bold transition ${
+                    lockGameFilter === 'all'
+                      ? 'bg-amber-500/25 text-amber-300'
+                      : 'text-slate-500 hover:text-slate-300'
+                  }`}
+                >
+                  ALL
+                </button>
+                {activeGames.map((g) => (
+                  <button
+                    key={g.game_number}
+                    type="button"
+                    onClick={() => setLockGameFilter(g.game_number)}
+                    className={`px-1.5 py-[1px] rounded text-[9.5px] font-bold tabular-nums transition ${
+                      lockGameFilter === g.game_number
+                        ? 'bg-amber-500/25 text-amber-300'
+                        : 'text-slate-500 hover:text-slate-300'
+                    }`}
+                  >
+                    G{g.game_number}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
-          <span className="text-[10px] font-bold tabular-nums px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
-            {draftState.fearless_locked.length} Locked
+          <span className="text-[10px] font-extrabold tabular-nums px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+            {draftState.fearless_locked.length} LOCKED
           </span>
         </div>
 
         {activeGames.length === 0 ? (
-          <p className="text-[11px] text-slate-500">Game 1 — No champions globally locked yet.</p>
+          <p className="text-[10.5px] text-slate-500">Game 1 — No champions globally locked yet.</p>
         ) : (
-          <div className="flex flex-col gap-1.5">
-            {activeGames.map((g) => (
-              <div key={g.game_number} className="flex items-center gap-2 overflow-x-auto overflow-y-hidden">
-                <span className="text-[10px] font-bold text-slate-400 shrink-0 w-12 tabular-nums">
-                  Game {g.game_number}
-                </span>
-                <div className="flex items-center gap-1.5">
-                  {[...g.blue_picks, ...g.red_picks].map((cid) => {
-                    const champ = championMap[cid];
-                    return (
-                      <div key={`${g.game_number}-${cid}`} className="relative shrink-0" title={`${champ?.name ?? cid} (Locked in Game ${g.game_number})`}>
-                        <ChampionAvatar
-                          championId={cid}
-                          name={champ?.name}
-                          iconUrl={champ?.icon_url}
-                          size="xs"
-                          grayscale
-                        />
-                        <Lock className="w-2.5 h-2.5 text-amber-400 absolute -bottom-0.5 -right-0.5 bg-[#0B0F19] rounded-full p-0.5" />
-                      </div>
-                    );
-                  })}
+          <div className="flex flex-wrap items-center gap-1 max-h-[54px] overflow-y-auto pr-0.5">
+            {visibleLockedEntries.map(({ gameNumber, cid }) => {
+              const champ = championMap[cid];
+              return (
+                <div
+                  key={`${gameNumber}-${cid}`}
+                  className="relative shrink-0"
+                  title={`${champ?.name ?? cid} — Locked in Game ${gameNumber}`}
+                >
+                  <ChampionAvatar
+                    championId={cid}
+                    name={champ?.name}
+                    iconUrl={champ?.icon_url}
+                    size="xs"
+                    grayscale
+                  />
+                  <span className="absolute -bottom-0.5 -right-0.5 text-[7px] font-extrabold leading-none px-0.5 rounded bg-[#0B0F19] text-amber-400">
+                    G{gameNumber}
+                  </span>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </section>
 
-      {/* 2. Active Phase Header + Controls */}
-      <div className="flex items-center justify-between gap-2 shrink-0 flex-wrap">
-        <div className="flex items-center gap-2">
-          <span
-            className={`text-[11px] font-bold px-2.5 py-1 rounded-md border tabular-nums ${
-              !nextSlot
-                ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
-                : nextSlot.side === 'blue'
-                ? 'bg-blue-500/15 text-blue-300 border-blue-500/40'
-                : 'bg-red-500/15 text-red-300 border-red-500/40'
-            }`}
+      {/* 2. Dismissible 1-Line Ghost Tactical Rationale Strip */}
+      {lastGhostMove && (
+        <div className="bg-purple-500/12 border border-purple-400/40 rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-2 shrink-0 text-[11px]">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="flex items-center gap-1 px-1.5 py-0.5 rounded bg-purple-500/25 text-purple-200 font-extrabold text-[9.5px] shrink-0">
+              <Bot className="w-3 h-3" />
+              GHOST {lastGhostMove.action_type}
+            </span>
+            <span className="font-bold text-white shrink-0">{lastGhostMove.champion_name}</span>
+            <span className="text-[10px] font-bold tabular-nums px-1.5 py-0.5 rounded bg-[#0B0F19] text-purple-300 shrink-0">
+              Style {lastGhostMove.style_score}
+            </span>
+            <span className="text-slate-200 truncate" title={lastGhostMove.tactical_rationale}>
+              {lastGhostMove.tactical_rationale}
+            </span>
+            {lastGhostMove.alternatives.length > 0 && (
+              <span className="hidden 2xl:inline text-[10px] text-slate-400 shrink-0">
+                Alt: {lastGhostMove.alternatives.map((a) => `${a.champion_name} (${a.style_score})`).join(', ')}
+              </span>
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={onDismissGhostMove}
+            aria-label="Dismiss ghost rationale"
+            className="p-0.5 rounded hover:bg-purple-500/20 text-slate-400 hover:text-white shrink-0"
           >
-            {activeBannerText}
-          </span>
+            <X className="w-3.5 h-3.5" />
+          </button>
         </div>
+      )}
+
+      {/* 3. Active Phase Header + Controls */}
+      <div className="flex items-center justify-between gap-2 shrink-0">
+        <span
+          className={`text-[10.5px] font-bold px-2 py-0.5 rounded-md border tabular-nums ${
+            !nextSlot
+              ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+              : nextSlot.side === 'blue'
+              ? 'bg-blue-500/15 text-blue-300 border-blue-500/40'
+              : 'bg-red-500/15 text-red-300 border-red-500/40'
+          }`}
+        >
+          {activeBannerText}
+        </span>
 
         <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={onUndo}
             disabled={draftState.completed_steps === 0}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#1B253B] hover:bg-[#24324e] border border-[#1E293B] text-[11px] font-semibold text-slate-200 disabled:opacity-40 transition"
+            className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#1B253B] hover:bg-[#24324e] border border-[#1E293B] text-[10.5px] font-semibold text-slate-200 disabled:opacity-40 transition"
           >
             <Undo2 className="w-3 h-3" />
-            <span>Undo Step</span>
+            <span>Undo</span>
           </button>
           <button
             type="button"
             onClick={onResetGame}
             disabled={draftState.completed_steps === 0}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#1B253B] hover:bg-[#24324e] border border-[#1E293B] text-[11px] font-semibold text-slate-200 disabled:opacity-40 transition"
+            className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#1B253B] hover:bg-[#24324e] border border-[#1E293B] text-[10.5px] font-semibold text-slate-200 disabled:opacity-40 transition"
           >
             <RotateCcw className="w-3 h-3" />
-            <span>Reset Game</span>
+            <span>Reset</span>
           </button>
           {draftState.is_complete && draftState.current_game < 5 && (
             <button
               type="button"
               onClick={onCompleteAndAdvance}
-              className="flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-500 hover:bg-emerald-400 text-[#0B0F19] text-[11px] font-bold transition shadow-sm shadow-emerald-500/25"
+              className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500 hover:bg-emerald-400 text-[#0B0F19] text-[10.5px] font-bold transition"
             >
-              <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>Complete Game -&gt; Advance to Game {draftState.current_game + 1}</span>
+              <CheckCircle2 className="w-3 h-3" />
+              <span>Advance to G{draftState.current_game + 1}</span>
             </button>
           )}
         </div>
       </div>
 
-      {/* 3. 20-Step Pro BP Board (Blue vs Red) */}
-      <section className="grid grid-cols-2 gap-2.5 shrink-0">
+      {/* 4. 20-Step Pro BP Board (Blue vs Red) */}
+      <section className="grid grid-cols-2 gap-2 shrink-0">
         {/* Blue Side */}
         <div className="bg-[#0B0F19] border border-blue-500/25 rounded-lg p-2">
           <div className="flex items-center justify-between mb-1.5">
-            <span className="text-[11px] font-bold text-blue-400 uppercase tracking-wider">
+            <span className="text-[10.5px] font-bold text-blue-400 uppercase tracking-wider">
               Blue · {draftState.blue_team_id}
             </span>
             <div className="flex items-center gap-1">
@@ -211,7 +282,7 @@ export const DraftStage: React.FC<DraftStageProps> = ({
                     {cid ? (
                       <ChampionAvatar championId={cid} name={champ?.name} iconUrl={champ?.icon_url} size="xs" grayscale />
                     ) : (
-                      <span className="text-[9px] text-slate-600 font-bold">B{idx + 1}</span>
+                      <span className="text-[8.5px] text-slate-600 font-bold">B{idx + 1}</span>
                     )}
                   </div>
                 );
@@ -219,7 +290,7 @@ export const DraftStage: React.FC<DraftStageProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-5 gap-1.5">
+          <div className="grid grid-cols-5 gap-1">
             {[0, 1, 2, 3, 4].map((idx) => {
               const cid = draftState.blue_picks[idx];
               const active = isSlotActive('blue', 'pick', idx);
@@ -227,7 +298,7 @@ export const DraftStage: React.FC<DraftStageProps> = ({
               return (
                 <div
                   key={`bp-${idx}`}
-                  className={`rounded-md border p-1 flex flex-col items-center justify-center min-h-[54px] ${
+                  className={`rounded-md border p-1 flex flex-col items-center justify-center min-h-[50px] ${
                     active
                       ? 'border-[#00AEEF] bg-[#00AEEF]/10 active-slot-glow'
                       : cid
@@ -243,7 +314,7 @@ export const DraftStage: React.FC<DraftStageProps> = ({
                       </span>
                     </>
                   ) : (
-                    <span className={`text-[10px] font-bold ${active ? 'text-[#00AEEF]' : 'text-slate-600'}`}>
+                    <span className={`text-[9.5px] font-bold ${active ? 'text-[#00AEEF]' : 'text-slate-600'}`}>
                       {active ? 'ACTIVE' : `P${idx + 1}`}
                     </span>
                   )}
@@ -273,18 +344,18 @@ export const DraftStage: React.FC<DraftStageProps> = ({
                     {cid ? (
                       <ChampionAvatar championId={cid} name={champ?.name} iconUrl={champ?.icon_url} size="xs" grayscale />
                     ) : (
-                      <span className="text-[9px] text-slate-600 font-bold">B{idx + 1}</span>
+                      <span className="text-[8.5px] text-slate-600 font-bold">B{idx + 1}</span>
                     )}
                   </div>
                 );
               })}
             </div>
-            <span className="text-[11px] font-bold text-red-400 uppercase tracking-wider">
+            <span className="text-[10.5px] font-bold text-red-400 uppercase tracking-wider">
               {draftState.red_team_id} · Red
             </span>
           </div>
 
-          <div className="grid grid-cols-5 gap-1.5">
+          <div className="grid grid-cols-5 gap-1">
             {[0, 1, 2, 3, 4].map((idx) => {
               const cid = draftState.red_picks[idx];
               const active = isSlotActive('red', 'pick', idx);
@@ -292,7 +363,7 @@ export const DraftStage: React.FC<DraftStageProps> = ({
               return (
                 <div
                   key={`rp-${idx}`}
-                  className={`rounded-md border p-1 flex flex-col items-center justify-center min-h-[54px] ${
+                  className={`rounded-md border p-1 flex flex-col items-center justify-center min-h-[50px] ${
                     active
                       ? 'border-[#00AEEF] bg-[#00AEEF]/10 active-slot-glow'
                       : cid
@@ -308,7 +379,7 @@ export const DraftStage: React.FC<DraftStageProps> = ({
                       </span>
                     </>
                   ) : (
-                    <span className={`text-[10px] font-bold ${active ? 'text-[#00AEEF]' : 'text-slate-600'}`}>
+                    <span className={`text-[9.5px] font-bold ${active ? 'text-[#00AEEF]' : 'text-slate-600'}`}>
                       {active ? 'ACTIVE' : `P${idx + 1}`}
                     </span>
                   )}
@@ -319,61 +390,121 @@ export const DraftStage: React.FC<DraftStageProps> = ({
         </div>
       </section>
 
-      {/* 4. Live Win Probability Bar & Comp Dimensions */}
-      <section className="bg-[#0B0F19] border border-[#1E293B] rounded-lg px-2.5 py-2 shrink-0">
-        <div className="flex items-center justify-between text-[11px] font-bold tabular-nums mb-1">
+      {/* 5. Live Draft Win Probability + Comp Tags */}
+      <section className="bg-[#0B0F19] border border-[#1E293B] rounded-lg px-2.5 py-1.5 shrink-0">
+        <div className="flex items-center justify-between text-[10.5px] font-bold tabular-nums mb-1">
           <span className="text-blue-400">
             {draftState.blue_team_id} {blueWinPct}%
           </span>
-          <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-            Live Draft Win Probability
+          <span className="text-[9.5px] font-semibold uppercase tracking-wider text-slate-400">
+            Live Draft Win Probability (GRID-Trained LR)
           </span>
           <span className="text-red-400">
             {redWinPct}% {draftState.red_team_id}
           </span>
         </div>
-        <div className="h-2 w-full rounded-full overflow-hidden flex bg-[#131B2E]">
+        <div className="h-1.5 w-full rounded-full overflow-hidden flex bg-[#131B2E]">
           <div className="bg-[#3B82F6] transition-all duration-300" style={{ width: `${blueWinPct}%` }} />
           <div className="bg-[#EF4444] transition-all duration-300" style={{ width: `${redWinPct}%` }} />
         </div>
-        <div className="flex items-center justify-between gap-2 mt-1.5 text-[10px]">
+        <div className="flex items-center justify-between gap-2 mt-1 text-[9.5px]">
           <div className="flex items-center gap-1 flex-wrap">
-            <span className="px-1.5 py-0.5 rounded bg-[#1B253B] text-slate-300 tabular-nums">
+            <span className="px-1.5 py-[1px] rounded bg-[#1B253B] text-slate-300 tabular-nums">
               AP {draftState.blue_comp.ap_count} / AD {draftState.blue_comp.ad_count}
             </span>
             {draftState.blue_comp.has_engage && (
-              <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300">Engage</span>
+              <span className="px-1.5 py-[1px] rounded bg-emerald-500/15 text-emerald-300">Engage</span>
             )}
             {draftState.blue_comp.has_frontline && (
-              <span className="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300">Frontline</span>
+              <span className="px-1.5 py-[1px] rounded bg-sky-500/15 text-sky-300">Frontline</span>
             )}
             {draftState.blue_comp.warnings.map((w) => (
-              <span key={`bw-${w}`} className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300">
+              <span key={`bw-${w}`} className="px-1.5 py-[1px] rounded bg-amber-500/15 text-amber-300">
                 {w}
               </span>
             ))}
           </div>
           <div className="flex items-center gap-1 flex-wrap justify-end">
             {draftState.red_comp.warnings.map((w) => (
-              <span key={`rw-${w}`} className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300">
+              <span key={`rw-${w}`} className="px-1.5 py-[1px] rounded bg-amber-500/15 text-amber-300">
                 {w}
               </span>
             ))}
             {draftState.red_comp.has_frontline && (
-              <span className="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300">Frontline</span>
+              <span className="px-1.5 py-[1px] rounded bg-sky-500/15 text-sky-300">Frontline</span>
             )}
             {draftState.red_comp.has_engage && (
-              <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300">Engage</span>
+              <span className="px-1.5 py-[1px] rounded bg-emerald-500/15 text-emerald-300">Engage</span>
             )}
-            <span className="px-1.5 py-0.5 rounded bg-[#1B253B] text-slate-300 tabular-nums">
+            <span className="px-1.5 py-[1px] rounded bg-[#1B253B] text-slate-300 tabular-nums">
               AP {draftState.red_comp.ap_count} / AD {draftState.red_comp.ad_count}
             </span>
           </div>
         </div>
       </section>
 
-      {/* 5. Champion Pool Grid (173 Champions) */}
-      <section className="flex-1 min-h-0 flex flex-col gap-2">
+      {/* 6. Compact Live 0-15m Map Script Strip (~68px) */}
+      {ms && (
+        <section className="bg-[#0B0F19] border border-[#00AEEF]/30 rounded-lg px-2.5 py-1.5 shrink-0 flex flex-col gap-1">
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <div className="flex items-center gap-1.5">
+              <Compass className="w-3.5 h-3.5 text-[#00AEEF] shrink-0" />
+              <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#00AEEF]">
+                Live 0–15m Map Script
+              </span>
+              <div className="flex items-center gap-1 ml-1">
+                {ms.lane_prio.map((lp) => (
+                  <span
+                    key={lp.lane}
+                    className={`text-[9.5px] font-bold px-1.5 py-[1px] rounded border ${
+                      lp.favored_side === 'blue'
+                        ? 'bg-blue-500/15 text-blue-300 border-blue-500/35'
+                        : lp.favored_side === 'red'
+                        ? 'bg-red-500/15 text-red-300 border-red-500/35'
+                        : 'bg-[#1B253B] text-slate-300 border-[#1E293B]'
+                    }`}
+                  >
+                    {lp.lane}: {lp.label}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* 6m Voidgrub vs 5m 1st Dragon Mini-Edges */}
+            <div className="flex items-center gap-2.5 text-[9.5px] font-bold tabular-nums">
+              <div className="flex items-center gap-1">
+                <span className="text-amber-300">6m Grubs</span>
+                <div className="w-14 h-1.5 rounded-full overflow-hidden flex bg-[#131B2E]">
+                  <div className="bg-[#3B82F6]" style={{ width: `${ms.voidgrub_edge.blue_pct}%` }} />
+                  <div className="bg-[#EF4444]" style={{ width: `${ms.voidgrub_edge.red_pct}%` }} />
+                </div>
+                <span className="text-slate-300">
+                  {ms.voidgrub_edge.blue_pct}/{ms.voidgrub_edge.red_pct}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-1">
+                <span className="text-sky-300">5m Drake</span>
+                <div className="w-14 h-1.5 rounded-full overflow-hidden flex bg-[#131B2E]">
+                  <div className="bg-[#3B82F6]" style={{ width: `${ms.first_dragon_edge.blue_pct}%` }} />
+                  <div className="bg-[#EF4444]" style={{ width: `${ms.first_dragon_edge.red_pct}%` }} />
+                </div>
+                <span className="text-slate-300">
+                  {ms.first_dragon_edge.blue_pct}/{ms.first_dragon_edge.red_pct}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="text-[10.5px] text-slate-200 truncate" title={ms.jungle_call}>
+            <span className="font-bold text-amber-300 mr-1">Jungle Call:</span>
+            <span>{ms.jungle_call}</span>
+          </div>
+        </section>
+      )}
+
+      {/* 7. Champion Pool Grid (173 Champions) */}
+      <section className="flex-1 min-h-0 flex flex-col gap-1.5">
         <div className="flex items-center justify-between gap-2 shrink-0">
           <div className="flex items-center gap-1 bg-[#0B0F19] border border-[#1E293B] rounded-lg p-0.5">
             {ROLE_TABS.map((tab) => (
@@ -381,7 +512,7 @@ export const DraftStage: React.FC<DraftStageProps> = ({
                 key={tab.key}
                 type="button"
                 onClick={() => setRoleFilter(tab.key)}
-                className={`px-2 py-0.5 rounded text-[11px] font-bold transition ${
+                className={`px-2 py-0.5 rounded text-[10.5px] font-bold transition ${
                   roleFilter === tab.key
                     ? 'bg-[#00AEEF] text-[#0B0F19]'
                     : 'text-slate-400 hover:text-slate-200'
@@ -433,7 +564,7 @@ export const DraftStage: React.FC<DraftStageProps> = ({
                   onClick={() => onSelectChampion(champ.id)}
                   className={`group rounded-lg p-1.5 border flex flex-col items-center transition ${
                     disabled
-                      ? 'border-[#1E293B]/60 bg-[#0B0F19]/60 cursor-not-allowed opacity-60'
+                      ? 'border-[#1E293B]/60 bg-[#0B0F19]/60 cursor-not-allowed opacity-55'
                       : 'border-[#1E293B] bg-[#1B253B]/70 hover:border-[#00AEEF] hover:bg-[#1B253B] cursor-pointer'
                   }`}
                 >

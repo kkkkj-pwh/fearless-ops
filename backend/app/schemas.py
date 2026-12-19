@@ -363,6 +363,33 @@ class AuditProPickResponse(BaseModel):
     verdict: str
 
 
+class GhostAlternative(BaseModel):
+    champion_id: str
+    champion_name: str
+    style_score: int = Field(ge=0, le=100)
+    note: str
+
+
+class GhostMoveRequest(DraftStateRequest):
+    apply: bool = True
+    alpha: float = Field(default=0.6, ge=0.0, le=1.0)
+
+
+class GhostMoveResponse(BaseModel):
+    champion_id: str
+    champion_name: str
+    action_type: Literal["BAN", "PICK"]
+    side: Literal["BLUE", "RED"]
+    acting_team: str
+    style_score: int = Field(ge=0, le=100)
+    tactical_rationale: str
+    alternatives: list[GhostAlternative] = Field(min_length=1, max_length=2)
+    applied: bool
+    updated_actions: list[DraftAction]
+    draft_state: DraftEvaluateResponse
+    recommendations: RecommendResponse | None = None
+
+
 class InstantDemoResponse(BaseModel):
     series_id: str
     scenario_id: str | None = None

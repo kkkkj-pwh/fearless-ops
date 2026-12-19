@@ -20,6 +20,8 @@ from app.schemas import (
     DraftEvaluateResponse,
     DraftStateRequest,
     FeatureWeight,
+    GhostMoveRequest,
+    GhostMoveResponse,
     GridMatchImportRequest,
     GridMatchImportResponse,
     InstantDemoRequest,
@@ -36,6 +38,7 @@ from app.schemas import (
 from app.services.brief import build_match_prep_brief
 from app.services.data_store import DataStore, get_data_store
 from app.services.draft_engine import DraftValidationError, evaluate_draft
+from app.services.ghost_sparring import compute_ghost_move
 from app.services.recommender import get_win_model, recommend_next_action, score_single_candidate
 
 app = FastAPI(
@@ -341,6 +344,15 @@ def post_audit_pro_pick(req: AuditProPickRequest) -> AuditProPickResponse:
         matched_top_pick=matched,
         verdict=verdict,
     )
+
+
+@app.post("/api/draft/ghost-move", response_model=GhostMoveResponse)
+def post_draft_ghost_move(req: GhostMoveRequest) -> GhostMoveResponse:
+    store = get_data_store()
+    try:
+        return compute_ghost_move(req, store)
+    except DraftValidationError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 @app.post("/api/draft/evaluate", response_model=DraftEvaluateResponse)
