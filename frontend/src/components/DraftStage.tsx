@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Bot, CheckCircle2, Compass, Lock, RotateCcw, Search, Undo2, X } from 'lucide-react';
+import { Bot, CheckCircle2, ChevronDown, ChevronUp, Compass, Lock, RotateCcw, Search, Timer, Undo2, X } from 'lucide-react';
 import type { Champion, DraftEvaluateResponse, GhostMoveResponse, PreviousGame, Role } from '../types/api';
 import { ChampionAvatar } from './ChampionAvatar';
 
@@ -9,6 +9,7 @@ interface DraftStageProps {
   previousGames: PreviousGame[];
   draftState: DraftEvaluateResponse | null;
   lastGhostMove: GhostMoveResponse | null;
+  stageClockSeconds: number | null;
   onDismissGhostMove: () => void;
   onSelectChampion: (championId: string) => void;
   onUndo: () => void;
@@ -31,6 +32,7 @@ export const DraftStage: React.FC<DraftStageProps> = ({
   previousGames,
   draftState,
   lastGhostMove,
+  stageClockSeconds,
   onDismissGhostMove,
   onSelectChampion,
   onUndo,
@@ -40,6 +42,7 @@ export const DraftStage: React.FC<DraftStageProps> = ({
   const [roleFilter, setRoleFilter] = useState<'all' | Role>('all');
   const [search, setSearch] = useState('');
   const [lockGameFilter, setLockGameFilter] = useState<'all' | number>('all');
+  const [showDrivers, setShowDrivers] = useState(false);
 
   const fearlessSet = useMemo(() => new Set(draftState?.fearless_locked ?? []), [draftState]);
   const bannedSet = useMemo(
@@ -211,7 +214,34 @@ export const DraftStage: React.FC<DraftStageProps> = ({
         </div>
       )}
 
-      {/* 3. Active Phase Header + Controls */}
+      {/* 3. Optional 30s Pro Stage Countdown Clock (only when toggled ON) */}
+      {stageClockSeconds !== null && !draftState.is_complete && (
+        <div
+          className={`rounded-lg px-2.5 py-1 border shrink-0 flex items-center gap-2.5 ${
+            stageClockSeconds <= 8
+              ? 'bg-red-500/15 border-red-500/50 animate-pulse'
+              : 'bg-amber-500/10 border-amber-500/35'
+          }`}
+        >
+          <div className="flex items-center gap-1 text-[10.5px] font-extrabold tabular-nums shrink-0">
+            <Timer className={`w-3.5 h-3.5 ${stageClockSeconds <= 8 ? 'text-red-400' : 'text-amber-300'}`} />
+            <span className={stageClockSeconds <= 8 ? 'text-red-300' : 'text-amber-200'}>
+              STAGE CLOCK · {stageClockSeconds}s
+            </span>
+          </div>
+          <div className="flex-1 h-1.5 rounded-full bg-[#0B0F19] overflow-hidden">
+            <div
+              className={`h-full transition-all duration-300 ${
+                stageClockSeconds <= 8 ? 'bg-red-500' : 'bg-[#00AEEF]'
+              }`}
+              style={{ width: `${Math.max(0, Math.min(100, (stageClockSeconds / 30) * 100))}%` }}
+            />
+          </div>
+          <span className="text-[9.5px] text-slate-400 shrink-0">Auto-locks Top Rec at 0s</span>
+        </div>
+      )}
+
+      {/* 4. Active Phase Header + Controls */}
       <div className="flex items-center justify-between gap-2 shrink-0">
         <span
           className={`text-[10.5px] font-bold px-2 py-0.5 rounded-md border tabular-nums ${
@@ -390,57 +420,85 @@ export const DraftStage: React.FC<DraftStageProps> = ({
         </div>
       </section>
 
-      {/* 5. Live Draft Win Probability + Comp Tags */}
+      {/* 5. Live Draft Win Probability + 95% CI + Real-Time Attribution Drivers */}
       <section className="bg-[#0B0F19] border border-[#1E293B] rounded-lg px-2.5 py-1.5 shrink-0">
-        <div className="flex items-center justify-between text-[10.5px] font-bold tabular-nums mb-1">
+        <div className="flex items-center justify-between text-[10.5px] font-bold tabular-nums mb-1 gap-2">
           <span className="text-blue-400">
-            {draftState.blue_team_id} {blueWinPct}%
+            {draftState.blue_team_id} {(draftState.blue_win_prob * 100).toFixed(1)}%{' '}
+            <span className="text-[9.5px] font-semibold text-slate-400">
+              ±{draftState.win_prob_ci?.margin_of_error.toFixed(1) ?? '3.0'}%
+            </span>
           </span>
-          <span className="text-[9.5px] font-semibold uppercase tracking-wider text-slate-400">
-            Live Draft Win Probability (GRID-Trained LR)
-          </span>
+          <div className="flex items-center gap-1.5">
+            <span className="text-[9.5px] font-semibold text-slate-400 hidden sm:inline">
+              Pure BP {(draftState.pure_draft_blue_win_prob * 100).toFixed(1)}%
+            </span>
+            <button
+              type="button"
+              onClick={() => setShowDrivers((v) => !v)}
+              className="flex items-center gap-0.5 text-[9.5px] font-bold px-1.5 py-[1px] rounded bg-[#1B253B] hover:bg-[#24324e] text-[#00AEEF] border border-[#00AEEF]/30 transition"
+            >
+              <span>Why?</span>
+              {showDrivers ? <ChevronUp className="w-2.5 h-2.5" /> : <ChevronDown className="w-2.5 h-2.5" />}
+            </button>
+          </div>
           <span className="text-red-400">
-            {redWinPct}% {draftState.red_team_id}
+            {((1 - draftState.blue_win_prob) * 100).toFixed(1)}% {draftState.red_team_id}
           </span>
         </div>
         <div className="h-1.5 w-full rounded-full overflow-hidden flex bg-[#131B2E]">
           <div className="bg-[#3B82F6] transition-all duration-300" style={{ width: `${blueWinPct}%` }} />
           <div className="bg-[#EF4444] transition-all duration-300" style={{ width: `${redWinPct}%` }} />
         </div>
-        <div className="flex items-center justify-between gap-2 mt-1 text-[9.5px]">
+
+        {/* Compact Top-3 Attribution Pills + Comp Tags */}
+        <div className="flex items-center justify-between gap-2 mt-1 text-[9.5px] flex-wrap">
           <div className="flex items-center gap-1 flex-wrap">
-            <span className="px-1.5 py-[1px] rounded bg-[#1B253B] text-slate-300 tabular-nums">
-              AP {draftState.blue_comp.ap_count} / AD {draftState.blue_comp.ad_count}
-            </span>
-            {draftState.blue_comp.has_engage && (
-              <span className="px-1.5 py-[1px] rounded bg-emerald-500/15 text-emerald-300">Engage</span>
-            )}
-            {draftState.blue_comp.has_frontline && (
-              <span className="px-1.5 py-[1px] rounded bg-sky-500/15 text-sky-300">Frontline</span>
-            )}
-            {draftState.blue_comp.warnings.map((w) => (
-              <span key={`bw-${w}`} className="px-1.5 py-[1px] rounded bg-amber-500/15 text-amber-300">
-                {w}
+            {(draftState.win_prob_attribution ?? []).slice(0, 3).map((d) => (
+              <span
+                key={d.key}
+                title={d.detail}
+                className={`px-1.5 py-[1px] rounded font-semibold tabular-nums border ${
+                  d.delta_pct >= 0
+                    ? 'bg-blue-500/10 text-blue-300 border-blue-500/25'
+                    : 'bg-red-500/10 text-red-300 border-red-500/25'
+                }`}
+              >
+                {d.delta_pct >= 0 ? '+' : ''}
+                {d.delta_pct.toFixed(1)}% {d.label}
               </span>
             ))}
           </div>
-          <div className="flex items-center gap-1 flex-wrap justify-end">
-            {draftState.red_comp.warnings.map((w) => (
-              <span key={`rw-${w}`} className="px-1.5 py-[1px] rounded bg-amber-500/15 text-amber-300">
-                {w}
-              </span>
-            ))}
-            {draftState.red_comp.has_frontline && (
-              <span className="px-1.5 py-[1px] rounded bg-sky-500/15 text-sky-300">Frontline</span>
-            )}
-            {draftState.red_comp.has_engage && (
-              <span className="px-1.5 py-[1px] rounded bg-emerald-500/15 text-emerald-300">Engage</span>
-            )}
-            <span className="px-1.5 py-[1px] rounded bg-[#1B253B] text-slate-300 tabular-nums">
-              AP {draftState.red_comp.ap_count} / AD {draftState.red_comp.ad_count}
+          <div className="flex items-center gap-1 text-slate-400 tabular-nums">
+            <span className="px-1.5 py-[1px] rounded bg-[#1B253B] text-slate-300">
+              B: {draftState.blue_comp.ap_count}AP/{draftState.blue_comp.ad_count}AD
+            </span>
+            <span className="px-1.5 py-[1px] rounded bg-[#1B253B] text-slate-300">
+              R: {draftState.red_comp.ap_count}AP/{draftState.red_comp.ad_count}AD
             </span>
           </div>
         </div>
+
+        {/* Expandable Log-Odds Attribution Waterfall */}
+        {showDrivers && (draftState.win_prob_attribution ?? []).length > 0 && (
+          <div className="mt-1.5 pt-1.5 border-t border-[#1E293B] grid grid-cols-1 gap-1">
+            {draftState.win_prob_attribution.map((d) => (
+              <div key={`wf-${d.key}`} className="flex items-center justify-between gap-2 text-[10px]">
+                <span className="text-slate-200 font-semibold truncate">
+                  {d.label} <span className="text-slate-400 font-normal">· {d.detail}</span>
+                </span>
+                <span
+                  className={`font-extrabold tabular-nums shrink-0 ${
+                    d.delta_pct >= 0 ? 'text-blue-400' : 'text-red-400'
+                  }`}
+                >
+                  {d.delta_pct >= 0 ? '+' : ''}
+                  {d.delta_pct.toFixed(1)}%
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
       </section>
 
       {/* 6. Compact Live 0-15m Map Script Strip (~68px) */}

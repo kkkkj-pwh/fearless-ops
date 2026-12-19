@@ -161,6 +161,7 @@ class DraftStateRequest(BaseModel):
     current_game: int = Field(default=1, ge=1, le=5)
     previous_games: list[PreviousGame] = Field(default_factory=list)
     actions: list[DraftAction] = Field(default_factory=list)
+    include_elo: bool = True
 
 
 class CompSummary(BaseModel):
@@ -170,6 +171,35 @@ class CompSummary(BaseModel):
     ad_count: int
     mixed_count: int
     warnings: list[str]
+
+
+class WinProbCI(BaseModel):
+    blue_low: float
+    blue_high: float
+    margin_of_error: float
+
+
+class AttributionDriver(BaseModel):
+    key: str
+    label: str
+    delta_pct: float
+    side: Literal["blue", "red", "even"]
+    detail: str
+
+
+class DraftVerdict(BaseModel):
+    grade: Literal["S", "A", "B", "C"]
+    coached_side: Side
+    coached_team_id: str
+    final_win_prob: float
+    margin_of_error: float
+    top_drivers: list[AttributionDriver]
+    win_condition: str
+    key_advantage: str
+
+
+class DraftVerdictRequest(DraftStateRequest):
+    coached_side: Side = "blue"
 
 
 class ObjectiveEdge(BaseModel):
@@ -207,9 +237,13 @@ class DraftEvaluateResponse(BaseModel):
     is_complete: bool
     next_slot: DraftSlot | None
     blue_win_prob: float
+    pure_draft_blue_win_prob: float
+    win_prob_ci: WinProbCI
+    win_prob_attribution: list[AttributionDriver]
     blue_comp: CompSummary
     red_comp: CompSummary
     map_script: LiveMapScript
+    draft_verdict: DraftVerdict | None = None
     pool_alerts: list[PoolDepletionAlert]
     pool_radar: list[PlayerPoolStatus]
 
@@ -258,6 +292,16 @@ class FeatureWeight(BaseModel):
     description: str
 
 
+class AblationTier(BaseModel):
+    tier: str
+    features: str
+    roc_auc: float
+    brier_score: float
+    log_loss: float
+    accuracy: float
+    auc_vs_baseline: float
+
+
 class TransparencyResponse(BaseModel):
     data_source: str
     patch_version: str
@@ -273,7 +317,10 @@ class TransparencyResponse(BaseModel):
     split_strategy: str = "Chronological 80/20 Series Split"
     train_games: int = 0
     test_games: int = 0
+    bootstrap_samples: int = 100
+    methodology_note: str = ""
     holdout_metrics: dict[str, float] = Field(default_factory=dict)
+    ablation_tiers: list[AblationTier] = Field(default_factory=list)
     ablation: dict[str, Any] = Field(default_factory=dict)
     model_comparison_holdout: dict[str, Any] = Field(default_factory=dict)
     feature_weights: list[FeatureWeight]

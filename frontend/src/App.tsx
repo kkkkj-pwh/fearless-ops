@@ -3,6 +3,7 @@ import { api } from './api/client';
 import { AuditProPickModal } from './components/AuditProPickModal';
 import { BriefModal } from './components/BriefModal';
 import { DraftStage } from './components/DraftStage';
+import { PostDraftVerdictModal } from './components/PostDraftVerdictModal';
 import { RightIntelPanel } from './components/RightIntelPanel';
 import { ScoutingPanel } from './components/ScoutingPanel';
 import { ToastContainer, type ToastItem } from './components/Toast';
@@ -14,11 +15,13 @@ import type {
   Champion,
   DraftAction,
   DraftEvaluateResponse,
+  DraftVerdict,
   GhostMoveResponse,
   PreviousGame,
   RealBO5Scenario,
   RecommendResponse,
   ScoutingCard,
+  Side,
   TeamWithRoster,
   TransparencyResponse,
 } from './types/api';
@@ -42,11 +45,15 @@ export const App: React.FC = () => {
   const [alpha, setAlpha] = useState(0.6);
   const [isRecommending, setIsRecommending] = useState(false);
 
-  // Opponent Ghost Sparring state
+  // Opponent Ghost Sparring + 30s Stage Clock + Auto-Finish state
   const [ghostMode, setGhostMode] = useState(false);
   const [coachedTeamId, setCoachedTeamId] = useState('C9');
   const [isGhostThinking, setIsGhostThinking] = useState(false);
   const [lastGhostMove, setLastGhostMove] = useState<GhostMoveResponse | null>(null);
+  const [stageClockEnabled, setStageClockEnabled] = useState(false);
+  const [stageClockSeconds, setStageClockSeconds] = useState<number>(30);
+  const [isAutoFinishing, setIsAutoFinishing] = useState(false);
+  const autoFinishAbortRef = useRef(false);
 
   // Modals & Toasts
   const [brief, setBrief] = useState<BriefExportResponse | null>(null);
@@ -54,6 +61,7 @@ export const App: React.FC = () => {
   const [transparency, setTransparency] = useState<TransparencyResponse | null>(null);
   const [auditResult, setAuditResult] = useState<AuditProPickResponse | null>(null);
   const [isAuditing, setIsAuditing] = useState(false);
+  const [verdict, setVerdict] = useState<DraftVerdict | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
@@ -74,10 +82,35 @@ export const App: React.FC = () => {
     return map;
   }, [champions]);
 
+  const coachedSide: Side = coachedTeamId === blueTeamId ? 'blue' : 'red';
+
+  const openVerdictFor = useCallback(
+    async (bId: string, rId: string, gameNum: number, prevGames: PreviousGame[], finalActions: DraftAction[]) => {
+      try {
+        const cSide: Side = coachedTeamId === bId ? 'blue' : 'red';
+        const v = await api.getDraftVerdict({
+          blue_team_id: bId,
+          red_team_id: rId,
+          current_game: gameNum,
+          previous_games: prevGames,
+          actions: finalActions,
+          coached_side: cSide,
+        });
+        setVerdict(v);
+      } catch {
+        // non-blocking
+      }
+    },
+    [coachedTeamId]
+  );
+
   const loadInstantDemo = useCallback(
     async (notify = false, scenarioId?: string) => {
+      autoFinishAbortRef.current = true;
+      setIsAutoFinishing(false);
       setErrorMsg(null);
       setLastGhostMove(null);
+      setVerdict(null);
       try {
         const [demo, allTeams, allChamps, allScenarios] = await Promise.all([
           api.getInstantDemo(scenarioId),
@@ -97,7 +130,6 @@ export const App: React.FC = () => {
         setDraftState(demo.draft_state);
         setRecommendations(demo.recommendations);
 
-        // Default coached team to Cloud9 Kia if playing, else Blue team; scout the opponent by default
         const coach =
           demo.blue_team.id === 'C9' || demo.red_team.id === 'C9' ? 'C9' : demo.blue_team.id;
         setCoachedTeamId(coach);
@@ -116,7 +148,6 @@ export const App: React.FC = () => {
     [teams, champions, scenarios, pushToast]
   );
 
-  // Auto-load Instant Demo on first mount
   useEffect(() => {
     if (!initializedRef.current) {
       initializedRef.current = true;
@@ -124,7 +155,6 @@ export const App: React.FC = () => {
     }
   }, [loadInstantDemo]);
 
-  // Sync scouting card when team or side toggle changes
   useEffect(() => {
     const targetTeam = scoutingSide === 'red' ? redTeamId : blueTeamId;
     if (!targetTeam) return;
@@ -134,9 +164,7 @@ export const App: React.FC = () => {
       .then((card) => {
         if (!cancelled) setScoutingCard(card);
       })
-      .catch(() => {
-        // ignore transient error
-      });
+      .catch(() => {});
     return () => {
       cancelled = true;
     };
@@ -175,6 +203,7 @@ export const App: React.FC = () => {
           setRecommendations(recRes);
         } else {
           setRecommendations(null);
+          void openVerdictFor(bId, rId, gameNum, prevGames, nextActions);
         }
       } catch (err) {
         setErrorMsg(err instanceof Error ? err.message : 'Draft evaluation failed');
@@ -182,7 +211,7 @@ export const App: React.FC = () => {
         setIsRecommending(false);
       }
     },
-    []
+    [openVerdictFor]
   );
 
   const executeGhostStep = useCallback(async () => {
@@ -203,16 +232,26 @@ export const App: React.FC = () => {
       setDraftState(res.draft_state);
       setRecommendations(res.recommendations);
       setLastGhostMove(res);
+      if (res.draft_state.is_complete) {
+        void openVerdictFor(blueTeamId, redTeamId, currentGame, previousGames, res.updated_actions);
+      }
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Ghost AI move failed');
     } finally {
       setIsGhostThinking(false);
     }
-  }, [draftState, isGhostThinking, blueTeamId, redTeamId, currentGame, previousGames, actions, alpha]);
+  }, [draftState, isGhostThinking, blueTeamId, redTeamId, currentGame, previousGames, actions, alpha, openVerdictFor]);
 
-  // Auto-trigger Opponent Ghost AI (~600ms delay) when ghostMode is enabled and it is the opponent's turn
+  // Auto-trigger Opponent Ghost AI (~600ms delay) when ghostMode is ON and it is the opponent's turn
   useEffect(() => {
-    if (!ghostMode || !draftState || draftState.is_complete || !draftState.next_slot || isGhostThinking) {
+    if (
+      !ghostMode ||
+      isAutoFinishing ||
+      !draftState ||
+      draftState.is_complete ||
+      !draftState.next_slot ||
+      isGhostThinking
+    ) {
       return;
     }
     const actingTeam = draftState.next_slot.side === 'blue' ? blueTeamId : redTeamId;
@@ -222,7 +261,103 @@ export const App: React.FC = () => {
       void executeGhostStep();
     }, 600);
     return () => window.clearTimeout(timer);
-  }, [ghostMode, draftState, blueTeamId, redTeamId, coachedTeamId, isGhostThinking, executeGhostStep]);
+  }, [ghostMode, isAutoFinishing, draftState, blueTeamId, redTeamId, coachedTeamId, isGhostThinking, executeGhostStep]);
+
+  const handleSelectChampion = useCallback(
+    (championId: string) => {
+      if (!draftState?.next_slot) return;
+      const slot = draftState.next_slot;
+      const nextActions: DraftAction[] = [
+        ...actions,
+        {
+          phase: slot.phase,
+          side: slot.side,
+          action_type: slot.action_type,
+          champion_id: championId,
+        },
+      ];
+      setActions(nextActions);
+      void syncDraftAndRecs(blueTeamId, redTeamId, currentGame, previousGames, nextActions, alpha);
+    },
+    [draftState, actions, blueTeamId, redTeamId, currentGame, previousGames, alpha, syncDraftAndRecs]
+  );
+
+  // 30s Stage Countdown Clock (active only when toggled ON and it is coached team's turn or manual mode)
+  const isClockActive =
+    stageClockEnabled &&
+    !isAutoFinishing &&
+    Boolean(draftState && !draftState.is_complete && draftState.next_slot) &&
+    (!ghostMode ||
+      (draftState?.next_slot?.side === 'blue' ? blueTeamId : redTeamId) === coachedTeamId);
+
+  useEffect(() => {
+    if (!isClockActive) {
+      setStageClockSeconds(30);
+      return;
+    }
+    setStageClockSeconds(30);
+    const interval = window.setInterval(() => {
+      setStageClockSeconds((prev) => {
+        if (prev <= 1) {
+          window.clearInterval(interval);
+          const topRec = recommendations?.recommendations?.[0];
+          if (topRec) {
+            pushToast(`Clock Expired · Auto-Locked Top Rec (${topRec.champion_name})`, 'info');
+            handleSelectChampion(topRec.champion_id);
+          }
+          return 30;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(interval);
+  }, [isClockActive, actions.length, recommendations, handleSelectChampion, pushToast]);
+
+  // Auto-Finish remaining steps at ~200ms cadence -> triggers Post-Draft Verdict modal at 20/20
+  const handleToggleAutoFinish = async () => {
+    if (isAutoFinishing) {
+      autoFinishAbortRef.current = true;
+      setIsAutoFinishing(false);
+      return;
+    }
+    if (!draftState || draftState.is_complete) return;
+
+    autoFinishAbortRef.current = false;
+    setIsAutoFinishing(true);
+    setErrorMsg(null);
+
+    let currActions = [...actions];
+    let currState = draftState;
+    try {
+      while (!currState.is_complete && !autoFinishAbortRef.current) {
+        const res = await api.ghostMove({
+          blue_team_id: blueTeamId,
+          red_team_id: redTeamId,
+          current_game: currentGame,
+          previous_games: previousGames,
+          actions: currActions,
+          apply: true,
+          alpha,
+        });
+        currActions = res.updated_actions;
+        currState = res.draft_state;
+        setActions(currActions);
+        setDraftState(currState);
+        setRecommendations(res.recommendations);
+        setLastGhostMove(res);
+        if (!currState.is_complete && !autoFinishAbortRef.current) {
+          await new Promise((resolve) => window.setTimeout(resolve, 200));
+        }
+      }
+      if (currState.is_complete && !autoFinishAbortRef.current) {
+        await openVerdictFor(blueTeamId, redTeamId, currentGame, previousGames, currActions);
+      }
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Auto-Finish failed');
+    } finally {
+      setIsAutoFinishing(false);
+    }
+  };
 
   // Debounced alpha recalculation
   const alphaTimerRef = useRef<number | null>(null);
@@ -234,33 +369,23 @@ export const App: React.FC = () => {
     }, 120);
   };
 
-  const handleSelectChampion = (championId: string) => {
-    if (!draftState?.next_slot) return;
-    const slot = draftState.next_slot;
-    const nextActions: DraftAction[] = [
-      ...actions,
-      {
-        phase: slot.phase,
-        side: slot.side,
-        action_type: slot.action_type,
-        champion_id: championId,
-      },
-    ];
-    setActions(nextActions);
-    void syncDraftAndRecs(blueTeamId, redTeamId, currentGame, previousGames, nextActions, alpha);
-  };
-
   const handleUndo = () => {
     if (actions.length === 0) return;
+    autoFinishAbortRef.current = true;
+    setIsAutoFinishing(false);
     const nextActions = actions.slice(0, -1);
     setActions(nextActions);
     setLastGhostMove(null);
+    setVerdict(null);
     void syncDraftAndRecs(blueTeamId, redTeamId, currentGame, previousGames, nextActions, alpha);
   };
 
   const handleResetGame = () => {
+    autoFinishAbortRef.current = true;
+    setIsAutoFinishing(false);
     setActions([]);
     setLastGhostMove(null);
+    setVerdict(null);
     void syncDraftAndRecs(blueTeamId, redTeamId, currentGame, previousGames, [], alpha);
   };
 
@@ -288,9 +413,12 @@ export const App: React.FC = () => {
   };
 
   const handleSelectGame = (gameNum: number) => {
+    autoFinishAbortRef.current = true;
+    setIsAutoFinishing(false);
     setCurrentGame(gameNum);
     setActions([]);
     setLastGhostMove(null);
+    setVerdict(null);
     void syncDraftAndRecs(blueTeamId, redTeamId, gameNum, previousGames, [], alpha);
   };
 
@@ -313,6 +441,7 @@ export const App: React.FC = () => {
     setCurrentGame(nextGame);
     setActions([]);
     setLastGhostMove(null);
+    setVerdict(null);
     void syncDraftAndRecs(blueTeamId, redTeamId, nextGame, nextPrev, [], alpha);
     pushToast(`Game ${currentGame} locked (+10 champions) — Advanced to Game ${nextGame}`, 'success');
   };
@@ -372,7 +501,9 @@ export const App: React.FC = () => {
         previousGames={previousGames}
         ghostMode={ghostMode}
         coachedTeamId={coachedTeamId}
+        stageClockEnabled={stageClockEnabled}
         isGhostThinking={isGhostThinking}
+        isAutoFinishing={isAutoFinishing}
         isDraftComplete={Boolean(draftState?.is_complete)}
         onSelectScenario={(sid) => void loadInstantDemo(true, sid)}
         onChangeBlueTeam={handleChangeBlueTeam}
@@ -392,9 +523,17 @@ export const App: React.FC = () => {
         onToggleCoachedTeam={() => {
           const nextCoach = coachedTeamId === blueTeamId ? redTeamId : blueTeamId;
           setCoachedTeamId(nextCoach);
-          pushToast(`Now coaching ${nextCoach} vs. Ghost AI`, 'info');
+          pushToast(`Now coaching ${nextCoach} (${coachedSide === 'blue' ? 'RED' : 'BLUE'})`, 'info');
+        }}
+        onToggleStageClock={() => {
+          setStageClockEnabled((prev) => {
+            const next = !prev;
+            pushToast(next ? '30s Pro Stage Clock enabled' : '30s Stage Clock turned off', 'info');
+            return next;
+          });
         }}
         onTriggerGhostStep={() => void executeGhostStep()}
+        onToggleAutoFinish={() => void handleToggleAutoFinish()}
         onOpenAuditProPick={() => void handleOpenAuditProPick()}
         onLoadInstantDemo={() => void loadInstantDemo(true)}
         onExportBrief={() => void handleExportBrief()}
@@ -432,6 +571,7 @@ export const App: React.FC = () => {
             previousGames={previousGames}
             draftState={draftState}
             lastGhostMove={lastGhostMove}
+            stageClockSeconds={isClockActive ? stageClockSeconds : null}
             onDismissGhostMove={() => setLastGhostMove(null)}
             onSelectChampion={handleSelectChampion}
             onUndo={handleUndo}
@@ -453,6 +593,11 @@ export const App: React.FC = () => {
         </div>
       </div>
 
+      <PostDraftVerdictModal
+        verdict={verdict}
+        onClose={() => setVerdict(null)}
+        onExportBrief={() => void handleExportBrief()}
+      />
       <AuditProPickModal
         audit={auditResult}
         championMap={championMap}

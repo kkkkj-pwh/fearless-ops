@@ -10,6 +10,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.schemas import (
+    AblationTier,
     ActualProPick,
     AuditProPickRequest,
     AuditProPickResponse,
@@ -19,6 +20,8 @@ from app.schemas import (
     DraftAction,
     DraftEvaluateResponse,
     DraftStateRequest,
+    DraftVerdict,
+    DraftVerdictRequest,
     FeatureWeight,
     GhostMoveRequest,
     GhostMoveResponse,
@@ -37,7 +40,7 @@ from app.schemas import (
 )
 from app.services.brief import build_match_prep_brief
 from app.services.data_store import DataStore, get_data_store
-from app.services.draft_engine import DraftValidationError, evaluate_draft
+from app.services.draft_engine import DraftValidationError, compute_draft_verdict, evaluate_draft
 from app.services.ghost_sparring import compute_ghost_move
 from app.services.recommender import get_win_model, recommend_next_action, score_single_candidate
 
@@ -80,6 +83,7 @@ def _build_transparency(store: DataStore) -> TransparencyResponse:
     metrics = model.metrics or {}
     ablation = metrics.get("ablation") or {}
     holdout_metrics = ablation.get("full_model_with_mastery_comp_fearless") or {}
+    ablation_tiers = [AblationTier.model_validate(t) for t in (metrics.get("ablation_tiers") or [])]
 
     return TransparencyResponse(
         data_source=store.data_source,
@@ -91,16 +95,18 @@ def _build_transparency(store: DataStore) -> TransparencyResponse:
         total_grid_series=int(store.grid_summary.get("total_series_parsed", 0)),
         total_grid_games=int(store.grid_summary.get("total_valid_games", 0)),
         last_imported_match=store.last_imported_match,
-        model_name="Calibrated L2 LogisticRegression (Real GRID Chronological Split) + Fearless Tax",
+        model_name=metrics.get("selected_model", "Tier 3 · Full Pro L2 LogisticRegression (B=100 Bootstrap CI)"),
         model_description=(
             "Trained chronologically on official 2025-2026 GRID LoL pro matches (80% earliest series train, "
-            "20% latest series holdout; zero future leakage) using expanding player mastery priors, "
-            "meta win rates, AP/AD & Engage/Frontline/CC balance, and Fearless Pool Squeeze."
+            "20% latest series holdout; zero future leakage) with 3-tier ablation and B=100 bootstrap 95% CI."
         ),
         split_strategy=metrics.get("split_strategy", "Chronological 80/20 Series Split"),
         train_games=int(metrics.get("train_games", 0)),
         test_games=int(metrics.get("test_games", 0)),
+        bootstrap_samples=int(metrics.get("bootstrap_samples", 100)),
+        methodology_note=metrics.get("methodology_note", ""),
         holdout_metrics=holdout_metrics,
+        ablation_tiers=ablation_tiers,
         ablation=ablation,
         model_comparison_holdout=metrics.get("model_comparison_holdout") or {},
         feature_weights=weights,
@@ -353,6 +359,16 @@ def post_draft_ghost_move(req: GhostMoveRequest) -> GhostMoveResponse:
         return compute_ghost_move(req, store)
     except DraftValidationError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/draft/verdict", response_model=DraftVerdict)
+def post_draft_verdict(req: DraftVerdictRequest) -> DraftVerdict:
+    store = get_data_store()
+    try:
+        state = evaluate_draft(req, store)
+    except DraftValidationError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return compute_draft_verdict(state, coached_side=req.coached_side)
 
 
 @app.post("/api/draft/evaluate", response_model=DraftEvaluateResponse)

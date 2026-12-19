@@ -129,6 +129,41 @@ export interface CompSummary {
   warnings: string[];
 }
 
+export interface WinProbCI {
+  blue_low: number;
+  blue_high: number;
+  margin_of_error: number;
+}
+
+export interface AttributionDriver {
+  key: string;
+  label: string;
+  delta_pct: number;
+  side: 'blue' | 'red' | 'even';
+  detail: string;
+}
+
+export interface DraftVerdict {
+  grade: 'S' | 'A' | 'B' | 'C';
+  coached_side: Side;
+  coached_team_id: string;
+  final_win_prob: number;
+  margin_of_error: number;
+  top_drivers: AttributionDriver[];
+  win_condition: string;
+  key_advantage: string;
+}
+
+export interface AblationTier {
+  tier: string;
+  features: string;
+  roc_auc: number;
+  brier_score: number;
+  log_loss: number;
+  accuracy: number;
+  auc_vs_baseline: number;
+}
+
 export interface ObjectiveEdge {
   blue_pct: number;
   red_pct: number;
@@ -197,9 +232,13 @@ export interface DraftEvaluateResponse {
   is_complete: boolean;
   next_slot: DraftSlot | null;
   blue_win_prob: number;
+  pure_draft_blue_win_prob: number;
+  win_prob_ci: WinProbCI;
+  win_prob_attribution: AttributionDriver[];
   blue_comp: CompSummary;
   red_comp: CompSummary;
   map_script: LiveMapScript;
+  draft_verdict?: DraftVerdict | null;
   pool_alerts: PoolDepletionAlert[];
   pool_radar: PlayerPoolStatus[];
 }
@@ -277,7 +316,10 @@ export interface TransparencyResponse {
   split_strategy: string;
   train_games: number;
   test_games: number;
+  bootstrap_samples?: number;
+  methodology_note?: string;
   holdout_metrics: Record<string, number>;
+  ablation_tiers?: AblationTier[];
   ablation: {
     baseline_meta_plus_side?: ModelMetricBlock;
     full_model_with_mastery_comp_fearless?: ModelMetricBlock;

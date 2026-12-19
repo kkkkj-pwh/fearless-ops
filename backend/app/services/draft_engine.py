@@ -13,6 +13,7 @@ from app.schemas import (
     DraftEvaluateResponse,
     DraftSlot,
     DraftStateRequest,
+    DraftVerdict,
     LanePrioItem,
     LiveMapScript,
     ObjectiveEdge,
@@ -343,12 +344,20 @@ def evaluate_draft(req: DraftStateRequest, store: DataStore) -> DraftEvaluateRes
     red_comp = _summarize_comp(red_champs)
 
     win_model = get_shared_win_model()
-    blue_win_prob = win_model.predict_blue_win_prob(
-        blue_champs, red_champs, blue_players, red_players, fearless_set, store.champion_macro
+    blue_win_prob, pure_draft_prob, win_prob_ci, attribution = win_model.predict_with_ci_and_attribution(
+        blue_team_id=req.blue_team_id,
+        red_team_id=req.red_team_id,
+        blue_picks=blue_champs,
+        red_picks=red_champs,
+        blue_players=blue_players,
+        red_players=red_players,
+        fearless_locked=fearless_set,
+        champ_macro=store.champion_macro,
+        include_elo=req.include_elo,
     )
     map_script = _build_live_map_script(req.blue_team_id, req.red_team_id, blue_champs, red_champs, store)
 
-    return DraftEvaluateResponse(
+    resp = DraftEvaluateResponse(
         blue_team_id=req.blue_team_id,
         red_team_id=req.red_team_id,
         current_game=req.current_game,
@@ -362,9 +371,79 @@ def evaluate_draft(req: DraftStateRequest, store: DataStore) -> DraftEvaluateRes
         is_complete=is_complete,
         next_slot=next_slot,
         blue_win_prob=blue_win_prob,
+        pure_draft_blue_win_prob=pure_draft_prob,
+        win_prob_ci=win_prob_ci,
+        win_prob_attribution=attribution,
         blue_comp=blue_comp,
         red_comp=red_comp,
         map_script=map_script,
+        draft_verdict=None,
         pool_alerts=blue_alerts + red_alerts,
         pool_radar=blue_radar + red_radar,
+    )
+    if is_complete:
+        resp.draft_verdict = compute_draft_verdict(resp, coached_side="blue")
+    return resp
+
+
+def compute_draft_verdict(state: DraftEvaluateResponse, coached_side: Side = "blue") -> DraftVerdict:
+    """Compute a structured Post-Draft Verdict (Grade S/A/B/C, 95% CI, Top Drivers, Win Condition)."""
+    coached_team_id = state.blue_team_id if coached_side == "blue" else state.red_team_id
+    opp_side: Side = "red" if coached_side == "blue" else "blue"
+    opp_team_id = state.red_team_id if coached_side == "blue" else state.blue_team_id
+
+    final_wp = state.blue_win_prob if coached_side == "blue" else round(1.0 - state.blue_win_prob, 3)
+    comp = state.blue_comp if coached_side == "blue" else state.red_comp
+    opp_critical = sum(1 for a in state.pool_alerts if a.side == opp_side and a.severity == "critical")
+
+    # Composite grading score combining final win prob, comp completeness, and enemy pool squeeze
+    score = final_wp * 100.0
+    if comp.has_engage:
+        score += 3.0
+    if comp.has_frontline:
+        score += 3.0
+    if comp.ap_count >= 1 and comp.ad_count >= 1:
+        score += 2.5
+    score -= len(comp.warnings) * 4.5
+    score += min(6.0, opp_critical * 2.5)
+
+    if score >= 63.0:
+        grade = "S"
+    elif score >= 55.0:
+        grade = "A"
+    elif score >= 47.0:
+        grade = "B"
+    else:
+        grade = "C"
+
+    top_drivers = state.win_prob_attribution[:3]
+    win_condition = state.map_script.jungle_call
+
+    if opp_critical >= 2:
+        key_adv = (
+            f"{coached_team_id} forced {opp_critical} CRITICAL pool depletions on {opp_team_id} "
+            f"while securing a {final_wp * 100:.1f}% (±{state.win_prob_ci.margin_of_error:.1f}%) win projection."
+        )
+    elif comp.has_engage and comp.has_frontline and not comp.warnings:
+        key_adv = (
+            f"{coached_team_id} drafted a complete Engage + Frontline mixed-damage comp "
+            f"({comp.ap_count} AP / {comp.ad_count} AD) projected at {final_wp * 100:.1f}%."
+        )
+    elif top_drivers:
+        d0 = top_drivers[0]
+        key_adv = (
+            f"Primary draft edge driven by {d0.label} ({d0.delta_pct:+.1f}%): {d0.detail}."
+        )
+    else:
+        key_adv = f"{coached_team_id} enters Game {state.current_game} with a balanced {final_wp * 100:.1f}% outlook."
+
+    return DraftVerdict(
+        grade=grade,
+        coached_side=coached_side,
+        coached_team_id=coached_team_id,
+        final_win_prob=final_wp,
+        margin_of_error=state.win_prob_ci.margin_of_error,
+        top_drivers=top_drivers,
+        win_condition=win_condition,
+        key_advantage=key_adv,
     )

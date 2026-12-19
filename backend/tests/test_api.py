@@ -403,3 +403,75 @@ def test_ghost_move_apply_advances_step_without_disk_mutation() -> None:
     assert len(body["updated_actions"]) == base_steps + 1
     assert body["draft_state"]["map_script"]["jungle_call"]
     assert scouting_file.stat().st_mtime_ns == mtime_before
+
+
+def test_three_tier_ablation_and_bootstrap_ci_attribution() -> None:
+    meta = client.get("/api/model/transparency").json()
+    tiers = meta["ablation_tiers"]
+    assert len(tiers) == 3
+    assert tiers[0]["roc_auc"] < tiers[1]["roc_auc"] < tiers[2]["roc_auc"]
+    assert meta["bootstrap_samples"] >= 50
+    assert not CJK_RE.search(meta["methodology_note"])
+
+    demo = client.get("/api/demo/instant").json()
+    state = demo["draft_state"]
+    ci = state["win_prob_ci"]
+    pct = state["blue_win_prob"] * 100.0
+    assert ci["blue_low"] <= pct <= ci["blue_high"]
+    assert 0.5 <= ci["margin_of_error"] <= 20.0
+    assert 0.2 <= state["pure_draft_blue_win_prob"] <= 0.8
+
+    drivers = state["win_prob_attribution"]
+    assert 1 <= len(drivers) <= 5
+    for d in drivers:
+        assert d["side"] in ("blue", "red", "even")
+        assert not CJK_RE.search(d["label"])
+        assert not CJK_RE.search(d["detail"])
+
+
+def test_draft_verdict_endpoint_and_20_step_auto_verdict() -> None:
+    champs = [c["id"] for c in client.get("/api/champions").json()[:20]]
+    actions = [
+        {
+            "phase": slot.phase,
+            "side": slot.side,
+            "action_type": slot.action_type,
+            "champion_id": champs[idx],
+        }
+        for idx, slot in enumerate(PRO_DRAFT_SEQUENCE)
+    ]
+    eval_resp = client.post(
+        "/api/draft/evaluate",
+        json={
+            "blue_team_id": "C9",
+            "red_team_id": "FLY",
+            "current_game": 1,
+            "previous_games": [],
+            "actions": actions,
+        },
+    )
+    assert eval_resp.status_code == 200
+    eval_body = eval_resp.json()
+    assert eval_body["is_complete"] is True
+    assert eval_body["draft_verdict"] is not None
+    assert eval_body["draft_verdict"]["grade"] in ("S", "A", "B", "C")
+
+    verdict_resp = client.post(
+        "/api/draft/verdict",
+        json={
+            "blue_team_id": "C9",
+            "red_team_id": "FLY",
+            "current_game": 1,
+            "previous_games": [],
+            "actions": actions,
+            "coached_side": "red",
+        },
+    )
+    assert verdict_resp.status_code == 200
+    v = verdict_resp.json()
+    assert v["coached_side"] == "red"
+    assert v["coached_team_id"] == "FLY"
+    assert v["grade"] in ("S", "A", "B", "C")
+    assert v["margin_of_error"] > 0
+    assert not CJK_RE.search(v["win_condition"])
+    assert not CJK_RE.search(v["key_advantage"])

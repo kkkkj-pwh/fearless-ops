@@ -152,51 +152,69 @@ export const TransparencyModal: React.FC<TransparencyModalProps> = ({
             </div>
           </div>
 
-          {/* Honest Time-Split Holdout Ablation Table */}
-          {baseAbl && fullAbl && (
+          {/* 3-Tier Honest Time-Split Holdout Ablation Table */}
+          {data.ablation_tiers && data.ablation_tiers.length > 0 ? (
             <div className="bg-[#131B2E] border border-[#1E293B] rounded-lg p-3">
               <div className="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
                 <span className="text-xs font-bold text-white">
-                  Chronological Holdout Backtest (Train: {data.train_games} / Test: {data.test_games} Games)
+                  3-Tier Chronological Holdout Ablation (Train: {data.train_games} / Test: {data.test_games} Games)
                 </span>
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 tabular-nums">
-                  AUC Gain +{((data.ablation.roc_auc_delta ?? 0) * 100).toFixed(2)}%
+                  B={data.bootstrap_samples ?? 100} Bootstrap 95% CI
                 </span>
               </div>
               <div className="overflow-x-auto rounded-md border border-[#1E293B] bg-[#0B0F19]">
                 <table className="w-full text-left border-collapse text-[11px] tabular-nums">
                   <thead>
                     <tr className="border-b border-[#1E293B] bg-[#1B253B]/70 text-[10px] uppercase text-slate-300">
-                      <th className="px-2.5 py-1.5">Model / Ablation</th>
-                      <th className="px-2.5 py-1.5">Holdout ROC-AUC</th>
-                      <th className="px-2.5 py-1.5">Brier Score</th>
+                      <th className="px-2.5 py-1.5">Tier / Feature Set</th>
+                      <th className="px-2.5 py-1.5">ROC-AUC</th>
+                      <th className="px-2.5 py-1.5">Δ AUC</th>
+                      <th className="px-2.5 py-1.5">Brier</th>
                       <th className="px-2.5 py-1.5">Log-Loss</th>
-                      <th className="px-2.5 py-1.5">Accuracy</th>
+                      <th className="px-2.5 py-1.5">Acc</th>
                     </tr>
                   </thead>
                   <tbody>
-                    <tr className="border-b border-[#1E293B]/60 text-slate-300">
-                      <td className="px-2.5 py-1.5">Baseline (Meta WR + Side Only)</td>
-                      <td className="px-2.5 py-1.5">{baseAbl.roc_auc.toFixed(4)}</td>
-                      <td className="px-2.5 py-1.5">{baseAbl.brier_score.toFixed(4)}</td>
-                      <td className="px-2.5 py-1.5">{baseAbl.log_loss.toFixed(4)}</td>
-                      <td className="px-2.5 py-1.5">{(baseAbl.accuracy * 100).toFixed(1)}%</td>
-                    </tr>
-                    <tr className="bg-[#00AEEF]/8 text-white font-semibold">
-                      <td className="px-2.5 py-1.5 text-[#00AEEF]">Full L2 LogisticRegression (Deployed · 0.8 KB)</td>
-                      <td className="px-2.5 py-1.5 text-emerald-400">{fullAbl.roc_auc.toFixed(4)}</td>
-                      <td className="px-2.5 py-1.5">{fullAbl.brier_score.toFixed(4)}</td>
-                      <td className="px-2.5 py-1.5">{fullAbl.log_loss.toFixed(4)}</td>
-                      <td className="px-2.5 py-1.5">{(fullAbl.accuracy * 100).toFixed(1)}%</td>
-                    </tr>
+                    {data.ablation_tiers.map((t, idx) => {
+                      const isDeployed = idx === data.ablation_tiers!.length - 1;
+                      return (
+                        <tr
+                          key={t.tier}
+                          className={`border-b border-[#1E293B]/60 last:border-b-0 ${
+                            isDeployed ? 'bg-[#00AEEF]/10 text-white font-semibold' : 'text-slate-300'
+                          }`}
+                        >
+                          <td className="px-2.5 py-1.5">
+                            <div className={isDeployed ? 'text-[#00AEEF] font-bold' : 'font-semibold text-slate-200'}>
+                              {t.tier}
+                            </div>
+                            <div className="text-[9.5px] text-slate-400 font-normal">{t.features}</div>
+                          </td>
+                          <td className={`px-2.5 py-1.5 ${isDeployed ? 'text-emerald-400 font-bold' : ''}`}>
+                            {t.roc_auc.toFixed(4)}
+                          </td>
+                          <td className="px-2.5 py-1.5 text-emerald-300">
+                            {t.auc_vs_baseline > 0 ? `+${t.auc_vs_baseline.toFixed(4)}` : '—'}
+                          </td>
+                          <td className="px-2.5 py-1.5">{t.brier_score.toFixed(4)}</td>
+                          <td className="px-2.5 py-1.5">{t.log_loss.toFixed(4)}</td>
+                          <td className="px-2.5 py-1.5">{(t.accuracy * 100).toFixed(1)}%</td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>
-              <p className="text-[10.5px] text-slate-400 mt-1.5">
-                Pure pre-game draft features only (excludes team Elo priors and in-game outcomes) with strict chronological series split and expanding historical mastery priors.
-              </p>
+              {data.methodology_note && (
+                <p className="text-[10.5px] text-slate-400 mt-1.5 leading-relaxed">{data.methodology_note}</p>
+              )}
             </div>
-          )}
+          ) : baseAbl && fullAbl ? (
+            <div className="bg-[#131B2E] border border-[#1E293B] rounded-lg p-3 text-xs text-slate-300">
+              Holdout ROC-AUC: {fullAbl.roc_auc.toFixed(4)}
+            </div>
+          ) : null}
 
           {/* Win Model Feature Importance Chart */}
           <div className="bg-[#131B2E] border border-[#1E293B] rounded-lg p-3">

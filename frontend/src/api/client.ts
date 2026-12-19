@@ -5,6 +5,7 @@ import type {
   Champion,
   DraftEvaluateResponse,
   DraftStateRequest,
+  DraftVerdict,
   GhostMoveRequest,
   GhostMoveResponse,
   GridMatchImportRequest,
@@ -14,6 +15,7 @@ import type {
   RecommendRequest,
   RecommendResponse,
   ScoutingCard,
+  Side,
   TeamWithRoster,
   TransparencyResponse,
 } from '../types/api';
@@ -64,6 +66,11 @@ export const api = {
     }),
   ghostMove: (body: GhostMoveRequest) =>
     request<GhostMoveResponse>('/api/draft/ghost-move', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  getDraftVerdict: (body: DraftStateRequest & { coached_side: Side }) =>
+    request<DraftVerdict>('/api/draft/verdict', {
       method: 'POST',
       body: JSON.stringify(body),
     }),

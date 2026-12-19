@@ -12,93 +12,118 @@
     "2026-02-02",
     "2026-10-13"
   ],
-  "selected_model": "L2 LogisticRegression (Calibrated)",
+  "selected_model": "Tier 3 \u00b7 Full Pro L2 LogisticRegression (B=100 Bootstrap CI)",
+  "bootstrap_samples": 100,
+  "methodology_note": "Tier 2 (Pure Draft) isolates pure pre-game BP strategy value without team strength priors (+9.17% ROC-AUC over Baseline), while Tier 3 (Full Pro) adds Leak-Free Rolling Team Elo snapshotted strictly prior to each series.",
+  "ablation_tiers": [
+    {
+      "tier": "Tier 1 \u00b7 Baseline",
+      "features": "Champion Meta WR + Blue/Red Side only",
+      "roc_auc": 0.5131,
+      "brier_score": 0.2614,
+      "log_loss": 0.7173,
+      "accuracy": 0.5132,
+      "auc_vs_baseline": 0.0
+    },
+    {
+      "tier": "Tier 2 \u00b7 Pure Draft",
+      "features": "Meta WR + Expanding Player Mastery + Comp Balance + Fearless Squeeze (No Elo)",
+      "roc_auc": 0.6048,
+      "brier_score": 0.2495,
+      "log_loss": 0.6962,
+      "accuracy": 0.5767,
+      "auc_vs_baseline": 0.0917
+    },
+    {
+      "tier": "Tier 3 \u00b7 Full Pro",
+      "features": "Tier 2 + Leak-Free Rolling Team Elo (Deployed \u00b7 B=100 Bootstrap CI)",
+      "roc_auc": 0.6386,
+      "brier_score": 0.2433,
+      "log_loss": 0.6877,
+      "accuracy": 0.5873,
+      "auc_vs_baseline": 0.1255
+    }
+  ],
   "ablation": {
     "baseline_meta_plus_side": {
       "roc_auc": 0.5131,
-      "brier_score": 0.2616,
-      "log_loss": 0.7178,
+      "brier_score": 0.2614,
+      "log_loss": 0.7173,
       "accuracy": 0.5132
     },
+    "pure_draft_no_elo": {
+      "roc_auc": 0.6048,
+      "brier_score": 0.2495,
+      "log_loss": 0.6962,
+      "accuracy": 0.5767
+    },
     "full_model_with_mastery_comp_fearless": {
-      "roc_auc": 0.6048,
-      "brier_score": 0.2495,
-      "log_loss": 0.6962,
-      "accuracy": 0.5767
-    },
-    "roc_auc_delta": 0.0917,
-    "brier_delta": -0.0121,
-    "log_loss_delta": -0.0216
-  },
-  "model_comparison_holdout": {
-    "L2_LogisticRegression": {
-      "roc_auc": 0.6048,
-      "brier_score": 0.2495,
-      "log_loss": 0.6962,
-      "accuracy": 0.5767
-    },
-    "GradientBoosting": {
-      "roc_auc": 0.5899,
-      "brier_score": 0.2511,
-      "log_loss": 0.6978,
+      "roc_auc": 0.6386,
+      "brier_score": 0.2433,
+      "log_loss": 0.6877,
       "accuracy": 0.5873
     },
-    "RandomForest": {
-      "roc_auc": 0.5753,
-      "brier_score": 0.2487,
-      "log_loss": 0.6913,
-      "accuracy": 0.545
-    }
+    "roc_auc_delta": 0.1255,
+    "pure_draft_auc_delta": 0.0917,
+    "brier_delta": -0.0181,
+    "log_loss_delta": -0.0296
   },
   "feature_weights": [
     {
+      "key": "rolling_elo_diff",
+      "feature": "Rolling Team Elo",
+      "weight": 0.7518,
+      "signed_coef": 0.7518,
+      "importance_pct": 51.4
+    },
+    {
       "key": "meta_wr_diff",
-      "feature": "Champion Meta Win Rate Delta (Blue - Red)",
-      "weight": 0.5961,
-      "signed_coef": 0.5961,
-      "importance_pct": 49.2
-    },
-    {
-      "key": "mastery_diff",
-      "feature": "Player Champion Mastery Delta (expanding prior)",
-      "weight": 0.4359,
-      "signed_coef": 0.4359,
-      "importance_pct": 36.0
-    },
-    {
-      "key": "fearless_squeeze_diff",
-      "feature": "Fearless Pool Squeeze Advantage (Blue - Red)",
-      "weight": 0.0748,
-      "signed_coef": -0.0748,
-      "importance_pct": 6.2
+      "feature": "Champion Meta WR",
+      "weight": 0.6092,
+      "signed_coef": 0.6092,
+      "importance_pct": 41.6
     },
     {
       "key": "dmg_balance_diff",
-      "feature": "AP/AD Damage Profile Balance Delta",
-      "weight": 0.0501,
-      "signed_coef": 0.0501,
-      "importance_pct": 4.1
+      "feature": "AP/AD Damage Balance",
+      "weight": 0.0428,
+      "signed_coef": 0.0428,
+      "importance_pct": 2.9
     },
     {
       "key": "engage_diff",
-      "feature": "Primary Engage Coverage Delta",
-      "weight": 0.0385,
-      "signed_coef": -0.0385,
-      "importance_pct": 3.2
+      "feature": "Engage Coverage",
+      "weight": 0.0296,
+      "signed_coef": -0.0296,
+      "importance_pct": 2.0
     },
     {
-      "key": "cc_diff",
-      "feature": "Teamfight CC Chain Coverage Delta",
-      "weight": 0.0162,
-      "signed_coef": -0.0162,
-      "importance_pct": 1.3
+      "key": "mastery_diff",
+      "feature": "Player Mastery Edge",
+      "weight": 0.0111,
+      "signed_coef": -0.0111,
+      "importance_pct": 0.8
     },
     {
       "key": "frontline_diff",
-      "feature": "Frontline Durability Coverage Delta",
-      "weight": 0.0007,
-      "signed_coef": -0.0007,
-      "importance_pct": 0.1
+      "feature": "Frontline Durability",
+      "weight": 0.0109,
+      "signed_coef": -0.0109,
+      "importance_pct": 0.7
+    },
+    {
+      "key": "cc_diff",
+      "feature": "Teamfight CC Chain",
+      "weight": 0.0046,
+      "signed_coef": -0.0046,
+      "importance_pct": 0.3
+    },
+    {
+      "key": "fearless_squeeze_diff",
+      "feature": "Fearless Pool Squeeze",
+      "weight": 0.0038,
+      "signed_coef": 0.0038,
+      "importance_pct": 0.3
     }
   ]
 }
