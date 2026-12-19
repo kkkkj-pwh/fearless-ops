@@ -209,6 +209,9 @@ export const TransparencyModal: React.FC<TransparencyModalProps> = ({
               {data.methodology_note && (
                 <p className="text-[10.5px] text-slate-400 mt-1.5 leading-relaxed">{data.methodology_note}</p>
               )}
+              <p className="text-[10px] text-slate-500 mt-1">
+                Bootstrap 95% CI (B={data.bootstrap_samples ?? 100}, 3σ z-winsorized); wider bands in Game 5 reflect sparser 40-lock sample support.
+              </p>
             </div>
           ) : baseAbl && fullAbl ? (
             <div className="bg-[#131B2E] border border-[#1E293B] rounded-lg p-3 text-xs text-slate-300">

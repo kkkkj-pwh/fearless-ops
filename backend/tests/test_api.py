@@ -515,7 +515,7 @@ def test_three_tier_ablation_and_bootstrap_ci_attribution() -> None:
     ci = state["win_prob_ci"]
     pct = state["blue_win_prob"] * 100.0
     assert ci["blue_low"] <= pct <= ci["blue_high"]
-    assert 0.5 <= ci["margin_of_error"] <= 20.0
+    assert 0.5 <= ci["margin_of_error"] <= 10.0
     assert 0.2 <= state["pure_draft_blue_win_prob"] <= 0.8
 
     drivers = state["win_prob_attribution"]

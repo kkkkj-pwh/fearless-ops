@@ -406,23 +406,17 @@ def compute_draft_verdict(state: DraftEvaluateResponse, coached_side: Side = "bl
     final_wp = state.blue_win_prob if coached_side == "blue" else round(1.0 - state.blue_win_prob, 3)
     comp = state.blue_comp if coached_side == "blue" else state.red_comp
     opp_critical = sum(1 for a in state.pool_alerts if a.side == opp_side and a.severity == "critical")
+    checkmate_count = sum(
+        1 for p in state.checkmate_pinches if p.severity == "CHECKMATE" and p.team_id == opp_team_id
+    )
 
-    # Composite grading score combining final win prob, comp completeness, and enemy pool squeeze
-    score = final_wp * 100.0
-    if comp.has_engage:
-        score += 3.0
-    if comp.has_frontline:
-        score += 3.0
-    if comp.ap_count >= 1 and comp.ad_count >= 1:
-        score += 2.5
-    score -= len(comp.warnings) * 4.5
-    score += min(6.0, opp_critical * 2.5)
-
-    if score >= 63.0:
+    # Calibrated coach-intuitive grading rubric aligned directly with projected win probability
+    has_clean_comp = comp.has_engage and comp.has_frontline and len(comp.warnings) == 0
+    if final_wp >= 0.575 or (final_wp >= 0.550 and (opp_critical >= 1 or checkmate_count >= 1) and len(comp.warnings) == 0):
         grade = "S"
-    elif score >= 55.0:
+    elif final_wp >= 0.525 or (final_wp >= 0.515 and has_clean_comp):
         grade = "A"
-    elif score >= 47.0:
+    elif final_wp >= 0.480:
         grade = "B"
     else:
         grade = "C"

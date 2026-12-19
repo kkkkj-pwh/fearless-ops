@@ -210,6 +210,18 @@ export interface PoolDepletionAlert {
   message: string;
 }
 
+export interface CheckmatePinchOpportunity {
+  team_id: string;
+  player_id: string;
+  player_name: string;
+  role: Role;
+  remaining_comfort_count: number;
+  remaining_champions: string[];
+  severity: 'CHECKMATE' | 'PINCH_READY' | 'SAFE';
+  recommended_sequence: string;
+  projected_opponent_wr_drop: number;
+}
+
 export interface DraftStateRequest {
   blue_team_id: string;
   red_team_id: string;
@@ -241,6 +253,8 @@ export interface DraftEvaluateResponse {
   draft_verdict?: DraftVerdict | null;
   pool_alerts: PoolDepletionAlert[];
   pool_radar: PlayerPoolStatus[];
+  checkmate_pinches?: CheckmatePinchOpportunity[];
+  next_game_cliff?: string[];
 }
 
 export interface RecommendRequest extends DraftStateRequest {

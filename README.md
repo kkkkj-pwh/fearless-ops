@@ -1,48 +1,67 @@
-# FearlessOps — BO5 Fearless Draft & Macro Scouting Workbench
+# FearlessOps v2.5 — BO5 Fearless Draft & Macro Scouting Workbench
 
-> **Live Demo (Zero-Setup, HTTPS):** **[https://136-69-145-98.sslip.io](https://136-69-145-98.sslip.io)**
-> **Cloud9 × JetBrains Hackathon (Track 2: LoL Macro Scouting & Draft Management)**
-> Zero-spreadsheet League of Legends 0–15 minute macro scouting + BO5 Fearless Draft decision sandbox with Pool Depletion Radar and Dual-Axis AI Recommendations.
+> **Live Demo (Zero-Setup, HTTPS):** **[https://136-69-145-98.sslip.io](https://136-69-145-98.sslip.io)**  
+> **Cloud9 × JetBrains Hackathon (Track 2: LoL Macro Scouting & Draft Management)**  
+> Zero-spreadsheet League of Legends 0–15 minute macro scouting + BO5 Fearless Draft decision sandbox powered by **official GRID pro match data (728 Series · 1,697 Games · 21 Teams · 105 Players)**, a **3-tier leak-free chronological ML model**, **Opponent Ghost Sparring AI**, and **Player Checkmate Pinch** detection.
 
-### Built with JetBrains PyCharm + Junie
-FearlessOps was engineered and verified using **JetBrains PyCharm 2026.3.1 + Junie**. In addition to end-to-end backend/frontend testing, Junie autonomously implemented the coach-facing **`## Series Fearless Lock Timeline`** Markdown table in `backend/app/services/brief.py`, added regression tests in `backend/tests/test_api.py` (`10 passed`), and recorded the session in [`WORKFLOW_LOG.md`](./WORKFLOW_LOG.md).
+### Built with JetBrains PyCharm, Junie & JetBrains Air
+FearlessOps was engineered and verified using **JetBrains PyCharm 2026.3.1**, **Junie**, and **JetBrains Air**, backed by portable repository workflow assets:
+- **[`.junie/guidelines.md`](./.junie/guidelines.md)** — Repository-wide agent engineering rules (1 GB RAM runtime budget, 100% English esports terminology, read-only static JSON, Fearless Draft invariants, mandatory `pytest` verification).
+- **[`.idea/runConfigurations/Pytest_Backend.xml`](./.idea/runConfigurations/Pytest_Backend.xml)** — Portable `$PROJECT_DIR$` PyCharm test configuration for one-click backend regression runs.
+- **[`WORKFLOW_LOG.md`](./WORKFLOW_LOG.md)** — Chronological log of JetBrains PyCharm, Junie (`## Series Fearless Lock Timeline` table), and JetBrains Air (`Player Checkmate Pinch & Next-Game Cliff` detector) sessions (`18 passed` in `pytest`).
 
 ---
 
-## Key Capabilities
+## Key Capabilities (v2.5)
 
-- **Instant Demo (Zero-Setup)**: Auto-loads `Cloud9 vs. FlyQuest (BO5 Game 3)` with 20 Fearless-locked champions, live 0–15m scouting cards, calibrated `CRITICAL / WATCHLIST / HEALTHY` pool alerts, and Top-5 draft recommendations—no login or API key required.
-- **0–15m Opponent Macro Scouting**: `Avg GD@15`, `First Blood %`, `Voidgrub Priority`, `1st Dragon %`, `Lane Resource Tilt` chart, and 3 data-backed Anti-Strat Insights.
-- **20-Step Pro Fearless Draft State Machine**: Standard `Ban1[6] -> Pick1[6] -> Ban2[4] -> Pick2[4]`, global lock enforcement (`10 * (k - 1)`), Undo, Swap Sides, Game 1–5 stepper, and `Complete Game -> Advance to Next Game`.
-- **3-Tier Champion Pool Depletion Radar**:
-  - `CRITICAL`: `<= 1` remaining high-mastery (`>= 0.75`) champion
-  - `WATCHLIST`: `2` remaining high-mastery champions
-  - `HEALTHY`: `>= 3` remaining high-mastery champions
-- **Dual-Axis AI Recommender**: Blends `Current Win Delta` (scikit-learn LogisticRegression) with cross-game `Fearless Tax` via a live `Strategy Weight Slider` (`alpha`), with 2–3 human-readable tactical tags per recommendation.
-- **Model & Data Transparency + GRID Telemetry Adapter**: Inspect normalized ML feature weights, Fearless Tax math, and ingest live GRID-formatted match JSON via `POST /api/data/import-match`.
-- **One-Click Tactical Brief Export**: Coach-ready Markdown brief with Copy, `.md` Download, and Print / Save PDF.
+- **Official Real GRID Pro Corpus (Zero Raw Data in Git)**: Stream-ingested from **728 pro series / 1,697 games** across **21 pro teams (105 players)** including Cloud9 Kia, FlyQuest, Team Liquid, Gen.G, T1, and G2. Raw `.jsonl.zst` files are strictly gitignored; only lightweight aggregated JSONs and a `17.6 KB` model artifact ship to production—cold-starting effortlessly on a **1 GB RAM `e2-micro`** single-port server.
+- **Instant Demo (5 Real C9 BO5 Scenarios)**: Auto-loads **`FlyQuest vs. Cloud9 Kia · BO5 Game 5 (40 Fearless Locks)`** (`grid-2953533-g5`) with one-click switching across 5 real Cloud9 BO5 Game 3–5 inflection points (`grid-3000374-g4`, `grid-2825047-g5`, etc.).
+- **Opponent Ghost Sparring AI + 30s Stage Clock + Auto-Finish Verdict**:
+  - Toggle **`vs. Ghost AI`** or trigger **`Ghost Step`** (`POST /api/draft/ghost-move`) to spar against a data-driven pro opponent AI grounded in real GRID side tendencies, comfort mastery, and pool pressure—complete with a 1-line **Ghost Tactical Rationale** banner and Top-2 alternatives.
+  - Enable the optional **`30s Stage Clock`** for live stage pressure, or click **`Auto-Finish`** to watch all 20 steps play out dynamically and open the **`Post-Draft Verdict`** modal (`S / A / B / C` grade, Final Win Prob ± 95% CI, Top-3 Attribution Drivers, and 0–15m Win Condition).
+- **Live 0–15m Map Script (`BP ↔ Macro` Coupling)**: Every ban/pick dynamically recomputes **Top / Mid / Bot Lane Prio**, **6:00 Voidgrub vs. 5:30 First Dragon** objective edges, and an actionable **Jungle Call** directly beneath the win probability bar.
+- **Player Checkmate Pinch & Next-Game Cliff** *(built with JetBrains Air)*:
+  - Highlights opponent players with `<= 1` (`CHECKMATE`) or `2` (`PINCH READY`) remaining comfort champions, projected opponent win-rate drop (`-X.X% WR`), and an executable Phase 2 denial sequence.
+  - Emits a compact **`NEXT-GAME CLIFF`** warning strip in Games 1–4 when an enemy role is one pick away from collapsing next game (auto-hidden in Game 5).
+- **Audit Actual Pro Pick**: Compares what the pro team historically drafted in the real GRID BO5 game (plus actual WIN/LOSS outcome) side-by-side against FearlessOps's Top-1 recommendation (`Win Prob Delta` + `Fearless Tax Delta`).
+- **0–15m Opponent Macro Scouting & Blue/Red Draft Tendencies**: Switch between `0–15m Macro` (GD@15, First Blood %, Voidgrubs, 1st Dragon, Lane Resource Tilt, and Anti-Strat Insights with real `GRID Series #` citations) and `Blue / Red Draft` (side win rates, Top-3 Blue B1 priorities, Top-3 Red first-rotation bans).
+- **One-Click Tactical Brief Export**: Exports coach-ready Markdown (Copy, `.md` Download, Print / Save PDF) including `## Blue vs. Red Draft Tendencies`, `## Series Fearless Lock Timeline`, and `## Checkmate Pinch Opportunities`.
+
+---
+
+## 3-Tier Chronological Holdout Ablation (Leak-Free)
+
+Trained on **1,319 earlier games (582 series)** and evaluated on a strict future holdout of **378 later games (146 series)** using `scikit-learn` L2 Logistic Regression. **Rolling Team Elo** is computed strictly sequentially (reading pre-series Elo before updating with series outcomes—zero future leakage). Live inference computes **B=100 Bootstrap 95% Confidence Intervals** (3σ z-winsorized) and exact **Log-Odds Attribution Drivers** in `<1ms`:
+
+| Tier / Feature Set | Holdout ROC-AUC | Δ vs. Baseline | Brier Score | Log-Loss | Accuracy |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Tier 1 · Baseline** (Champion Meta WR + Side) | `0.5131` | — | `0.2614` | `0.7173` | `51.3%` |
+| **Tier 2 · Pure Draft** (+ Mastery + Comp + Fearless Squeeze) | `0.6048` | `+0.0917` | `0.2495` | `0.6962` | `57.7%` |
+| **Tier 3 · Full Pro** (+ Leak-Free Rolling Team Elo) | **`0.6386`** | **`+0.1255`** | **`0.2433`** | **`0.6877`** | **`58.7%`** |
 
 ---
 
 ## Architecture
 
 ```text
-+-------------------------------------------------------------------+
-|                   FearlessOps Single-Service App                  |
-|                                                                   |
-|  [ React 18 + TS + Tailwind + Recharts ]  <--- Static SPA (/)     |
-|                      |                                            |
-|                      v  REST JSON (/api/*)                        |
-|  [ FastAPI Backend (uvicorn :8000) ]                              |
-|    ├── Draft Engine        (20-step BO5 state machine + 3-tier)   |
-|    ├── Dual-Axis Engine    (WinDeltaModel + Fearless Tax)         |
-|    ├── Scouting & GRID     (0-15m macro + live JSON import)       |
-|    └── Tactical Brief      (Markdown / PDF brief generator)       |
-|                      |                                            |
-|                      v                                            |
-|  [ Processed Data Store ]  <--- Riot Data Dragon (Patch 16.24.1)  |
-|                            <--- Oracle's Elixir CSV (optional)    |
-+-------------------------------------------------------------------+
++-----------------------------------------------------------------------+
+|                    FearlessOps v2.5 Single-Service App                |
+|                                                                       |
+|  [ React 18 + TS + Tailwind + Recharts ]  <---- Static SPA (/)        |
+|                      |                                                |
+|                      v  REST JSON (/api/*)                            |
+|  [ FastAPI Backend (uvicorn :8000, 1 worker, <120 MB RAM) ]           |
+|    ├── Draft Engine & Verdict  (20-step BO5 + Live 0-15m Map Script)  |
+|    ├── 3-Tier WinDeltaModel    (L2 LR + B=100 95% CI + Log-Odds)      |
+|    ├── Ghost Sparring AI       (In-character pro opponent BAN/PICK)   |
+|    ├── Checkmate Pinch Engine  (Player strangle + Next-Game Cliff)    |
+|    ├── Dual-Axis Recommender   (Win Delta <-> Fearless Tax slider)    |
+|    └── Pro Pick Audit & Brief  (GRID Series provenance + Markdown)    |
+|                      |                                                |
+|                      v                                                |
+|  [ Processed Read-Only Store ] <--- Official GRID (728 Series)        |
+|                                <--- Riot Data Dragon (Patch 16.24.1)  |
++-----------------------------------------------------------------------+
 ```
 
 ---
@@ -51,11 +70,9 @@ FearlessOps was engineered and verified using **JetBrains PyCharm 2026.3.1 + Jun
 
 ### Option A: Single-Service Production Mode (Port 8000)
 ```bash
-# 1. Install backend dependencies & build data
+# 1. Create venv & install backend dependencies
 python -m venv .venv
-.venv/Scripts/pip install -r backend/requirements.txt
-.venv/Scripts/python backend/scripts/fetch_ddragon.py
-.venv/Scripts/python backend/scripts/build_dataset.py
+.venv/Scripts/pip install -r backend/requirements-prod.txt
 
 # 2. Build frontend production bundle (auto-served by FastAPI)
 cd frontend && npm install && npm run build && cd ..
@@ -64,7 +81,12 @@ cd frontend && npm install && npm run build && cd ..
 cd backend && ../.venv/Scripts/uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-### Option B: Dev Mode with Hot Reload (Ports 8000 + 5173)
+### Option B: Run Full Regression Test Suite (`18 passed`)
+```bash
+cd backend && ../.venv/Scripts/pytest -q
+```
+
+### Option C: Dev Mode with Hot Reload (Ports 8000 + 5173)
 ```bash
 # Terminal 1 (Backend)
 cd backend && ../.venv/Scripts/uvicorn app.main:app --reload --port 8000
@@ -75,23 +97,12 @@ cd frontend && npm run dev
 
 ---
 
-## Switching to Live Oracle's Elixir CSV Data
+## Production Deployment (1 GB RAM `e2-micro` & Docker)
 
-Place any Oracle's Elixir match CSV file(s) into `data/raw/` and rebuild the processed dataset:
-
-```bash
-python backend/scripts/build_dataset.py
-```
-
-The pipeline automatically detects `data/raw/*.csv`, aggregates 0–15 minute team metrics (`golddiffat15`, `firstblood`, `void_grubs`, `dragons`), and updates the `Model & Data` transparency badge to `Oracle's Elixir Live CSV`.
-
----
-
-## Docker Deployment (Single Container)
-
-```bash
-docker build -t fearless-ops .
-docker run -p 8000:8000 -e PORT=8000 fearless-ops
-```
-
-Also includes `render.yaml` for one-click deployment to Render Web Services.
+- **Lightweight GCP `e2-micro` Bundle**: Run `deploy/package_release.ps1` locally to bundle `backend/app/`, `backend/data/processed/`, `backend/requirements-prod.txt`, `frontend/dist/`, and `deploy/setup_server.sh` into `deploy/fearlessops-release.tar.gz` (zero build on server, automatic 2 GB swap + systemd + Caddy HTTPS).
+- **Single-Container Docker / Render**:
+  ```bash
+  docker build -t fearless-ops .
+  docker run -p 8000:8000 -e PORT=8000 fearless-ops
+  ```
+  Also includes `render.yaml` for one-click deployment to Render Web Services.

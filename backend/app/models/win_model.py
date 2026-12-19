@@ -169,7 +169,7 @@ class WinDeltaModel:
         intercept: float,
     ) -> tuple[float, list[float], list[float]]:
         scaled = [
-            (x - m) / (s if abs(s) > 1e-9 else 1.0)
+            max(-3.0, min(3.0, (x - m) / (s if abs(s) > 1e-9 else 1.0)))
             for x, m, s in zip(raw_vec, means, scales)
         ]
         contribs = [z * c for z, c in zip(scaled, coefs)]
