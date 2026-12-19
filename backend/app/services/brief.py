@@ -106,6 +106,20 @@ def build_match_prep_brief(req: BriefExportRequest, store: DataStore) -> BriefEx
         lines.append("- All roles across both rosters maintain healthy high-mastery depth (> 2 champions).")
     lines.append("")
 
+    active_pinches = [
+        alert for alert in state.checkmate_pinches if alert.severity in ("CHECKMATE", "PINCH_READY")
+    ]
+    if active_pinches:
+        lines.extend(["## Checkmate Pinch Opportunities", ""])
+        for alert in active_pinches:
+            remaining = ", ".join(alert.remaining_champions) or "None"
+            lines.append(
+                f"- **[{alert.severity}]** {alert.player_name} ({alert.team_id} {alert.role.upper()}) has "
+                f"{alert.remaining_comfort_count} high-mastery picks left ({remaining}); projected opponent "
+                f"win-rate drop: {alert.projected_opponent_wr_drop:.1f}%. {alert.recommended_sequence}"
+            )
+        lines.append("")
+
     lines.append("## 4. Dual-Axis AI Draft Recommendations")
     if recs and recs.recommendations:
         lines.append(
@@ -127,6 +141,7 @@ def build_match_prep_brief(req: BriefExportRequest, store: DataStore) -> BriefEx
         "current_game": state.current_game,
         "fearless_locked_count": len(state.fearless_locked),
         "alert_count": len(state.pool_alerts),
+        "checkmate_pinch_count": len(active_pinches),
         "top_recommendations": [r.champion_id for r in recs.recommendations] if recs else [],
     }
     return BriefExportResponse(title=title, markdown=markdown, summary=summary)

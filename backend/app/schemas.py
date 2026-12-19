@@ -155,6 +155,18 @@ class PoolDepletionAlert(BaseModel):
     message: str
 
 
+class CheckmatePinchOpportunity(BaseModel):
+    team_id: str
+    player_id: str
+    player_name: str
+    role: Role
+    remaining_comfort_count: int = Field(ge=0)
+    remaining_champions: list[str]
+    severity: Literal["CHECKMATE", "PINCH_READY", "SAFE"]
+    recommended_sequence: str
+    projected_opponent_wr_drop: float = Field(ge=0.0, le=100.0)
+
+
 class DraftStateRequest(BaseModel):
     blue_team_id: str
     red_team_id: str
@@ -246,6 +258,8 @@ class DraftEvaluateResponse(BaseModel):
     draft_verdict: DraftVerdict | None = None
     pool_alerts: list[PoolDepletionAlert]
     pool_radar: list[PlayerPoolStatus]
+    checkmate_pinches: list[CheckmatePinchOpportunity] = Field(default_factory=list)
+    next_game_cliff: list[str] = Field(default_factory=list)
 
 
 class RecommendRequest(DraftStateRequest):

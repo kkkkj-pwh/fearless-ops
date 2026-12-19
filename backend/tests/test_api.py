@@ -290,6 +290,103 @@ def test_bo5_game5_40_locked_stress_test() -> None:
     assert not CJK_RE.search(brief_resp.json()["markdown"])
 
 
+def test_game5_checkmate_pinches_only_include_available_champions() -> None:
+    demo = client.get("/api/demo/instant").json()
+    state = demo["draft_state"]
+    payload = {
+        "blue_team_id": state["blue_team_id"],
+        "red_team_id": state["red_team_id"],
+        "current_game": 5,
+        "previous_games": demo["previous_games"],
+        "actions": [],
+    }
+
+    response = client.post("/api/draft/evaluate", json=payload)
+    assert response.status_code == 200
+    body = response.json()
+    assert len(body["fearless_locked"]) == 40
+    active = [
+        alert for alert in body["checkmate_pinches"] if alert["severity"] in ("CHECKMATE", "PINCH_READY")
+    ]
+    assert active
+    assert any(alert["severity"] == "CHECKMATE" for alert in active)
+    assert any(alert["severity"] == "PINCH_READY" for alert in active)
+    champion_names = {champion["id"]: champion["name"] for champion in client.get("/api/champions").json()}
+    unavailable = set(body["fearless_locked"]) | set(body["blue_bans"]) | set(body["red_bans"])
+    unavailable |= set(body["blue_picks"]) | set(body["red_picks"])
+    available_names = {
+        champion_name for champion_id, champion_name in champion_names.items() if champion_id not in unavailable
+    }
+    for alert in active:
+        assert alert["severity"] == ("CHECKMATE" if alert["remaining_comfort_count"] <= 1 else "PINCH_READY")
+        assert alert["remaining_comfort_count"] == len(alert["remaining_champions"])
+        assert set(alert["remaining_champions"]).issubset(available_names)
+        if alert["remaining_comfort_count"] == 0:
+            assert alert["remaining_champions"] == []
+        else:
+            assert alert["remaining_champions"]
+        assert 0.0 <= alert["projected_opponent_wr_drop"] <= 100.0
+        assert not CJK_RE.search(alert["recommended_sequence"])
+
+
+def test_game4_next_game_cliff_and_game5_suppression() -> None:
+    game4 = client.get("/api/demo/instant", params={"scenario_id": "grid-3000374-g4"}).json()
+    game4_response = client.post(
+        "/api/draft/evaluate",
+        json={
+            "blue_team_id": game4["blue_team"]["id"],
+            "red_team_id": game4["red_team"]["id"],
+            "current_game": game4["draft_state"]["current_game"],
+            "previous_games": game4["previous_games"],
+            "actions": game4["current_game_actions"],
+        },
+    )
+    assert game4_response.status_code == 200
+    game4_body = game4_response.json()
+    assert len(game4_body["fearless_locked"]) == 30
+    assert game4_body["next_game_cliff"]
+    assert all(not CJK_RE.search(warning) for warning in game4_body["next_game_cliff"])
+
+    game5 = client.get("/api/demo/instant", params={"scenario_id": "grid-2825047-g5"}).json()
+    game5_response = client.post(
+        "/api/draft/evaluate",
+        json={
+            "blue_team_id": game5["blue_team"]["id"],
+            "red_team_id": game5["red_team"]["id"],
+            "current_game": game5["draft_state"]["current_game"],
+            "previous_games": game5["previous_games"],
+            "actions": game5["current_game_actions"],
+        },
+    )
+    assert game5_response.status_code == 200
+    assert len(game5_response.json()["fearless_locked"]) == 40
+    assert game5_response.json()["next_game_cliff"] == []
+
+
+def test_checkmate_brief_is_english_and_does_not_mutate_processed_scouting() -> None:
+    scouting_file = BACKEND_DIR / "data" / "processed" / "teams_scouting.json"
+    contents_before = scouting_file.read_bytes()
+    mtime_before = scouting_file.stat().st_mtime_ns
+    demo = client.get("/api/demo/instant").json()
+    state = demo["draft_state"]
+    payload = {
+        "blue_team_id": state["blue_team_id"],
+        "red_team_id": state["red_team_id"],
+        "current_game": 5,
+        "previous_games": demo["previous_games"],
+        "actions": [],
+        "alpha": 0.6,
+    }
+
+    response = client.post("/api/brief/export", json=payload)
+    assert response.status_code == 200
+    markdown = response.json()["markdown"]
+    assert "## Checkmate Pinch Opportunities" in markdown
+    assert not CJK_RE.search(markdown)
+    assert scouting_file.read_bytes() == contents_before
+    assert scouting_file.stat().st_mtime_ns == mtime_before
+
+
 def test_ghost_move_game5_40_locked_ban_and_pick_invariants() -> None:
     """Ghost BAN & PICK never pick globally locked or duplicate champions under 40-locked Game 5."""
     demo = client.get("/api/demo/instant").json()

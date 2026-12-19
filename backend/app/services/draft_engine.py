@@ -24,8 +24,8 @@ from app.schemas import (
     Side,
 )
 from app.services.data_store import DataStore
+from app.services.checkmate_pinch import HIGH_MASTERY_THRESHOLD, analyze_checkmate_pinch
 
-HIGH_MASTERY_THRESHOLD = 0.75
 POOL_DEPLETION_LIMIT = 2
 
 
@@ -337,6 +337,15 @@ def evaluate_draft(req: DraftStateRequest, store: DataStore) -> DraftEvaluateRes
 
     blue_radar, blue_alerts = _evaluate_player_pools(blue_players, "blue", unavailable)
     red_radar, red_alerts = _evaluate_player_pools(red_players, "red", unavailable)
+    checkmate_pinches, next_game_cliff = analyze_checkmate_pinch(
+        opponent_players=red_players,
+        champions=store.champions,
+        fearless_locked=fearless_set,
+        current_bans=set(blue_bans + red_bans),
+        current_picks=set(blue_picks + red_picks),
+        opponent_picks=red_picks,
+        current_game=req.current_game,
+    )
 
     blue_champs = [store.champions[cid] for cid in blue_picks if cid in store.champions]
     red_champs = [store.champions[cid] for cid in red_picks if cid in store.champions]
@@ -380,6 +389,8 @@ def evaluate_draft(req: DraftStateRequest, store: DataStore) -> DraftEvaluateRes
         draft_verdict=None,
         pool_alerts=blue_alerts + red_alerts,
         pool_radar=blue_radar + red_radar,
+        checkmate_pinches=checkmate_pinches,
+        next_game_cliff=next_game_cliff,
     )
     if is_complete:
         resp.draft_verdict = compute_draft_verdict(resp, coached_side="blue")
