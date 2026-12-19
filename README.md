@@ -106,3 +106,10 @@ cd frontend && npm run dev
   docker run -p 8000:8000 -e PORT=8000 fearless-ops
   ```
   Also includes `render.yaml` for one-click deployment to Render Web Services.
+
+
+## Custom AI Workflow & Data Tool Builds
+
+FearlessOps itself is a local statistics / ML model — the analysis above runs on local statistical and ML modeling, not on a hosted LLM. Separately, I take on small custom builds: LLM API workflow chaining, data cleaning and automation scripts, and lightweight web data tools built to spec.
+
+Contact: kkkjk31@gmail.com
