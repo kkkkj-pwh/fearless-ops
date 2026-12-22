@@ -11,7 +11,7 @@ from __future__ import annotations
 import json
 import math
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 import numpy as np
 
@@ -229,7 +229,7 @@ class WinDeltaModel:
 
         # Tier 2 Pure Draft prob (7 features, no Elo)
         pd_cfg = self.artifact.get("pure_draft") or self.artifact
-        pure_prob_raw, pd_scaled, pd_contribs = self._eval_linear(
+        pure_prob_raw, _pd_scaled, pd_contribs = self._eval_linear(
             vec8[:7],
             pd_cfg["scaler_mean"][:7],
             pd_cfg["scaler_scale"][:7],
@@ -297,7 +297,7 @@ class WinDeltaModel:
             delta_pct = round(contrib * scale_factor, 1)
             if abs(delta_pct) < 0.2:
                 continue
-            fav_side = "blue" if delta_pct > 0 else "red"
+            fav_side: Literal["blue", "red"] = "blue" if delta_pct > 0 else "red"
             fav_team = blue_team_id if fav_side == "blue" else red_team_id
             label = DRIVER_LABELS.get(key, key)
 

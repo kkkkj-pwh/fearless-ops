@@ -187,7 +187,7 @@ def compute_ghost_move(req: GhostMoveRequest, store: DataStore) -> GhostMoveResp
                 reason_parts.append(
                     f"secures {pname}'s proven {prole} comfort ({int(mastery * 100)}% mastery across {games} GRID games)"
                 )
-                if short_note.startswith("+") or short_note.startswith("-"):
+                if short_note.startswith(("+", "-")):
                     short_note = f"{pname} {prole} comfort ({int(mastery * 100)}%)"
 
             if avg_gd15 >= 350:
@@ -229,7 +229,7 @@ def compute_ghost_move(req: GhostMoveRequest, store: DataStore) -> GhostMoveResp
         if max_raw <= 0:
             return 70
         norm = raw / max_raw
-        return max(40, min(99, int(round(58 + norm * 38))))
+        return max(40, min(99, round(58 + norm * 38)))
 
     best_raw, best_champ, best_rationale, _ = scored[0]
     alternatives = [

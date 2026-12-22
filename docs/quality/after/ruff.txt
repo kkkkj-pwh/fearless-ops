@@ -1,0 +1,12 @@
+B008 Do not perform function call `Query` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+   --> backend/app/main.py:158:25
+    |
+156 | @app.get("/api/champions", response_model=list[Champion])
+157 | def list_champions(
+158 |     role: Role | None = Query(default=None),
+    |                         ^^^^^^^^^^^^^^^^^^^
+159 |     search: str | None = Query(default=None),
+160 | ) -> list[Champion]:
+    |
+
+Found 1 error.

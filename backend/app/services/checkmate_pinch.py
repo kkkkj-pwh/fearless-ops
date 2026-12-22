@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Literal
+
 from app.schemas import Champion, CheckmatePinchOpportunity, Player, PlayerChampionEntry
 
 HIGH_MASTERY_THRESHOLD = 0.75
@@ -78,7 +80,9 @@ def analyze_checkmate_pinch(
         remaining_entries.sort(key=lambda entry: (-entry.mastery_score, -entry.games, entry.champion_id))
         remaining_names = [_champion_name(entry.champion_id, champions) for entry in remaining_entries]
         remaining_count = len(remaining_entries)
-        severity = "CHECKMATE" if remaining_count <= 1 else "PINCH_READY" if remaining_count == 2 else "SAFE"
+        severity: Literal["CHECKMATE", "PINCH_READY", "SAFE"] = (
+            "CHECKMATE" if remaining_count <= 1 else "PINCH_READY" if remaining_count == 2 else "SAFE"
+        )
 
         comfort_baseline = _weighted_win_rate(remaining_entries or high_mastery)
         fallback_win_rate = _weighted_win_rate(fallback_entries)
@@ -109,12 +113,12 @@ def analyze_checkmate_pinch(
 
     next_game = current_game + 1
     for player in opponent_players:
-        high_mastery = {
+        high_mastery_ids = {
             entry.champion_id
             for entry in player.champion_pool
             if entry.mastery_score >= HIGH_MASTERY_THRESHOLD
         }
-        remaining_count = len(high_mastery - projected_locks)
+        remaining_count = len(high_mastery_ids - projected_locks)
         if remaining_count <= 2:
             if remaining_count == 2:
                 detail = "one targeted pick will force an off-meta option"

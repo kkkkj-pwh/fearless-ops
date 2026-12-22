@@ -111,12 +111,12 @@ def build_match_prep_brief(req: BriefExportRequest, store: DataStore) -> BriefEx
     ]
     if active_pinches:
         lines.extend(["## Checkmate Pinch Opportunities", ""])
-        for alert in active_pinches:
-            remaining = ", ".join(alert.remaining_champions) or "None"
+        for pinch in active_pinches:
+            remaining = ", ".join(pinch.remaining_champions) or "None"
             lines.append(
-                f"- **[{alert.severity}]** {alert.player_name} ({alert.team_id} {alert.role.upper()}) has "
-                f"{alert.remaining_comfort_count} high-mastery picks left ({remaining}); projected opponent "
-                f"win-rate drop: {alert.projected_opponent_wr_drop:.1f}%. {alert.recommended_sequence}"
+                f"- **[{pinch.severity}]** {pinch.player_name} ({pinch.team_id} {pinch.role.upper()}) has "
+                f"{pinch.remaining_comfort_count} high-mastery picks left ({remaining}); projected opponent "
+                f"win-rate drop: {pinch.projected_opponent_wr_drop:.1f}%. {pinch.recommended_sequence}"
             )
         lines.append("")
 

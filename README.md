@@ -4,11 +4,33 @@
 > **Cloud9 × JetBrains Hackathon (Track 2: LoL Macro Scouting & Draft Management)**  
 > Zero-spreadsheet League of Legends 0–15 minute macro scouting + BO5 Fearless Draft decision sandbox powered by **official GRID pro match data (728 Series · 1,697 Games · 21 Teams · 105 Players)**, a **3-tier leak-free chronological ML model**, **Opponent Ghost Sparring AI**, and **Player Checkmate Pinch** detection.
 
-### Built with JetBrains PyCharm, Junie & JetBrains Air
-FearlessOps was engineered and verified using **JetBrains PyCharm 2026.3.1**, **Junie**, and **JetBrains Air**, backed by portable repository workflow assets:
+### Judge Path (60 Seconds)
+1. **Open Live Demo:** Visit **[https://136-69-145-98.sslip.io](https://136-69-145-98.sslip.io)** (zero login, single-port HTTPS, cold-start ready).
+2. **Click `Instant Demo`:** Loads **`FlyQuest vs. Cloud9 Kia · BO5 Game 5 (40 Fearless Locks)`** (`grid-2953533-g5`) with pre-populated bans and live recommendations (or switch between 5 real C9 Game 3–5 scenarios).
+3. **What to Look At:**
+   - **Win Prob ± 95% CI + Live 0–15m Map Script:** Watch Lane Prio, Voidgrub/Dragon edges, and the Jungle Call update on every pick/ban.
+   - **Player Checkmate Pinch:** Inspect opponent roles squeezed to `<= 1` (`CHECKMATE`) or `2` (`PINCH READY`) remaining comfort picks, plus `NEXT-GAME CLIFF` warnings in Games 1–4.
+   - **Opponent Ghost AI & `Audit Pro Pick`:** Step against the GRID-grounded Ghost AI, or compare FearlessOps's Top-1 recommendation against the historical pro pick and actual WIN/LOSS outcome.
+   - **`Auto-Finish` → Verdict & Brief Export:** Complete all 20 steps to view the `S/A/B/C` Post-Draft Verdict and export a coach-ready Markdown brief.
+
+### 3-Tier Chronological Holdout Ablation (Leak-Free)
+Chronological 80/20 series split: **1,319 train games (582 series)** → **378 future holdout games (146 series)** (zero future leakage; Rolling Team Elo is snapshotted strictly before each series):
+
+| Tier / Feature Set | ROC-AUC | Δ AUC | Brier | Log-Loss | Accuracy |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Tier 1 · Baseline** (Champion Meta WR + Side) | `0.5131` | — | `0.2614` | `0.7173` | `51.3%` |
+| **Tier 2 · Pure Draft** (+ Mastery + Comp + Fearless Squeeze) | `0.6048` | `+0.0917` | `0.2495` | `0.6962` | `57.7%` |
+| **Tier 3 · Full Pro** (+ Leak-Free Rolling Team Elo) | **`0.6386`** | **`+0.1255`** | **`0.2433`** | **`0.6877`** | **`58.7%`** |
+
+### Quality & Tests
+- **Backend Test Suite:** `.venv/bin/pytest backend/tests -v` → **`71 passed`** (`18` end-to-end API tests in `test_api.py` + `53` parametrized invariant cases across `37` functions in `test_invariants.py`, `2.44s`).
+- **Static Analysis (`backend/app`):** `ruff 11 → 1` (1 accepted FastAPI `B008`), `mypy 14 → 0`, `bandit 0 → 0` — raw before/after logs & honest Qodana fallback notes in **[`docs/quality/README.md`](./docs/quality/README.md)**.
+
+### Built with JetBrains PyCharm, Air & Documented AI Workflow
+FearlessOps was engineered with **JetBrains PyCharm 2026.3.1**, **JetBrains Air**, and documented multi-agent guardrails (see **[`AI_WORKFLOW.md`](./AI_WORKFLOW.md)** for the quality closed-loop, human gates, and honest note on the unresolved Junie license block):
 - **[`.junie/guidelines.md`](./.junie/guidelines.md)** — Repository-wide agent engineering rules (1 GB RAM runtime budget, 100% English esports terminology, read-only static JSON, Fearless Draft invariants, mandatory `pytest` verification).
 - **[`.idea/runConfigurations/Pytest_Backend.xml`](./.idea/runConfigurations/Pytest_Backend.xml)** — Portable `$PROJECT_DIR$` PyCharm test configuration for one-click backend regression runs.
-- **[`WORKFLOW_LOG.md`](./WORKFLOW_LOG.md)** — Chronological log of JetBrains PyCharm, Junie (`## Series Fearless Lock Timeline` table), and JetBrains Air (`Player Checkmate Pinch & Next-Game Cliff` detector) sessions (`18 passed` in `pytest`).
+- **[`WORKFLOW_LOG.md`](./WORKFLOW_LOG.md)** — Chronological log of JetBrains PyCharm, Junie (`## Series Fearless Lock Timeline` table), and JetBrains Air (`Player Checkmate Pinch & Next-Game Cliff` detector) sessions.
 
 ---
 
@@ -81,10 +103,11 @@ cd frontend && npm install && npm run build && cd ..
 cd backend && ../.venv/Scripts/uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-### Option B: Run Full Regression Test Suite (`18 passed`)
+### Option B: Run Full Regression Test Suite (`71 passed`)
 ```bash
-cd backend && ../.venv/Scripts/pytest -q
+.venv/bin/pytest backend/tests -v
 ```
+*(On Windows: `.venv\Scripts\python.exe -m pytest backend/tests -v` — 18 API integration tests in `backend/tests/test_api.py` + 53 parametrized invariant cases across 37 functions in `backend/tests/test_invariants.py`.)*
 
 ### Option C: Dev Mode with Hot Reload (Ports 8000 + 5173)
 ```bash

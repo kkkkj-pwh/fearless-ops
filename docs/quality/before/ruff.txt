@@ -1,0 +1,266 @@
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/main.py:3:1
+   |
+ 1 |   """FastAPI entry point for FearlessOps v2.0 (Real GRID Data + SPA Single-Service Hosting)."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | from pathlib import Path
+ 6 | |
+ 7 | | from fastapi import FastAPI, HTTPException, Query
+ 8 | | from fastapi.middleware.cors import CORSMiddleware
+ 9 | | from fastapi.responses import FileResponse
+10 | | from fastapi.staticfiles import StaticFiles
+11 | |
+12 | | from app.schemas import (
+13 | |     AblationTier,
+14 | |     ActualProPick,
+15 | |     AuditProPickRequest,
+16 | |     AuditProPickResponse,
+17 | |     BriefExportRequest,
+18 | |     BriefExportResponse,
+19 | |     Champion,
+20 | |     DraftAction,
+21 | |     DraftEvaluateResponse,
+22 | |     DraftStateRequest,
+23 | |     DraftVerdict,
+24 | |     DraftVerdictRequest,
+25 | |     FeatureWeight,
+26 | |     GhostMoveRequest,
+27 | |     GhostMoveResponse,
+28 | |     GridMatchImportRequest,
+29 | |     GridMatchImportResponse,
+30 | |     InstantDemoRequest,
+31 | |     InstantDemoResponse,
+32 | |     PreviousGame,
+33 | |     RealBO5Scenario,
+34 | |     RecommendRequest,
+35 | |     RecommendResponse,
+36 | |     Role,
+37 | |     ScoutingCard,
+38 | |     TeamWithRoster,
+39 | |     TransparencyResponse,
+40 | | )
+41 | | from app.services.brief import build_match_prep_brief
+42 | | from app.services.data_store import DataStore, get_data_store
+43 | | from app.services.draft_engine import DraftValidationError, compute_draft_verdict, evaluate_draft
+44 | | from app.services.ghost_sparring import compute_ghost_move
+45 | | from app.services.recommender import get_win_model, recommend_next_action, score_single_candidate
+   | |_________________________________________________________________________________________________^
+46 |
+47 |   app = FastAPI(
+   |
+help: Organize imports
+   |
+42 | from app.services.data_store import DataStore, get_data_store
+   - from app.services.draft_engine import DraftValidationError, compute_draft_verdict, evaluate_draft
+43 + from app.services.draft_engine import (
+44 +     DraftValidationError,
+45 +     compute_draft_verdict,
+46 +     evaluate_draft,
+47 + )
+48 | from app.services.ghost_sparring import compute_ghost_move
+   - from app.services.recommender import get_win_model, recommend_next_action, score_single_candidate
+49 + from app.services.recommender import (
+50 +     get_win_model,
+51 +     recommend_next_action,
+52 +     score_single_candidate,
+53 + )
+54 |
+   |
+
+B008 Do not perform function call `Query` in parameter defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+   --> backend/app/main.py:150:25
+    |
+148 | @app.get("/api/champions", response_model=list[Champion])
+149 | def list_champions(
+150 |     role: Role | None = Query(default=None),
+    |                         ^^^^^^^^^^^^^^^^^^^
+151 |     search: str | None = Query(default=None),
+152 | ) -> list[Champion]:
+    |
+
+RUF059 Unpacked variable `pd_scaled` is never used
+   --> backend/app/models/win_model.py:232:24
+    |
+230 |         # Tier 2 Pure Draft prob (7 features, no Elo)
+231 |         pd_cfg = self.artifact.get("pure_draft") or self.artifact
+232 |         pure_prob_raw, pd_scaled, pd_contribs = self._eval_linear(
+    |                        ^^^^^^^^^
+233 |             vec8[:7],
+234 |             pd_cfg["scaler_mean"][:7],
+    |
+help: Prefix it with an underscore or any other dummy variable pattern
+    |
+231 |         pd_cfg = self.artifact.get("pure_draft") or self.artifact
+    -         pure_prob_raw, pd_scaled, pd_contribs = self._eval_linear(
+232 +         pure_prob_raw, _pd_scaled, pd_contribs = self._eval_linear(
+233 |             vec8[:7],
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+RUF046 Value being cast to `int` is already an integer
+   --> backend/app/services/data_store.py:128:20
+    |
+126 |         sum_mid = base_m.lane_resource_tilt.mid * base_n + sum(r.lane_resource_tilt.mid for r in imports)
+127 |
+128 |         new_gd15 = int(round(sum_gd15 / total_n))
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+129 |         new_fb = round(sum_fb / total_n, 3)
+130 |         new_grub = round(sum_grub / total_n, 3)
+    |
+help: Remove unnecessary `int` call
+    |
+127 |
+    -         new_gd15 = int(round(sum_gd15 / total_n))
+128 +         new_gd15 = round(sum_gd15 / total_n)
+129 |         new_fb = round(sum_fb / total_n, 3)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/app/services/draft_engine.py:3:1
+   |
+ 1 |   """BO5 Fearless Draft state machine, Pool Depletion Radar, and Live 0-15m Map Script."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | from functools import lru_cache
+ 6 | | from typing import Any
+ 7 | |
+ 8 | | from app.models.win_model import WinDeltaModel
+ 9 | | from app.schemas import (
+10 | |     Champion,
+11 | |     CompSummary,
+12 | |     DraftAction,
+13 | |     DraftEvaluateResponse,
+14 | |     DraftSlot,
+15 | |     DraftStateRequest,
+16 | |     DraftVerdict,
+17 | |     LanePrioItem,
+18 | |     LiveMapScript,
+19 | |     ObjectiveEdge,
+20 | |     Player,
+21 | |     PlayerPoolStatus,
+22 | |     PoolDepletionAlert,
+23 | |     PreviousGame,
+24 | |     Side,
+25 | | )
+26 | | from app.services.data_store import DataStore
+27 | | from app.services.checkmate_pinch import HIGH_MASTERY_THRESHOLD, analyze_checkmate_pinch
+   | |________________________________________________________________________________________^
+28 |
+29 |   POOL_DEPLETION_LIMIT = 2
+   |
+help: Organize imports
+   |
+25 | )
+26 + from app.services.checkmate_pinch import HIGH_MASTERY_THRESHOLD, analyze_checkmate_pinch
+27 | from app.services.data_store import DataStore
+   - from app.services.checkmate_pinch import HIGH_MASTERY_THRESHOLD, analyze_checkmate_pinch
+28 |
+   |
+
+F401 [*] `typing.Any` imported but unused
+ --> backend/app/services/draft_engine.py:6:20
+  |
+5 | from functools import lru_cache
+6 | from typing import Any
+  |                    ^^^
+7 |
+8 | from app.models.win_model import WinDeltaModel
+  |
+help: Remove unused import: `typing.Any`
+  |
+5 | from functools import lru_cache
+  - from typing import Any
+6 |
+  |
+
+F401 [*] `app.schemas.DraftAction` imported but unused
+  --> backend/app/services/draft_engine.py:12:5
+   |
+10 |     Champion,
+11 |     CompSummary,
+12 |     DraftAction,
+   |     ^^^^^^^^^^^
+13 |     DraftEvaluateResponse,
+14 |     DraftSlot,
+   |
+help: Remove unused import: `app.schemas.DraftAction`
+   |
+11 |     CompSummary,
+   -     DraftAction,
+12 |     DraftEvaluateResponse,
+   |
+
+RUF046 Value being cast to `int` is already an integer
+   --> backend/app/services/draft_engine.py:232:36
+    |
+230 |         )
+231 |         raw_blue = 0.50 + (blue_team_rate - red_team_rate) * 0.45 + (b_champ_avg - r_champ_avg) * 0.55 + lane_bonus * 0.15
+232 |         blue_pct = max(25, min(75, int(round(raw_blue * 100))))
+    |                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+233 |         red_pct = 100 - blue_pct
+234 |         if blue_pct >= 54:
+    |
+help: Remove unnecessary `int` call
+    |
+231 |         raw_blue = 0.50 + (blue_team_rate - red_team_rate) * 0.45 + (b_champ_avg - r_champ_avg) * 0.55 + lane_bonus * 0.15
+    -         blue_pct = max(25, min(75, int(round(raw_blue * 100))))
+232 +         blue_pct = max(25, min(75, round(raw_blue * 100)))
+233 |         red_pct = 100 - blue_pct
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PIE810 Call `startswith` once with a `tuple`
+   --> backend/app/services/ghost_sparring.py:190:20
+    |
+188 |                     f"secures {pname}'s proven {prole} comfort ({int(mastery * 100)}% mastery across {games} GRID games)"
+189 |                 )
+190 |                 if short_note.startswith("+") or short_note.startswith("-"):
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+191 |                     short_note = f"{pname} {prole} comfort ({int(mastery * 100)}%)"
+    |
+help: Merge into a single `startswith` call
+    |
+189 |                 )
+    -                 if short_note.startswith("+") or short_note.startswith("-"):
+190 +                 if short_note.startswith(("+", "-")):
+191 |                     short_note = f"{pname} {prole} comfort ({int(mastery * 100)}%)"
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+RUF046 Value being cast to `int` is already an integer
+   --> backend/app/services/ghost_sparring.py:232:32
+    |
+230 |             return 70
+231 |         norm = raw / max_raw
+232 |         return max(40, min(99, int(round(58 + norm * 38))))
+    |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+233 |
+234 |     best_raw, best_champ, best_rationale, _ = scored[0]
+    |
+help: Remove unnecessary `int` call
+    |
+231 |         norm = raw / max_raw
+    -         return max(40, min(99, int(round(58 + norm * 38))))
+232 +         return max(40, min(99, round(58 + norm * 38)))
+233 |
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+SIM102 Use a single `if` statement instead of nested `if` statements
+   --> backend/app/services/recommender.py:208:9
+    |
+206 |           if not req.role_filter and cid not in pro_relevant_ids and presence < 0.05 and champ.base_win_rate < 0.514:
+207 |               continue
+208 | /         if slot.action_type == "pick" and not req.role_filter and filled_roles:
+209 | |             if all(r in filled_roles for r in champ.roles):
+    | |___________________________________________________________^
+210 |                   continue
+    |
+help: Combine `if` statements using `and`
+
+Found 11 errors.
+[*] 4 fixable with `--fix` (5 unsafe fixes available with `--fix --unsafe-fixes`).

@@ -1,0 +1,18 @@
+backend/app/services/checkmate_pinch.py:97: error: Argument "severity" to "CheckmatePinchOpportunity" has incompatible type "str"; expected "Literal['CHECKMATE', 'PINCH_READY', 'SAFE']"  [arg-type]
+backend/app/services/checkmate_pinch.py:112: error: Incompatible types in assignment (expression has type "set[str]", variable has type "list[PlayerChampionEntry]")  [assignment]
+backend/app/services/checkmate_pinch.py:117: error: No overload variant of "__rsub__" of "set" matches argument type "list[PlayerChampionEntry]"  [operator]
+backend/app/services/checkmate_pinch.py:117: note: Possible overload variants:
+backend/app/services/checkmate_pinch.py:117: note:     def [_S] __rsub__(self, set[_S], /) -> set[_S]
+backend/app/services/checkmate_pinch.py:117: note:     def [_S] __rsub__(self, frozenset[_S], /) -> frozenset[_S]
+backend/app/models/win_model.py:322: error: Argument "side" to "AttributionDriver" has incompatible type "str"; expected "Literal['blue', 'red', 'even']"  [arg-type]
+backend/app/services/draft_engine.py:115: error: Argument "alert_level" to "PlayerPoolStatus" has incompatible type "str"; expected "Literal['healthy', 'watchlist', 'critical']"  [arg-type]
+backend/app/services/draft_engine.py:132: error: Argument "severity" to "PoolDepletionAlert" has incompatible type "str"; expected "Literal['watchlist', 'critical']"  [arg-type]
+backend/app/services/draft_engine.py:212: error: Argument "lane" to "LanePrioItem" has incompatible type "str"; expected "Literal['TOP', 'MID', 'BOT']"  [arg-type]
+backend/app/services/draft_engine.py:212: error: Argument "favored_side" to "LanePrioItem" has incompatible type "str"; expected "Literal['blue', 'red', 'even']"  [arg-type]
+backend/app/services/draft_engine.py:243: error: Argument "favored_side" to "ObjectiveEdge" has incompatible type "str"; expected "Literal['blue', 'red', 'even']"  [arg-type]
+backend/app/services/draft_engine.py:446: error: Argument "grade" to "DraftVerdict" has incompatible type "str"; expected "Literal['S', 'A', 'B', 'C']"  [arg-type]
+backend/app/services/brief.py:114: error: Incompatible types in assignment (expression has type "CheckmatePinchOpportunity", variable has type "PoolDepletionAlert")  [assignment]
+backend/app/services/brief.py:118: error: "PoolDepletionAlert" has no attribute "remaining_comfort_count"  [attr-defined]
+backend/app/services/brief.py:119: error: "PoolDepletionAlert" has no attribute "projected_opponent_wr_drop"  [attr-defined]
+backend/app/services/brief.py:119: error: "PoolDepletionAlert" has no attribute "recommended_sequence"  [attr-defined]
+Found 14 errors in 4 files (checked 12 source files)

@@ -40,9 +40,17 @@ from app.schemas import (
 )
 from app.services.brief import build_match_prep_brief
 from app.services.data_store import DataStore, get_data_store
-from app.services.draft_engine import DraftValidationError, compute_draft_verdict, evaluate_draft
+from app.services.draft_engine import (
+    DraftValidationError,
+    compute_draft_verdict,
+    evaluate_draft,
+)
 from app.services.ghost_sparring import compute_ghost_move
-from app.services.recommender import get_win_model, recommend_next_action, score_single_candidate
+from app.services.recommender import (
+    get_win_model,
+    recommend_next_action,
+    score_single_candidate,
+)
 
 app = FastAPI(
     title="FearlessOps API",

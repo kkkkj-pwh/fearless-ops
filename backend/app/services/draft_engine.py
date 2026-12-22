@@ -3,13 +3,12 @@
 from __future__ import annotations
 
 from functools import lru_cache
-from typing import Any
+from typing import Literal
 
 from app.models.win_model import WinDeltaModel
 from app.schemas import (
     Champion,
     CompSummary,
-    DraftAction,
     DraftEvaluateResponse,
     DraftSlot,
     DraftStateRequest,
@@ -23,8 +22,8 @@ from app.schemas import (
     PreviousGame,
     Side,
 )
-from app.services.data_store import DataStore
 from app.services.checkmate_pinch import HIGH_MASTERY_THRESHOLD, analyze_checkmate_pinch
+from app.services.data_store import DataStore
 
 POOL_DEPLETION_LIMIT = 2
 
@@ -94,6 +93,7 @@ def _evaluate_player_pools(
         used_or_banned = [cid for cid in high_mastery if cid in unavailable]
 
         rem_count = len(remaining)
+        alert_level: Literal["healthy", "watchlist", "critical"]
         if rem_count <= 1:
             alert_level = "critical"
         elif rem_count == POOL_DEPLETION_LIMIT:
@@ -117,7 +117,7 @@ def _evaluate_player_pools(
         )
 
         if rem_count <= POOL_DEPLETION_LIMIT:
-            severity = "critical" if rem_count <= 1 else "watchlist"
+            severity: Literal["watchlist", "critical"] = "critical" if rem_count <= 1 else "watchlist"
             rem_text = ", ".join(remaining) if remaining else "None"
             tier_label = "CRITICAL" if severity == "critical" else "WATCHLIST"
             alerts.append(
@@ -195,11 +195,17 @@ def _build_live_map_script(
 
     lane_items: list[LanePrioItem] = []
     lane_edges: dict[str, float] = {}
-    for lane_label, role_key, attr in (("TOP", "top", "top"), ("MID", "mid", "mid"), ("BOT", "bot", "bot")):
+    lane_defs: tuple[tuple[Literal["TOP", "MID", "BOT"], str, str], ...] = (
+        ("TOP", "top", "top"),
+        ("MID", "mid", "mid"),
+        ("BOT", "bot", "bot"),
+    )
+    for lane_label, role_key, attr in lane_defs:
         bs = _lane_score(blue_champs, role_key, getattr(b_tilt, attr) if b_tilt else 0.33)
         rs = _lane_score(red_champs, role_key, getattr(r_tilt, attr) if r_tilt else 0.33)
         diff = round(bs - rs, 3)
         lane_edges[lane_label] = diff
+        fav: Literal["blue", "red", "even"]
         if diff >= 0.06:
             fav = "blue"
             lbl = f"{blue_team_id} Prio"
@@ -229,8 +235,9 @@ def _build_live_map_script(
             else 0.50
         )
         raw_blue = 0.50 + (blue_team_rate - red_team_rate) * 0.45 + (b_champ_avg - r_champ_avg) * 0.55 + lane_bonus * 0.15
-        blue_pct = max(25, min(75, int(round(raw_blue * 100))))
+        blue_pct = max(25, min(75, round(raw_blue * 100)))
         red_pct = 100 - blue_pct
+        fav: Literal["blue", "red", "even"]
         if blue_pct >= 54:
             fav = "blue"
             summary = f"{blue_team_id} favored ({blue_pct}%) on {obj_name}"
@@ -412,6 +419,7 @@ def compute_draft_verdict(state: DraftEvaluateResponse, coached_side: Side = "bl
 
     # Calibrated coach-intuitive grading rubric aligned directly with projected win probability
     has_clean_comp = comp.has_engage and comp.has_frontline and len(comp.warnings) == 0
+    grade: Literal["S", "A", "B", "C"]
     if final_wp >= 0.575 or (final_wp >= 0.550 and (opp_critical >= 1 or checkmate_count >= 1) and len(comp.warnings) == 0):
         grade = "S"
     elif final_wp >= 0.525 or (final_wp >= 0.515 and has_clean_comp):

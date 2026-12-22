@@ -205,9 +205,13 @@ def recommend_next_action(req: RecommendRequest, store: DataStore) -> RecommendR
         presence = float(store.champion_macro.get(cid, {}).get("presence_rate", 0.0))
         if not req.role_filter and cid not in pro_relevant_ids and presence < 0.05 and champ.base_win_rate < 0.514:
             continue
-        if slot.action_type == "pick" and not req.role_filter and filled_roles:
-            if all(r in filled_roles for r in champ.roles):
-                continue
+        if (
+            slot.action_type == "pick"
+            and not req.role_filter
+            and filled_roles
+            and all(r in filled_roles for r in champ.roles)
+        ):
+            continue
 
         win_delta, win_signals = model.predict_win_delta(
             candidate=champ,

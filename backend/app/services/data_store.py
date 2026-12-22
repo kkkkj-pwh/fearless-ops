@@ -125,7 +125,7 @@ class DataStore:
         sum_top = base_m.lane_resource_tilt.top * base_n + sum(r.lane_resource_tilt.top for r in imports)
         sum_mid = base_m.lane_resource_tilt.mid * base_n + sum(r.lane_resource_tilt.mid for r in imports)
 
-        new_gd15 = int(round(sum_gd15 / total_n))
+        new_gd15 = round(sum_gd15 / total_n)
         new_fb = round(sum_fb / total_n, 3)
         new_grub = round(sum_grub / total_n, 3)
         new_drag = round(sum_drag / total_n, 3)
