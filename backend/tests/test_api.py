@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib.util
 import re
 import sys
 from pathlib import Path
@@ -572,3 +573,33 @@ def test_draft_verdict_endpoint_and_20_step_auto_verdict() -> None:
     assert v["margin_of_error"] > 0
     assert not CJK_RE.search(v["win_condition"])
     assert not CJK_RE.search(v["key_advantage"])
+
+
+def test_spa_files_cannot_escape_frontend_directory(tmp_path, monkeypatch) -> None:
+    dist = tmp_path / "dist"
+    dist.mkdir()
+    (dist / "index.html").write_text("SPA index", encoding="utf-8")
+    (dist / "public.txt").write_text("public", encoding="utf-8")
+    sibling = tmp_path / "dist-sibling"
+    sibling.mkdir()
+    (sibling / "secret.txt").write_text("secret", encoding="utf-8")
+    (dist / "outside-link").symlink_to(sibling, target_is_directory=True)
+
+    main_path = BACKEND_DIR / "app" / "main.py"
+    original_dist = BACKEND_DIR.parent / "frontend" / "dist"
+    original_exists = Path.exists
+    with monkeypatch.context() as patch:
+        patch.setattr(
+            Path, "exists", lambda path: path in (original_dist, original_dist / "index.html") or original_exists(path)
+        )
+        spec = importlib.util.spec_from_file_location("spa_test_main", main_path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+
+    monkeypatch.setattr(module, "FRONTEND_DIST", dist)
+    spa_client = TestClient(module.app)
+    assert spa_client.get("/public.txt").text == "public"
+    assert spa_client.get("/some/client/route").text == "SPA index"
+    assert spa_client.get("/api/nonexistent").status_code == 404
+    assert spa_client.get("/%2e%2e/dist-sibling/secret.txt").status_code == 404
+    assert spa_client.get("/outside-link/secret.txt").status_code == 404

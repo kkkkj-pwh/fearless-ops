@@ -1,6 +1,6 @@
 # FearlessOps — AI-Powered Engineering Workflow Story
 
-> **TL;DR:** How we combined repository-level guardrails (`.junie/guidelines.md`), **PyCharm + JetBrains Agent Sessions**, static quality checks (`ruff` / `mypy` / `bandit`), and human review gates to build FearlessOps — backed by **728 official GRID pro series (1,697 games)**, a **3-tier leak-free chronological ML win model**, and **71/71 passing backend tests** (`18` integration + `53` parametrized invariant cases across `37` invariant test functions).
+> **TL;DR:** How we combined repository-level guardrails (`.junie/guidelines.md`), **PyCharm + JetBrains Agent Sessions**, static quality checks (`ruff` / `mypy` / `bandit`), and human review gates to build FearlessOps — backed by **728 official GRID pro series (1,697 games)**, a **3-tier leak-free chronological ML win model**, and **72/72 passing backend tests** (`19` integration + `53` parametrized invariant cases across `37` invariant test functions).
 
 ---
 
@@ -79,7 +79,7 @@ AI workflows only become trustworthy when failure modes, platform blocks, and hu
 ### Real Failures & Honest Platform Issues
 1. **Junie License / Quota Block (Unresolved Platform Issue)**
    - *What happened:* While running JetBrains workflows, **Junie reported a license blocked / out-of-credits error even though the account's AI Ultimate quota was 100% unused**.
-   - *Status & workaround:* Suspected platform/licensing bug — unresolved on our end. Rather than hiding or fabricating Junie outputs, we logged the block transparently and switched to other available agent tools (JetBrains Air / Antigravity) to continue and finish the project.
+   - *Status & workaround:* Suspected platform/licensing bug in the IDE surface. Rather than hiding or fabricating Junie outputs, we logged the block transparently and continued with other agent tools. On 2026-12-23 we installed the standalone **Junie CLI (26.12.2)** and authenticated with a CLI token from the same AI Ultimate account — Junie then ran successfully (see §4.1), so the block appears specific to the earlier IDE session, not the entitlement itself.
 2. **Qodana CLI Unavailable in Headless Sandbox (Resolved via Fallback)**
    - *What happened:* Official Qodana CLI `v2026.3.4` could not run without Docker, and native download crawled at 1% (21.8 MB / ~40s).
    - *Resolution:* Documented the exact failure and substituted `ruff` + `mypy` + `bandit` with raw before/after logs committed in `docs/quality/`.
@@ -95,6 +95,17 @@ AI workflows only become trustworthy when failure modes, platform blocks, and hu
 
 ---
 
+### 4.1 Junie CLI Session (2026-12-23): SPA Path-Traversal Fix
+
+After the IDE license block above, we installed **Junie CLI 26.12.2** on our cloud VM, authenticated via a CLI token (`junie.jetbrains.com/cli`) from the same AI Ultimate account, and ran a real non-interactive session against this repository (`--trust-project`). Full sanitized session log: [`docs/junie/session-2026-12-23-spa-traversal.log`](./docs/junie/session-2026-12-23-spa-traversal.log).
+
+- **Task given to Junie:** review `backend/app` for one real, small, low-risk bug; fix only that issue; add a regression test that fails without the fix; run the full backend suite.
+- **What Junie found:** the SPA catch-all handler in `backend/app/main.py` joined the request path onto `frontend/dist` without containment checking, so `../` (or a symlink inside `dist`) could serve files outside the frontend build directory.
+- **Fix:** resolve the candidate path and reject anything not relative to the resolved `FRONTEND_DIST` with 404 (`backend/app/main.py`), plus `test_spa_files_cannot_escape_frontend_directory` covering traversal, symlink escape, normal asset serving, client-route fallback, and unknown API routes (`backend/tests/test_api.py`). Junie verified the new test failed before the fix and passed after.
+- **Result:** backend suite **72 passed** (1 deprecation warning), independently re-run by us after the session. No API shapes, data files, or deployment changed; production GCP untouched.
+
+---
+
 ## 5. Quantified Results
 
 - **Real Esports Data Pipeline:** `728` GRID pro series / `1,697` games / `21` teams / `105` players parsed in `23.1s`; raw `.jsonl.zst` excluded from Git; processed bundle + 100-bootstrap ML artifact totals **`0.247 MB`**.
@@ -102,7 +113,7 @@ AI workflows only become trustworthy when failure modes, platform blocks, and hu
   - Tier 1 Baseline (Meta WR + Side): `ROC-AUC 0.5131` · `Brier 0.2614` · `Log-Loss 0.7173` · `Accuracy 51.3%`
   - Tier 2 Pure Draft (Mastery + Comp + Fearless Squeeze): `ROC-AUC 0.6048 (+0.0917)` · `Brier 0.2495` · `Log-Loss 0.6962` · `Accuracy 57.7%`
   - Tier 3 Full Pro (+ Leak-Free Rolling Team Elo): `ROC-AUC 0.6386 (+0.1255)` · `Brier 0.2433` · `Log-Loss 0.6877` · `Accuracy 58.7%`
-- **Static Quality & Tests:** `ruff 11 → 1` (1 accepted FastAPI `B008`), `mypy 14 → 0`, `bandit 0 → 0`, **`71/71` pytest cases passing (`2.44s`)**, live deployment at [https://136-69-145-98.sslip.io](https://136-69-145-98.sslip.io).
+- **Static Quality & Tests:** `ruff 11 → 1` (1 accepted FastAPI `B008`), `mypy 14 → 0`, `bandit 0 → 0`, **`72/72` pytest cases passing**, live deployment at [https://136-69-145-98.sslip.io](https://136-69-145-98.sslip.io).
 
 ---
 
