@@ -71,10 +71,17 @@ Zero backend business logic was altered; every edit was limited to unused import
 
 ## 5. Regression Verification
 
-All backend tests pass after the cleanup:
-
+### Earlier Checkpoint (immediately after static-analysis sweep)
 ```bash
 .venv/bin/pytest backend/tests -v
 # 71 passed, 1 warning in 2.44s
-# (18 tests in test_api.py + 53 parametrized cases across 37 invariant functions in test_invariants.py)
+# (18 API/integration tests in test_api.py + 53 parametrized invariant cases across 36 functions in test_invariants.py)
+```
+
+### Current Suite (after Junie CLI SPA path-traversal regression test)
+- **72 backend pytest cases: 19 API/integration + 53 invariant cases; one warning** (`test_api.py` grew from `18` → `19` with `test_spa_files_cannot_escape_frontend_directory`).
+- Reproducible command:
+```bash
+cd backend && python -m pytest tests -q
+# Or from repo root: .venv/bin/pytest backend/tests -v
 ```

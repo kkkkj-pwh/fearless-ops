@@ -1,25 +1,28 @@
 # FearlessOps — AI-Powered Engineering Workflow Story
 
-> **TL;DR:** How we combined repository-level guardrails (`.junie/guidelines.md`), **PyCharm + JetBrains Agent Sessions**, static quality checks (`ruff` / `mypy` / `bandit`), and human review gates to build FearlessOps — backed by **728 official GRID pro series (1,697 games)**, a **3-tier leak-free chronological ML win model**, and **72/72 passing backend tests** (`19` integration + `53` parametrized invariant cases across `37` invariant test functions).
+> **TL;DR:** How we combined repository-level guardrails (`.junie/guidelines.md`), **Gemini / Antigravity (`agy`)** for primary engineering, **PyCharm Agent Sessions** for isolated IDE feature work, **Junie CLI (`26.12.2`)** for audit & fixes, static quality checks (`ruff` / `mypy` / `bandit`), and human review gates to build FearlessOps — backed by **728 official GRID pro series (1,697 games)**, a **3-tier leak-free chronological ML win model**, and **72 backend pytest cases: 19 API/integration + 53 invariant cases; one warning** (Devpost declarations: **Junie: "Yes extensively"** · **JetBrains Air: "No"**).
 
 ---
 
 ## 1. Workflow Architecture & Agent Division of Labor
 
-Instead of treating AI as an unbounded code generator, we separated responsibilities by **blast radius** and anchored every session with shared repository contracts:
+Instead of treating AI as an unbounded code generator, we separated responsibilities across four clearly distinct contributors anchored by shared repository contracts:
 
-| Layer | Tool / Agent | Responsibility | Verification Gate |
+| Layer | Tool / Actor | Responsibility | Verification Gate |
 | :--- | :--- | :--- | :--- |
 | **Shared Guardrails** | `.junie/guidelines.md` + `.idea/runConfigurations/Pytest_Backend.xml` | Enforce 100% English esports terminology, static JSON immutability, Game 5 (40-lock) invariants, and single-port 1 GB RAM deployment rules | Checked automatically at session start |
-| **Core Feature Engineering (IDE-Native)** | **PyCharm 2026.3.1 + Junie / JetBrains Agent Sessions** | Scoped, high-precision backend features requiring schema alignment, coach-facing domain copy, and regression tests (`Series Fearless Lock Timeline` in v1; **`Player Checkmate Pinch & Next-Game Cliff`** in v2.5) | In-IDE Diff review + `Pytest Backend` run configuration |
-| **Pipeline, ML, UI & QA Automation** | **Antigravity (CLI/Workbench Agent)** | Streaming GRID ingestion (`728 series / 1,697 games`), chronological time-split ML training (`win_model.py`), single-screen React UI, dual-viewport verification (`1440×900` & `1920×1080`), static scan loop, and invariant test expansion | `ruff` + `mypy` + `bandit` + `pytest` + `tsc && vite build` |
-| **Human Coach & Engineering Review** | **Developer (Human-in-the-Loop)** | Architectural framing, statistical sanity checks (preventing leakage & grade inflation), UX pacing on live BO5 Game 5 scenarios, and final commit/push decisions | Manual stage-craft audit + live GCP smoke test |
+| **Primary Development** | **Gemini / Antigravity (`agy`)** | Streaming GRID ingestion (`728 series / 1,697 games`), chronological time-split ML training (`win_model.py`), backend/frontend features, single-screen React UI, dual-viewport verification (`1440×900` & `1920×1080`), static scan loop, and invariant test expansion | `ruff` + `mypy` + `bandit` + `pytest` + `tsc && vite build` |
+| **IDE Feature Session** | **PyCharm 2026.3.1 Agent Sessions** | Scoped isolated feature session (`c73ddac`: **`Player Checkmate Pinch & Next-Game Cliff`**). *Historically mislabeled as "JetBrains Air" in commit `c73ddac` and screenshot filenames; JetBrains Air was **not** used.* | In-IDE Diff review + `Pytest Backend` run configuration |
+| **Audit & Bug Fix** | **JetBrains Junie CLI (`26.12.2`)** *(plus earlier Phase 4 timeline task logged in `WORKFLOW_LOG.md`)* | Independent bug audit and surgical fix: prevented SPA path traversal (including symlinks) in `backend/app/main.py` and added regression coverage ([`docs/junie/session-2026-12-23-spa-traversal.log`](./docs/junie/session-2026-12-23-spa-traversal.log)) | Failing-before / passing-after regression test + full `72`-case suite |
+| **Decisions & Acceptance** | **Developer (Human-in-the-Loop)** | Architectural framing, statistical sanity checks (preventing leakage & grade inflation), UX pacing on live BO5 Game 5 scenarios, Devpost tool declarations, and final acceptance / commit / push decisions | Manual stage-craft audit + live GCP smoke test |
 
 ---
 
-## 2. Spotlight Case Study: Building *Checkmate Pinch & Next-Game Cliff* in JetBrains Agent Sessions
+## 2. Spotlight Case Study: Building *Checkmate Pinch & Next-Game Cliff* in PyCharm Agent Sessions
 
-To keep our IDE agent contribution cleanly auditable for judges, we locked our v2.5 baseline (`1638d2d`) and delegated the entire **Player Checkmate Pinch & Next-Game Cliff** backend subsystem in a single isolated session—resulting in standalone commit **[`c73ddac`](https://github.com/kkkkj-pwh/fearless-ops/commit/c73ddac)**.
+> **Historical Mislabeling Correction:** Devpost declares **Junie: `"Yes extensively"`** and **JetBrains Air: `"No"`**. Commit **[`c73ddac`](https://github.com/kkkkj-pwh/fearless-ops/commit/c73ddac)** carries the title `feat(air)`, the two screenshots below keep their original filenames (`docs/images/jetbrains-air-*.jpg`), and an earlier version of `WORKFLOW_LOG.md` listed `JetBrains Air`. In reality, **both screenshots show PyCharm Agent Sessions — not JetBrains Air**. We preserve the Git history and original image files as-is and correct the attribution here and in `WORKFLOW_LOG.md`. The genuine **Junie** evidence is the Junie CLI session in §4.1 ([`docs/junie/session-2026-12-23-spa-traversal.log`](./docs/junie/session-2026-12-23-spa-traversal.log)).
+
+To keep our IDE agent contribution cleanly auditable for judges, we locked our v2.5 baseline (`1638d2d`) and delegated the entire **Player Checkmate Pinch & Next-Game Cliff** backend subsystem in a single isolated **PyCharm Agent Sessions** run—resulting in standalone commit **[`c73ddac`](https://github.com/kkkkj-pwh/fearless-ops/commit/c73ddac)**.
 
 ### Task Brief Given to the Agent
 - Inspect `main.py`, `draft_engine.py`, `brief.py`, and `teams_scouting.json` under `.junie/guidelines.md`.
@@ -27,13 +30,13 @@ To keep our IDE agent contribution cleanly auditable for judges, we locked our v
 - Detect cross-game **Next-Game Cliff** warnings in Games 1–4 while returning an empty list in Game 5.
 - Wire alerts into `POST /api/draft/evaluate` and `POST /api/brief/export`, add 3 targeted regression tests, and verify zero disk mutation.
 
-![JetBrains Agent Session Task Setup](docs/images/jetbrains-air-checkmate-pinch-prompt.jpg)
+![PyCharm Agent Session Task Setup (filename historically labeled jetbrains-air)](docs/images/jetbrains-air-checkmate-pinch-prompt.jpg)
 
 ### Verifiable Output (`c73ddac`)
 - **6 files changed (`+267 / -1`)**: `checkmate_pinch.py` (+128), `test_api.py` (+97), `brief.py` (+15), `schemas.py` (+14), `draft_engine.py` (+12 / -1), `WORKFLOW_LOG.md` (+1).
 - **Test Verification**: 3/3 targeted regressions passed; suite expanded from **15 → 18 passed (0.69s)**; `git diff --check` clean.
 
-![JetBrains Agent Session Diff and Pytest Green Result](docs/images/jetbrains-air-checkmate-pinch-result.jpg)
+![PyCharm Agent Session Diff and Pytest Green Result (filename historically labeled jetbrains-air)](docs/images/jetbrains-air-checkmate-pinch-result.jpg)
 
 ---
 
@@ -55,15 +58,19 @@ We first installed and invoked the official **JetBrains Qodana CLI (`v2026.3.4`)
 | **`mypy backend/app`** (`--ignore-missing-imports --no-strict-optional`) | **14** | **0** | **-14** | Added `Literal[...]` annotations in `win_model.py`, `draft_engine.py`, `checkmate_pinch.py`; renamed shadowed variables (`high_mastery_ids` in `checkmate_pinch.py`, `pinch` in `brief.py`). |
 | **`bandit -r backend/app`** | **0** | **0** | **0** | 0 Low / 0 Medium / 0 High across 2,373 → 2,396 LOC scanned (`0` lines skipped). |
 
-### Test Suite Expansion (`18 → 71 passed`)
-Added [`backend/tests/test_invariants.py`](./backend/tests/test_invariants.py) (`37` test functions, expanding to `53` parametrized cases) alongside the existing `18` tests in [`backend/tests/test_api.py`](./backend/tests/test_api.py):
+### Test Suite Expansion (`18 → 71` checkpoint → `72` current)
+Added [`backend/tests/test_invariants.py`](./backend/tests/test_invariants.py) (`36` test functions expanding to `53` parametrized invariant cases) alongside the existing `18` API/integration tests in [`backend/tests/test_api.py`](./backend/tests/test_api.py), bringing that checkpoint to **`71` passed (`18` API/integration + `53` invariant cases, `1` warning)**:
 - **`win_model`**: `_sigmoid` clamping/symmetry/monotonicity, `[0.20, 0.80]` output bounds under extreme inputs, 3σ winsorization invariance, meta-WR & Elo monotonicity, Pure Draft Elo-invariance, CI ordering & bounds, attribution sign consistency, damage-balance comp signals.
 - **`checkmate_pinch`**: `0/1/2/3` remaining comfort severity thresholds, inclusive `0.75` mastery boundary, filled single-role vs. flex-role handling, weighted WR-drop math & non-negativity, all 5 recommendation branches, Game 1–4 cliff emission and Game 5 / 40-lock suppression.
 - **`draft_engine`**: 20-step sequence invariants, Fearless Lock deduplication & future-game filtering, unknown team/champion/order/overflow `DraftValidationError` checks, Game 1 empty state, composition warning thresholds, and `S/A/B/C` verdict rubric boundaries.
 - **`brief` export**: Game 1 & completed 20-step briefs, summary-vs-state consistency, balanced Markdown table columns, 100% English output.
 - **API contracts**: exact `/api/health` schema, `404` missing resources, `422` Pydantic validation errors, `400` business-logic errors across draft endpoints, champion filter/search behavior, `alpha` extreme ordering, and `/api/teams` roster integrity.
 
-Verified with `.venv/bin/pytest backend/tests -v` → **`71 passed, 1 warning in 2.44s`**.
+After the Junie CLI SPA path-traversal fix added 1 more API regression test (§4.1), the **current reproducible suite** is:
+```bash
+cd backend && python -m pytest tests -q
+# 72 backend pytest cases: 19 API/integration + 53 invariant cases; one warning
+```
 
 ---
 
@@ -93,16 +100,21 @@ AI workflows only become trustworthy when failure modes, platform blocks, and hu
    - *What happened:* The v2.0 top command bar passed `1920×1080` with only 12px to spare (`x = 1908px`), which would clip buttons on `1440px` laptops.
    - *Resolution:* Enforced dual-viewport headless regression checks (`1440×900` and `1920×1080`) verifying single-row 56px navigation (`1428 <= 1440`), zero outer scrollbars, and `235/235` loaded Riot Data Dragon champion assets.
 
+6. **Known Limitation — Coach Perspective in Default Scenario (Not Auto-Flipped)**
+   - In the default Instant Demo scenario (`grid-2953533-g5`), **FlyQuest (`FLY`) is on Blue** and **Cloud9 Kia (`C9`) is on Red**.
+   - While judges step through the scenario as C9's coach, `CHECKMATE` / `PINCH READY` badges (`analyze_checkmate_pinch(opponent_players=red_players, ...)`) represent **threats against C9 (Red-side vulnerability)**, and the exported tactical brief's opponent-analysis section (`opponent_scout = red_scout or blue_scout`) reads from the **Blue-side perspective** (treating C9 as the opponent).
+   - Documented intentionally rather than silently patched in code so repo behavior stays honest and matches the deployed demo.
+
 ---
 
 ### 4.1 Junie CLI Session (2026-12-23): SPA Path-Traversal Fix
 
-After the IDE license block above, we installed **Junie CLI 26.12.2** on our cloud VM, authenticated via a CLI token (`junie.jetbrains.com/cli`) from the same AI Ultimate account, and ran a real non-interactive session against this repository (`--trust-project`). Full sanitized session log: [`docs/junie/session-2026-12-23-spa-traversal.log`](./docs/junie/session-2026-12-23-spa-traversal.log).
+After the IDE license block above, we installed **Junie CLI 26.12.2** on our cloud VM, authenticated via a CLI token (`junie.jetbrains.com/cli`) from the same AI Ultimate account, and ran a real non-interactive session against this repository (`--trust-project`). Full sanitized session log: [`docs/junie/session-2026-12-23-spa-traversal.log`](./docs/junie/session-2026-12-23-spa-traversal.log) *(note: log timestamp is `2026-12-22 18:38 UTC`, corresponding to `2026-12-23` local UTC+8)*.
 
 - **Task given to Junie:** review `backend/app` for one real, small, low-risk bug; fix only that issue; add a regression test that fails without the fix; run the full backend suite.
 - **What Junie found:** the SPA catch-all handler in `backend/app/main.py` joined the request path onto `frontend/dist` without containment checking, so `../` (or a symlink inside `dist`) could serve files outside the frontend build directory.
 - **Fix:** resolve the candidate path and reject anything not relative to the resolved `FRONTEND_DIST` with 404 (`backend/app/main.py`), plus `test_spa_files_cannot_escape_frontend_directory` covering traversal, symlink escape, normal asset serving, client-route fallback, and unknown API routes (`backend/tests/test_api.py`). Junie verified the new test failed before the fix and passed after.
-- **Result:** backend suite **72 passed** (1 deprecation warning), independently re-run by us after the session. No API shapes, data files, or deployment changed; production GCP untouched.
+- **Result:** **`72 backend pytest cases: 19 API/integration + 53 invariant cases; one warning`**, independently re-run after the session. No API shapes, data files, or deployment changed; production GCP untouched.
 
 ---
 
@@ -113,7 +125,7 @@ After the IDE license block above, we installed **Junie CLI 26.12.2** on our clo
   - Tier 1 Baseline (Meta WR + Side): `ROC-AUC 0.5131` · `Brier 0.2614` · `Log-Loss 0.7173` · `Accuracy 51.3%`
   - Tier 2 Pure Draft (Mastery + Comp + Fearless Squeeze): `ROC-AUC 0.6048 (+0.0917)` · `Brier 0.2495` · `Log-Loss 0.6962` · `Accuracy 57.7%`
   - Tier 3 Full Pro (+ Leak-Free Rolling Team Elo): `ROC-AUC 0.6386 (+0.1255)` · `Brier 0.2433` · `Log-Loss 0.6877` · `Accuracy 58.7%`
-- **Static Quality & Tests:** `ruff 11 → 1` (1 accepted FastAPI `B008`), `mypy 14 → 0`, `bandit 0 → 0`, **`72/72` pytest cases passing**, live deployment at [https://136-69-145-98.sslip.io](https://136-69-145-98.sslip.io).
+- **Static Quality & Tests:** `ruff 11 → 1` (1 accepted FastAPI `B008`), `mypy 14 → 0`, `bandit 0 → 0`, **`72 backend pytest cases: 19 API/integration + 53 invariant cases; one warning`**, live deployment at [https://136-69-145-98.sslip.io](https://136-69-145-98.sslip.io).
 
 ---
 
