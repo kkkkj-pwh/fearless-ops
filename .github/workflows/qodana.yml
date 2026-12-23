@@ -1,0 +1,29 @@
+name: Qodana
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - qodana-check
+
+jobs:
+  qodana:
+    name: Qodana Python Scan (backend)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+      pull-requests: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Qodana Scan
+        uses: JetBrains/qodana-action@v2026.3
+        with:
+          pr-mode: false
+          args: --source-directory=backend
+        env:
+          QODANA_TOKEN: ${{ secrets.QODANA_TOKEN }}
