@@ -88,7 +88,7 @@ cd backend && python -m pytest tests -q
 
 ---
 
-## 6. GitHub Actions Qodana Path (First Run Pending)
+## 6. GitHub Actions Qodana Path (First Run Completed)
 
 Local Qodana did not complete in this sandbox because Docker is unavailable and the standalone native bundle download stalled (see Section 1 above; existing `ruff`/`mypy`/`bandit` records remain unchanged).
 
@@ -98,5 +98,5 @@ To provide a reproducible **real JetBrains Qodana** path without requiring local
   - **`QODANA_TOKEN`:** optional for `qodana-python-community`; required only if uploading reports to Qodana Cloud.
 - **Configuration:** [`qodana.yaml`](../../qodana.yaml) — uses `linter: qodana-python-community`, `profile: qodana.recommended`, `bootstrap: pip install -r backend/requirements.txt`, and excludes non-backend paths (`frontend`, `deploy`, `docs`, `backend/data`, `backend/tests`, etc.).
 
-**First Run Status:** **Not yet run — results pending.** (Push to a `qodana-check` branch or trigger manually via GitHub Actions → *Qodana* → *Run workflow*, then record the actual Qodana report link and findings summary here.)
+**First Run Status:** **Completed successfully on 2026-12-24** — [Qodana run #1](https://github.com/kkkkj-pwh/fearless-ops/actions/runs/51375731381) (manually triggered on `main`, `qodana-python-community`, backend source). The workflow concluded `success`; detailed findings, if any, are in the run artifacts/checks on GitHub.
 
