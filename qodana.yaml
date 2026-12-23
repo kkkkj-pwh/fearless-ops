@@ -1,0 +1,26 @@
+version: "1.0"
+
+# Official free Python community linter (no paid license required).
+# To use the commercial Python linter (PyCharm Pro inspections), switch to
+# `qodana-python` and configure QODANA_TOKEN in repository secrets.
+linter: qodana-python-community
+
+profile:
+  name: qodana.recommended
+
+bootstrap: pip install -r backend/requirements.txt
+
+exclude:
+  - name: All
+    paths:
+      - .git
+      - .github
+      - .idea
+      - .junie
+      - .venv
+      - venv
+      - deploy
+      - docs
+      - frontend
+      - backend/data
+      - backend/tests

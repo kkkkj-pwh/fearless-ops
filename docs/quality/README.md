@@ -85,3 +85,18 @@ Zero backend business logic was altered; every edit was limited to unused import
 cd backend && python -m pytest tests -q
 # Or from repo root: .venv/bin/pytest backend/tests -v
 ```
+
+---
+
+## 6. GitHub Actions Qodana Path (First Run Pending)
+
+Local Qodana did not complete in this sandbox because Docker is unavailable and the standalone native bundle download stalled (see Section 1 above; existing `ruff`/`mypy`/`bandit` records remain unchanged).
+
+To provide a reproducible **real JetBrains Qodana** path without requiring local Docker, we added:
+- **Workflow:** [`.github/workflows/qodana.yml`](../../.github/workflows/qodana.yml) — runs `JetBrains/qodana-action@v2026.3` with `pr-mode: false` and `--source-directory=backend`.
+  - **Triggers:** `workflow_dispatch` (manual run) and `push` to the `qodana-check` branch **only**. It intentionally does **not** run automatically on pushes to `main`.
+  - **`QODANA_TOKEN`:** optional for `qodana-python-community`; required only if uploading reports to Qodana Cloud.
+- **Configuration:** [`qodana.yaml`](../../qodana.yaml) — uses `linter: qodana-python-community`, `profile: qodana.recommended`, `bootstrap: pip install -r backend/requirements.txt`, and excludes non-backend paths (`frontend`, `deploy`, `docs`, `backend/data`, `backend/tests`, etc.).
+
+**First Run Status:** **Not yet run — results pending.** (Push to a `qodana-check` branch or trigger manually via GitHub Actions → *Qodana* → *Run workflow*, then record the actual Qodana report link and findings summary here.)
+
