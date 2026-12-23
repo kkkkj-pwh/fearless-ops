@@ -170,6 +170,7 @@ class CheckmatePinchOpportunity(BaseModel):
 class DraftStateRequest(BaseModel):
     blue_team_id: str
     red_team_id: str
+    coached_side: Side | None = None
     current_game: int = Field(default=1, ge=1, le=5)
     previous_games: list[PreviousGame] = Field(default_factory=list)
     actions: list[DraftAction] = Field(default_factory=list)
@@ -210,10 +211,6 @@ class DraftVerdict(BaseModel):
     key_advantage: str
 
 
-class DraftVerdictRequest(DraftStateRequest):
-    coached_side: Side = "blue"
-
-
 class ObjectiveEdge(BaseModel):
     blue_pct: int
     red_pct: int
@@ -238,6 +235,8 @@ class LiveMapScript(BaseModel):
 class DraftEvaluateResponse(BaseModel):
     blue_team_id: str
     red_team_id: str
+    coached_side: Side
+    opponent_team_id: str
     current_game: int
     fearless_locked: list[str]
     blue_bans: list[str]

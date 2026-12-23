@@ -12,14 +12,13 @@ def build_match_prep_brief(req: BriefExportRequest, store: DataStore) -> BriefEx
     state = evaluate_draft(req, store)
     blue_team = store.teams[state.blue_team_id]
     red_team = store.teams[state.red_team_id]
-    blue_scout = store.scouting.get(state.blue_team_id)
-    red_scout = store.scouting.get(state.red_team_id)
 
     recs = None
     if not state.is_complete:
         rec_req = RecommendRequest(
             blue_team_id=req.blue_team_id,
             red_team_id=req.red_team_id,
+            coached_side=state.coached_side,
             current_game=req.current_game,
             previous_games=req.previous_games,
             actions=req.actions,
@@ -63,7 +62,7 @@ def build_match_prep_brief(req: BriefExportRequest, store: DataStore) -> BriefEx
         lines.append(f"| Game {game.game_number} | {blue_champions} | {red_champions} |")
     lines.append("")
 
-    opponent_scout = red_scout or blue_scout
+    opponent_scout = store.scouting.get(state.opponent_team_id)
     if opponent_scout and opponent_scout.side_tendencies:
         st = opponent_scout.side_tendencies
         bfp = ", ".join(f"{c.champion_name} ({c.count})" for c in st.blue_first_picks) or "N/A"

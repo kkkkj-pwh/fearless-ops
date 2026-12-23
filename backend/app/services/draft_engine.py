@@ -344,13 +344,19 @@ def evaluate_draft(req: DraftStateRequest, store: DataStore) -> DraftEvaluateRes
 
     blue_radar, blue_alerts = _evaluate_player_pools(blue_players, "blue", unavailable)
     red_radar, red_alerts = _evaluate_player_pools(red_players, "red", unavailable)
+    # Instant Demo coaches C9 when present, otherwise Blue.
+    coached_side = req.coached_side or ("red" if req.red_team_id == "C9" else "blue")
+    if coached_side == "blue":
+        opponent_team_id, opponent_players, opponent_picks = req.red_team_id, red_players, red_picks
+    else:
+        opponent_team_id, opponent_players, opponent_picks = req.blue_team_id, blue_players, blue_picks
     checkmate_pinches, next_game_cliff = analyze_checkmate_pinch(
-        opponent_players=red_players,
+        opponent_players=opponent_players,
         champions=store.champions,
         fearless_locked=fearless_set,
         current_bans=set(blue_bans + red_bans),
         current_picks=set(blue_picks + red_picks),
-        opponent_picks=red_picks,
+        opponent_picks=opponent_picks,
         current_game=req.current_game,
     )
 
@@ -376,6 +382,8 @@ def evaluate_draft(req: DraftStateRequest, store: DataStore) -> DraftEvaluateRes
     resp = DraftEvaluateResponse(
         blue_team_id=req.blue_team_id,
         red_team_id=req.red_team_id,
+        coached_side=coached_side,
+        opponent_team_id=opponent_team_id,
         current_game=req.current_game,
         fearless_locked=fearless_locked,
         blue_bans=blue_bans,
@@ -400,7 +408,7 @@ def evaluate_draft(req: DraftStateRequest, store: DataStore) -> DraftEvaluateRes
         next_game_cliff=next_game_cliff,
     )
     if is_complete:
-        resp.draft_verdict = compute_draft_verdict(resp, coached_side="blue")
+        resp.draft_verdict = compute_draft_verdict(resp, coached_side=coached_side)
     return resp
 
 

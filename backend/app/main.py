@@ -21,7 +21,6 @@ from app.schemas import (
     DraftEvaluateResponse,
     DraftStateRequest,
     DraftVerdict,
-    DraftVerdictRequest,
     FeatureWeight,
     GhostMoveRequest,
     GhostMoveResponse,
@@ -370,13 +369,13 @@ def post_draft_ghost_move(req: GhostMoveRequest) -> GhostMoveResponse:
 
 
 @app.post("/api/draft/verdict", response_model=DraftVerdict)
-def post_draft_verdict(req: DraftVerdictRequest) -> DraftVerdict:
+def post_draft_verdict(req: DraftStateRequest) -> DraftVerdict:
     store = get_data_store()
     try:
         state = evaluate_draft(req, store)
     except DraftValidationError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
-    return compute_draft_verdict(state, coached_side=req.coached_side)
+    return compute_draft_verdict(state, coached_side=state.coached_side)
 
 
 @app.post("/api/draft/evaluate", response_model=DraftEvaluateResponse)

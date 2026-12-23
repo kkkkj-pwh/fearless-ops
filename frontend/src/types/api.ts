@@ -225,6 +225,7 @@ export interface CheckmatePinchOpportunity {
 export interface DraftStateRequest {
   blue_team_id: string;
   red_team_id: string;
+  coached_side: Side;
   current_game: number;
   previous_games: PreviousGame[];
   actions: DraftAction[];
@@ -233,6 +234,8 @@ export interface DraftStateRequest {
 export interface DraftEvaluateResponse {
   blue_team_id: string;
   red_team_id: string;
+  coached_side: Side;
+  opponent_team_id: string;
   current_game: number;
   fearless_locked: string[];
   blue_bans: string[];

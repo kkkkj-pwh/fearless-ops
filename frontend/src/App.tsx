@@ -47,7 +47,8 @@ export const App: React.FC = () => {
 
   // Opponent Ghost Sparring + 30s Stage Clock + Auto-Finish state
   const [ghostMode, setGhostMode] = useState(false);
-  const [coachedTeamId, setCoachedTeamId] = useState('C9');
+  const [coachedSide, setCoachedSide] = useState<Side>('red');
+  const perspectiveRef = useRef(0);
   const [isGhostThinking, setIsGhostThinking] = useState(false);
   const [lastGhostMove, setLastGhostMove] = useState<GhostMoveResponse | null>(null);
   const [stageClockEnabled, setStageClockEnabled] = useState(false);
@@ -82,26 +83,26 @@ export const App: React.FC = () => {
     return map;
   }, [champions]);
 
-  const coachedSide: Side = coachedTeamId === blueTeamId ? 'blue' : 'red';
+  const coachedTeamId = coachedSide === 'blue' ? blueTeamId : redTeamId;
 
   const openVerdictFor = useCallback(
-    async (bId: string, rId: string, gameNum: number, prevGames: PreviousGame[], finalActions: DraftAction[]) => {
+    async (bId: string, rId: string, gameNum: number, prevGames: PreviousGame[], finalActions: DraftAction[], side = coachedSide) => {
+      const perspective = perspectiveRef.current;
       try {
-        const cSide: Side = coachedTeamId === bId ? 'blue' : 'red';
         const v = await api.getDraftVerdict({
           blue_team_id: bId,
           red_team_id: rId,
           current_game: gameNum,
           previous_games: prevGames,
           actions: finalActions,
-          coached_side: cSide,
+          coached_side: side,
         });
-        setVerdict(v);
+        if (perspective === perspectiveRef.current) setVerdict(v);
       } catch {
         // non-blocking
       }
     },
-    [coachedTeamId]
+    [coachedSide]
   );
 
   const loadInstantDemo = useCallback(
@@ -118,6 +119,8 @@ export const App: React.FC = () => {
           champions.length ? Promise.resolve(champions) : api.getChampions(),
           scenarios.length ? Promise.resolve(scenarios) : api.getScenarios(),
         ]);
+        perspectiveRef.current++;
+        if (alphaTimerRef.current) window.clearTimeout(alphaTimerRef.current);
         setTeams(allTeams);
         setChampions(allChamps);
         setScenarios(allScenarios);
@@ -130,10 +133,8 @@ export const App: React.FC = () => {
         setDraftState(demo.draft_state);
         setRecommendations(demo.recommendations);
 
-        const coach =
-          demo.blue_team.id === 'C9' || demo.red_team.id === 'C9' ? 'C9' : demo.blue_team.id;
-        setCoachedTeamId(coach);
-        const oppSide: 'blue' | 'red' = coach === demo.blue_team.id ? 'red' : 'blue';
+        setCoachedSide(demo.draft_state.coached_side);
+        const oppSide = demo.draft_state.coached_side === 'blue' ? 'red' : 'blue';
         setScoutingSide(oppSide);
         setScoutingCard(oppSide === 'red' ? demo.red_scouting : demo.blue_scouting);
         setAlpha(0.6);
@@ -177,33 +178,38 @@ export const App: React.FC = () => {
       gameNum: number,
       prevGames: PreviousGame[],
       nextActions: DraftAction[],
-      nextAlpha: number
+      nextAlpha: number,
+      side = coachedSide
     ) => {
+      const perspective = perspectiveRef.current;
       setErrorMsg(null);
       setIsRecommending(true);
       try {
         const evalRes = await api.evaluateDraft({
           blue_team_id: bId,
           red_team_id: rId,
+          coached_side: side,
           current_game: gameNum,
           previous_games: prevGames,
           actions: nextActions,
         });
+        if (perspective !== perspectiveRef.current) return;
         setDraftState(evalRes);
         if (!evalRes.is_complete) {
           const recRes = await api.recommendDraft({
             blue_team_id: bId,
             red_team_id: rId,
+            coached_side: side,
             current_game: gameNum,
             previous_games: prevGames,
             actions: nextActions,
             alpha: nextAlpha,
             top_k: 5,
           });
-          setRecommendations(recRes);
+          if (perspective === perspectiveRef.current) setRecommendations(recRes);
         } else {
           setRecommendations(null);
-          void openVerdictFor(bId, rId, gameNum, prevGames, nextActions);
+          void openVerdictFor(bId, rId, gameNum, prevGames, nextActions, side);
         }
       } catch (err) {
         setErrorMsg(err instanceof Error ? err.message : 'Draft evaluation failed');
@@ -211,23 +217,26 @@ export const App: React.FC = () => {
         setIsRecommending(false);
       }
     },
-    [openVerdictFor]
+    [coachedSide, openVerdictFor]
   );
 
   const executeGhostStep = useCallback(async () => {
     if (!draftState || draftState.is_complete || isGhostThinking) return;
+    const perspective = perspectiveRef.current;
     setIsGhostThinking(true);
     setErrorMsg(null);
     try {
       const res = await api.ghostMove({
         blue_team_id: blueTeamId,
         red_team_id: redTeamId,
+        coached_side: coachedSide,
         current_game: currentGame,
         previous_games: previousGames,
         actions,
         apply: true,
         alpha,
       });
+      if (perspective !== perspectiveRef.current) return;
       setActions(res.updated_actions);
       setDraftState(res.draft_state);
       setRecommendations(res.recommendations);
@@ -240,7 +249,7 @@ export const App: React.FC = () => {
     } finally {
       setIsGhostThinking(false);
     }
-  }, [draftState, isGhostThinking, blueTeamId, redTeamId, currentGame, previousGames, actions, alpha, openVerdictFor]);
+  }, [draftState, isGhostThinking, blueTeamId, redTeamId, coachedSide, currentGame, previousGames, actions, alpha, openVerdictFor]);
 
   // Auto-trigger Opponent Ghost AI (~600ms delay) when ghostMode is ON and it is the opponent's turn
   useEffect(() => {
@@ -333,12 +342,14 @@ export const App: React.FC = () => {
         const res = await api.ghostMove({
           blue_team_id: blueTeamId,
           red_team_id: redTeamId,
+          coached_side: coachedSide,
           current_game: currentGame,
           previous_games: previousGames,
           actions: currActions,
           apply: true,
           alpha,
         });
+        if (autoFinishAbortRef.current) return;
         currActions = res.updated_actions;
         currState = res.draft_state;
         setActions(currActions);
@@ -389,13 +400,23 @@ export const App: React.FC = () => {
     void syncDraftAndRecs(blueTeamId, redTeamId, currentGame, previousGames, [], alpha);
   };
 
+  const switchCoachedSide = (newBlue: string, newRed: string) => {
+    const nextSide = coachedSide === 'blue' ? 'red' : 'blue';
+    perspectiveRef.current++;
+    autoFinishAbortRef.current = true;
+    if (alphaTimerRef.current) window.clearTimeout(alphaTimerRef.current);
+    setCoachedSide(nextSide);
+    setScoutingSide(coachedSide);
+    setLastGhostMove(null);
+    void syncDraftAndRecs(newBlue, newRed, currentGame, previousGames, actions, alpha, nextSide);
+  };
+
   const handleSwapSides = () => {
     const newBlue = redTeamId;
     const newRed = blueTeamId;
     setBlueTeamId(newBlue);
     setRedTeamId(newRed);
-    setLastGhostMove(null);
-    void syncDraftAndRecs(newBlue, newRed, currentGame, previousGames, actions, alpha);
+    switchCoachedSide(newBlue, newRed);
   };
 
   const handleChangeBlueTeam = (newBlue: string) => {
@@ -460,18 +481,20 @@ export const App: React.FC = () => {
   };
 
   const handleExportBrief = async () => {
+    const perspective = perspectiveRef.current;
     setIsExportingBrief(true);
     setErrorMsg(null);
     try {
       const res = await api.exportBrief({
         blue_team_id: blueTeamId,
         red_team_id: redTeamId,
+        coached_side: coachedSide,
         current_game: currentGame,
         previous_games: previousGames,
         actions,
         alpha,
       });
-      setBrief(res);
+      if (perspective === perspectiveRef.current) setBrief(res);
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Failed to export Tactical Brief');
     } finally {
@@ -522,7 +545,7 @@ export const App: React.FC = () => {
         }}
         onToggleCoachedTeam={() => {
           const nextCoach = coachedTeamId === blueTeamId ? redTeamId : blueTeamId;
-          setCoachedTeamId(nextCoach);
+          switchCoachedSide(blueTeamId, redTeamId);
           pushToast(`Now coaching ${nextCoach} (${coachedSide === 'blue' ? 'RED' : 'BLUE'})`, 'info');
         }}
         onToggleStageClock={() => {

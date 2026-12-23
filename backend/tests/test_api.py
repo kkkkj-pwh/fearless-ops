@@ -7,6 +7,7 @@ import re
 import sys
 from pathlib import Path
 
+import pytest
 from fastapi.testclient import TestClient
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
@@ -291,6 +292,66 @@ def test_bo5_game5_40_locked_stress_test() -> None:
     assert not CJK_RE.search(brief_resp.json()["markdown"])
 
 
+@pytest.mark.parametrize(("params", "coached_side"), [({}, "red"), ({"scenario_id": "grid-2796222-g5"}, "blue")])
+def test_instant_demo_scouts_and_pinches_flyquest_when_coaching_c9(params: dict, coached_side: str) -> None:
+    demo = client.get("/api/demo/instant", params=params).json()
+    state = demo["draft_state"]
+    assert demo[f"{coached_side}_team"]["id"] == "C9"
+    assert state["coached_side"] == coached_side
+    assert state["opponent_team_id"] == "FLY"
+    assert {p["team_id"] for p in state["checkmate_pinches"]} == {"FLY"}
+
+
+@pytest.mark.parametrize(("coached_side", "opponent_side"), [("red", "blue"), ("blue", "red")])
+def test_pinch_targets_follow_coached_side_and_opponent_picks(coached_side: str, opponent_side: str) -> None:
+    demo = client.get("/api/demo/instant").json()
+    opponent = demo[f"{opponent_side}_scouting"]["team_id"]
+    blue_pick = {"phase": "Pick1", "side": "blue", "action_type": "pick", "champion_id": "Aatrox"}
+    response = client.post(
+        "/api/draft/evaluate",
+        json={
+            "blue_team_id": demo["blue_team"]["id"],
+            "red_team_id": demo["red_team"]["id"],
+            "coached_side": coached_side,
+            "current_game": demo["draft_state"]["current_game"],
+            "previous_games": demo["previous_games"],
+            "actions": [*demo["current_game_actions"], blue_pick],
+        },
+    )
+    assert response.status_code == 200
+    state = response.json()
+    assert state["coached_side"] == coached_side
+    assert state["opponent_team_id"] == opponent
+    pinches = state["checkmate_pinches"]
+    assert {p["team_id"] for p in pinches} == {opponent}
+    assert ("top" in {p["role"] for p in pinches}) == (opponent_side == "red")
+    assert any(p["severity"] in ("CHECKMATE", "PINCH_READY") for p in pinches)
+
+
+@pytest.mark.parametrize(("coached_side", "opponent"), [("red", "FLY"), ("blue", "C9")])
+def test_brief_matches_scouting_and_pinches_after_coach_switch(coached_side: str, opponent: str) -> None:
+    demo = client.get("/api/demo/instant").json()
+    scout = client.get(f"/api/scouting/{opponent}").json()
+    response = client.post(
+        "/api/brief/export",
+        json={
+            "blue_team_id": demo["blue_team"]["id"],
+            "red_team_id": demo["red_team"]["id"],
+            "coached_side": coached_side,
+            "current_game": demo["draft_state"]["current_game"],
+            "previous_games": demo["previous_games"],
+            "actions": demo["current_game_actions"],
+        },
+    )
+    assert response.status_code == 200
+    markdown = response.json()["markdown"]
+    assert f"Opponent Macro Scouting ({scout['team_name']}," in markdown
+    assert f"| Blue Side ({opponent}) |" in markdown
+    assert f"| Red Side ({opponent}) |" in markdown
+    badges = [line for line in markdown.splitlines() if line.startswith(("- **[CHECKMATE]", "- **[PINCH_READY]"))]
+    assert badges and all(f"({opponent} " in line for line in badges)
+
+
 def test_game5_checkmate_pinches_only_include_available_champions() -> None:
     demo = client.get("/api/demo/instant").json()
     state = demo["draft_state"]
@@ -488,6 +549,7 @@ def test_ghost_move_apply_advances_step_without_disk_mutation() -> None:
         json={
             "blue_team_id": state["blue_team_id"],
             "red_team_id": state["red_team_id"],
+            "coached_side": "blue",
             "current_game": state["current_game"],
             "previous_games": demo["previous_games"],
             "actions": demo["current_game_actions"],
@@ -498,6 +560,7 @@ def test_ghost_move_apply_advances_step_without_disk_mutation() -> None:
     body = apply_resp.json()
     assert body["applied"] is True
     assert body["draft_state"]["completed_steps"] == base_steps + 1
+    assert body["draft_state"]["opponent_team_id"] == state["red_team_id"]
     assert len(body["updated_actions"]) == base_steps + 1
     assert body["draft_state"]["map_script"]["jungle_call"]
     assert scouting_file.stat().st_mtime_ns == mtime_before
@@ -543,6 +606,7 @@ def test_draft_verdict_endpoint_and_20_step_auto_verdict() -> None:
         json={
             "blue_team_id": "C9",
             "red_team_id": "FLY",
+            "coached_side": "red",
             "current_game": 1,
             "previous_games": [],
             "actions": actions,
@@ -567,6 +631,7 @@ def test_draft_verdict_endpoint_and_20_step_auto_verdict() -> None:
     )
     assert verdict_resp.status_code == 200
     v = verdict_resp.json()
+    assert eval_body["draft_verdict"] == v
     assert v["coached_side"] == "red"
     assert v["coached_team_id"] == "FLY"
     assert v["grade"] in ("S", "A", "B", "C")

@@ -56,7 +56,7 @@ def analyze_checkmate_pinch(
     opponent_picks: list[str],
     current_game: int,
 ) -> tuple[list[CheckmatePinchOpportunity], list[str]]:
-    """Return current-game pinches and projected next-game cliffs for the red-side opponent."""
+    """Return current-game pinches and projected next-game cliffs for the opponent."""
     current_unavailable = fearless_locked | current_bans | current_picks
     filled_roles = {
         champions[champion_id].roles[0]

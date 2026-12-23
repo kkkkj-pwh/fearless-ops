@@ -265,6 +265,7 @@ def compute_ghost_move(req: GhostMoveRequest, store: DataStore) -> GhostMoveResp
             RecommendRequest(
                 blue_team_id=req.blue_team_id,
                 red_team_id=req.red_team_id,
+                coached_side=updated_state.coached_side,
                 current_game=req.current_game,
                 previous_games=req.previous_games,
                 actions=next_actions,
